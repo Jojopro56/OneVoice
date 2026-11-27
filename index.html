@@ -2765,6 +2765,280 @@
       color: #cbd5e1;
     }
 
+    /* ==================== MATRIX TABS, VERGELIJKER, TREND & TUTORIAL ==================== */
+    .matrix-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .matrix-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .matrix-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 48, 87, 0.12);
+      background: rgba(255, 255, 255, 0.65);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .matrix-tab-btn:hover {
+      background: #ffffff;
+      color: var(--volvo-navy);
+    }
+
+    .matrix-tab-btn.active {
+      background: var(--volvo-navy);
+      color: #ffffff;
+      border-color: var(--volvo-navy);
+      box-shadow: 0 4px 10px rgba(0, 48, 87, 0.22);
+    }
+
+    .help-q-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 48, 87, 0.22);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--volvo-navy);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .help-q-btn:hover {
+      background: var(--rutten-gold);
+      color: #111827;
+      border-color: var(--rutten-gold);
+      transform: scale(1.1);
+    }
+
+    .matrix-tab-btn.active .help-q-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      width: 18px;
+      height: 18px;
+      font-size: 0.68rem;
+    }
+
+    .matrix-pane {
+      display: none;
+      margin-top: 12px;
+      animation: paneFadeIn 0.24s ease;
+    }
+
+    .matrix-pane.active {
+      display: block;
+    }
+
+    @keyframes paneFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Vergelijker (2 vestigingen naast elkaar) */
+    .compare-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .compare-select {
+      flex: 1 1 130px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 48, 87, 0.15);
+      background: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--volvo-navy);
+      cursor: pointer;
+    }
+
+    .compare-vs-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 0 4px;
+    }
+
+    /* Trend & Voorspelling SVG Chart */
+    .trend-chart-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+    }
+
+    .trend-svg {
+      width: 100%;
+      height: 165px;
+      display: block;
+      overflow: visible;
+    }
+
+    .trend-line-anim {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawTrendLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawTrendLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .trend-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0, 48, 87, 0.08);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Dark Mode overrides voor Matrix Tabs, Vergelijker & Trend */
+    body.sales-theme #app-container .matrix-tab-btn {
+      background: rgba(15, 23, 42, 0.56);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .matrix-tab-btn:hover {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .matrix-tab-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    body.sales-theme #app-container .help-q-btn {
+      background: rgba(30, 41, 59, 0.88);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    body.sales-theme #app-container .help-q-btn:hover {
+      background: var(--rutten-gold);
+      color: #0f172a;
+    }
+
+    body.sales-theme #app-container .compare-select {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .compare-select option {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .trend-chart-box {
+      background: rgba(15, 23, 42, 0.54);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.sales-theme #app-container .trend-summary-row {
+      border-top-color: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+
+    /* ==================== VIDEOGAME SPOTLIGHT TUTORIAL ==================== */
+    #tutorial-overlay-root {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      pointer-events: auto;
+      touch-action: none;
+    }
+
+    html.tutorial-scroll-lock,
+    body.tutorial-scroll-lock {
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    #tutorial-overlay-root.active {
+      display: block;
+    }
+
+    #tutorial-spotlight-box {
+      position: fixed;
+      border-radius: 18px;
+      box-shadow: 0 0 0 9999px rgba(6, 12, 24, 0.78), 0 0 0 3px var(--rutten-gold), 0 0 24px rgba(245, 196, 0, 0.45);
+      pointer-events: none;
+      transition: top 0.32s var(--spring-ease), left 0.32s var(--spring-ease), width 0.32s var(--spring-ease), height 0.32s var(--spring-ease);
+      will-change: top, left, width, height;
+    }
+
+    #tutorial-tooltip {
+      position: fixed;
+      width: min(360px, calc(100vw - 24px));
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      color: #0f172a;
+      z-index: 410;
+      transition: top 0.32s var(--spring-ease), left 0.32s var(--spring-ease), opacity 0.22s ease;
+    }
+
+    .tutorial-step-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 48, 87, 0.1);
+      color: var(--volvo-navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tutorial-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
     /* Batch Workflow Tabs & Cards in Admin Modal */
     .batch-dept-tabs {
       display: inline-flex;
@@ -3072,35 +3346,93 @@
         </div>
       </article>
 
-      <!-- Vestigingen Vergelijking & Maandverloop -->
-      <article class="glass-card matrix-card animate-in" style="--delay: 380ms;">
+      <!-- Vestigingen Vergelijking, Analyse & Maandverloop -->
+      <article class="glass-card matrix-card animate-in" id="matrix-card-box" style="--delay: 380ms;">
         <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div class="matrix-head-row">
             <span class="card-kicker">Overzicht per Vestiging &amp; Historie</span>
-            <span style="font-size: 0.76rem; color: var(--text-muted);">Klik op een vestiging om te filteren • Groen =
-              op doel</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Klik op vestiging om te filteren • Groen = op doel</span>
           </div>
 
-          <div class="glass-table-wrap">
-            <table class="glass-table">
-              <thead>
-                <tr>
-                  <th>Vestiging</th>
-                  <th>OSAT</th>
-                  <th id="th-kpi1">Begrip (69)</th>
-                  <th id="th-kpi2">Toel. (66)</th>
-                  <th id="th-kpi3">RFTIT (93)</th>
-                  <th>Resp.</th>
-                  <th>10’en</th>
-                </tr>
-              </thead>
-              <tbody id="branch-comparison-tbody"></tbody>
-            </table>
+          <!-- Compacte Overzicht-Tabs binnen dezelfde kaartgrootte -->
+          <div class="matrix-tabs-bar" role="tablist">
+            <button type="button" class="matrix-tab-btn active" data-matrix-tab="branches">
+              <span>📊 Vestigingen</span>
+              <span class="help-q-btn" data-tutorial-tab="branches" title="Uitleg Vestigingenoverzicht">?</span>
+            </button>
+            <button type="button" class="matrix-tab-btn" data-matrix-tab="compare">
+              <span>⚖️ Vergelijken</span>
+              <span class="help-q-btn" data-tutorial-tab="compare" title="Uitleg Vestigingen Vergelijken">?</span>
+            </button>
+            <button type="button" class="matrix-tab-btn" data-matrix-tab="trend">
+              <span>📈 Trend &amp; Voorspelling</span>
+              <span class="help-q-btn" data-tutorial-tab="trend" title="Uitleg Trendlijn &amp; Voorspelling">?</span>
+            </button>
           </div>
-          <div class="mobile-branch-cards" id="mobile-branch-cards"></div>
+
+          <!-- Pane 1: Vestigingen Overzicht -->
+          <div class="matrix-pane active" id="matrix-pane-branches">
+            <div class="glass-table-wrap" id="matrix-table-wrap-target">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>Vestiging</th>
+                    <th>OSAT</th>
+                    <th id="th-kpi1">Begrip (69)</th>
+                    <th id="th-kpi2">Toel. (66)</th>
+                    <th id="th-kpi3">RFTIT (93)</th>
+                    <th>Resp.</th>
+                    <th>10’en</th>
+                  </tr>
+                </thead>
+                <tbody id="branch-comparison-tbody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-branch-cards" id="mobile-branch-cards"></div>
+          </div>
+
+          <!-- Pane 2: 2 Vestigingen Direct Vergelijken -->
+          <div class="matrix-pane" id="matrix-pane-compare">
+            <div class="compare-controls">
+              <select id="compare-branch-a" class="compare-select" aria-label="Vestiging A">
+                <option value="Echt">Echt</option>
+                <option value="Venlo">Venlo</option>
+                <option value="Boxmeer">Boxmeer</option>
+                <option value="Totaal">Rutten Totaal</option>
+              </select>
+              <span class="compare-vs-badge">vs</span>
+              <select id="compare-branch-b" class="compare-select" aria-label="Vestiging B">
+                <option value="Venlo">Venlo</option>
+                <option value="Echt">Echt</option>
+                <option value="Boxmeer">Boxmeer</option>
+                <option value="Totaal">Rutten Totaal</option>
+              </select>
+            </div>
+            <div class="glass-table-wrap" style="display: block; margin-top: 0;">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>KPI</th>
+                    <th id="cmp-th-a">Echt</th>
+                    <th id="cmp-th-b">Venlo</th>
+                    <th>Verschil</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pane 3: Trendlijn & Toekomstvoorspelling -->
+          <div class="matrix-pane" id="matrix-pane-trend">
+            <div class="trend-chart-box" id="trend-chart-box">
+              <svg class="trend-svg" id="trend-svg-chart" viewBox="0 0 460 165" preserveAspectRatio="none"></svg>
+              <div class="trend-summary-row" id="trend-summary-row"></div>
+            </div>
+          </div>
         </div>
 
-        <div>
+        <div id="matrix-history-section">
           <div class="card-kicker" style="margin-top: 16px;">OSAT Ontwikkeling (Laatste maanden &amp; Jaarstand)</div>
           <div class="month-history-strip" id="month-history-strip"></div>
         </div>
@@ -3575,6 +3907,23 @@
     </div>
   </div>
 
+  <!-- ==================== 5. VIDEOGAME SPOTLIGHT TUTORIAL OVERLAY ==================== -->
+  <div id="tutorial-overlay-root" role="dialog" aria-modal="true" aria-label="Interactieve uitleg">
+    <div id="tutorial-spotlight-box"></div>
+    <div id="tutorial-tooltip">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <span class="tutorial-step-badge" id="tutorial-step-badge">Stap 1 van 4</span>
+        <button type="button" id="tutorial-close-btn" class="icon-pill-btn" style="padding: 4px 10px; font-size: 0.75rem;">✕</button>
+      </div>
+      <h3 id="tutorial-title" style="font-size: 1.02rem; font-weight: 800; color: var(--volvo-navy); margin-top: 10px;">Titel</h3>
+      <p id="tutorial-body" style="font-size: 0.84rem; line-height: 1.5; color: #334155; margin-top: 6px;"></p>
+      <div class="tutorial-actions">
+        <button type="button" id="tutorial-prev-btn" class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;">← Vorige</button>
+        <button type="button" id="tutorial-next-btn" class="btn-primary" style="padding: 8px 16px; font-size: 0.8rem; width: auto;">Volgende →</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==================== CONFIGURATIE INLOGGEGEVENS ====================
     // Account 1 (Beheer / Volledige toegang incl. Data Uploaden): VolvoRutten / Rutten2026
@@ -3820,15 +4169,12 @@
       const uploadBtn = document.getElementById("open-upload-btn");
       const uploadModalEl = document.getElementById("upload-modal");
       const voucherBtn = document.getElementById("open-voucher-btn");
-      const voucherModalEl = document.getElementById("voucher-modal");
+      if (voucherBtn) voucherBtn.style.display = "";
       if (role === "directie") {
         if (uploadBtn) uploadBtn.style.display = "none";
         if (uploadModalEl) uploadModalEl.style.display = "none";
-        if (voucherBtn) voucherBtn.style.display = "none";
-        if (voucherModalEl) voucherModalEl.style.display = "none";
       } else {
         if (uploadBtn) uploadBtn.style.display = "";
-        if (voucherBtn) voucherBtn.style.display = "";
       }
     }
 
@@ -4492,9 +4838,405 @@
       currentExplorerMonthRows = monthRows;
       populateExplorerPstDropdown(monthRows);
       renderReviewExplorer();
+      renderCompareView();
+      renderTrendForecastView();
 
       applyRolePermissions(getCurrentUserRole());
     }
+
+    // ==================== MATRIX TABS, VERGELIJKER, TREND & VIDEOGAME TUTORIAL ====================
+    let activeMatrixTab = "branches";
+
+    function switchMatrixTab(tabName) {
+      activeMatrixTab = tabName;
+      document.querySelectorAll("[data-matrix-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.matrixTab === tabName);
+      });
+      ["branches", "compare", "trend"].forEach(id => {
+        const pane = document.getElementById(`matrix-pane-${id}`);
+        if (pane) pane.classList.toggle("active", id === tabName);
+      });
+      if (tabName === "compare") renderCompareView();
+      if (tabName === "trend") renderTrendForecastView();
+    }
+
+    document.querySelectorAll("[data-matrix-tab]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        if (e.target && e.target.classList.contains("help-q-btn")) return;
+        switchMatrixTab(btn.dataset.matrixTab);
+      });
+    });
+
+    function renderCompareView() {
+      const selA = document.getElementById("compare-branch-a");
+      const selB = document.getElementById("compare-branch-b");
+      const tbody = document.getElementById("compare-tbody");
+      const thA = document.getElementById("cmp-th-a");
+      const thB = document.getElementById("cmp-th-b");
+      if (!selA || !selB || !tbody) return;
+
+      const bA = selA.value;
+      const bB = selB.value;
+      const lblA = bA === "Totaal" ? "Rutten Totaal" : bA;
+      const lblB = bB === "Totaal" ? "Rutten Totaal" : bB;
+      if (thA) thA.textContent = lblA;
+      if (thB) thB.textContent = lblB;
+
+      const allResponses = getDeptResponses(currentDept);
+      const cfg = DEPT_CONFIG[currentDept] || DEPT_CONFIG.service;
+      const stA = calcMetrics(allResponses.filter(r => r.month === currentMonth && (bA === "Totaal" || r.branch === bA)), currentDept);
+      const stB = calcMetrics(allResponses.filter(r => r.month === currentMonth && (bB === "Totaal" || r.branch === bB)), currentDept);
+
+      const rows = [
+        { name: "OSAT Score", valA: stA.osat, valB: stB.osat, target: cfg.osatTarget, isPct: true },
+        { name: cfg.kpi1.short, valA: stA.kpi1, valB: stB.kpi1, target: cfg.kpi1.target, isPct: true },
+        { name: cfg.kpi2.short, valA: stA.kpi2, valB: stB.kpi2, target: cfg.kpi2.target, isPct: true },
+        { name: cfg.kpi3.short, valA: stA.kpi3, valB: stB.kpi3, target: cfg.kpi3.target, isPct: true },
+        { name: "Respondenten", valA: stA.count, valB: stB.count, isPct: false },
+        { name: "Aantal 10’en", valA: stA.tens, valB: stB.tens, isPct: false }
+      ];
+
+      tbody.innerHTML = rows.map(r => {
+        const hasDiff = r.valA !== null && r.valB !== null && !isNaN(r.valA) && !isNaN(r.valB);
+        const diff = hasDiff ? r.valA - r.valB : null;
+        const diffSign = diff > 0 ? "+" : "";
+        const diffText = diff === null
+          ? "—"
+          : (r.isPct ? `${diffSign}${diff.toFixed(1).replace(".", ",")}%` : `${diffSign}${diff}`);
+        const diffCls = diff === null ? "" : (diff > 0.05 ? "chip-green" : diff < -0.05 ? "chip-red" : "");
+
+        return `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.isPct ? `<span class="kpi-chip ${getChipClass(r.valA, r.target)}">${formatPct(r.valA)}</span>` : `<strong>${r.valA}</strong>`}</td>
+            <td>${r.isPct ? `<span class="kpi-chip ${getChipClass(r.valB, r.target)}">${formatPct(r.valB)}</span>` : `<strong>${r.valB}</strong>`}</td>
+            <td><span class="kpi-chip ${diffCls}">${diffText}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("compare-branch-a")?.addEventListener("change", renderCompareView);
+    document.getElementById("compare-branch-b")?.addEventListener("change", renderCompareView);
+
+    function getNextMonthLabel(ym) {
+      if (!ym || !ym.includes("-")) return "Volgende mnd";
+      let [y, m] = ym.split("-").map(Number);
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+      const mStr = String(m).padStart(2, "0");
+      return `${(MONTH_NAMES_NL[mStr] || mStr).slice(0, 3)} ${String(y).slice(-2)}`;
+    }
+
+    function renderTrendForecastView() {
+      const svg = document.getElementById("trend-svg-chart");
+      const summaryEl = document.getElementById("trend-summary-row");
+      if (!svg || !summaryEl) return;
+
+      const cfg = DEPT_CONFIG[currentDept] || DEPT_CONFIG.service;
+      const allResponses = getDeptResponses(currentDept);
+      const filterByBranch = (r) => currentBranch === "Totaal" || r.branch === currentBranch;
+      const monthsChron = [...getAvailableMonths(currentDept)].reverse().slice(-6);
+
+      const points = monthsChron
+        .map(m => {
+          const st = calcMetrics(allResponses.filter(r => r.month === m && filterByBranch(r)), currentDept);
+          return { month: m, label: `${formatShortMonth(m)} '${m.slice(2, 4)}`, osat: st.osat };
+        })
+        .filter(p => p.osat !== null && !isNaN(p.osat));
+
+      if (points.length === 0) {
+        svg.innerHTML = `<text x="230" y="85" text-anchor="middle" fill="currentColor" font-size="13" opacity="0.6">Nog geen historische OSAT-data beschikbaar</text>`;
+        summaryEl.innerHTML = "";
+        return;
+      }
+
+      // Vaste lineaire regressieformule: y = a + b * x (kleinste kwadraten)
+      const n = points.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+      points.forEach((p, idx) => {
+        sumX += idx;
+        sumY += p.osat;
+        sumXY += idx * p.osat;
+        sumXX += idx * idx;
+      });
+      const denom = n * sumXX - sumX * sumX;
+      const slope = n > 1 && denom !== 0 ? (n * sumXY - sumX * sumY) / denom : 0;
+      const intercept = (sumY - slope * sumX) / n;
+      const forecastRaw = intercept + slope * n;
+      const forecastClamped = Math.max(0, Math.min(100, forecastRaw));
+      const nextLabel = `${getNextMonthLabel(points[points.length - 1].month)}*`;
+
+      const targetVal = cfg.osatTarget;
+      const allVals = [...points.map(p => p.osat), forecastClamped, targetVal];
+      const minY = Math.max(0, Math.floor((Math.min(...allVals) - 8) / 5) * 5);
+      const maxY = Math.min(100, Math.ceil((Math.max(...allVals) + 8) / 5) * 5);
+      const rangeY = Math.max(10, maxY - minY);
+
+      const padL = 36, padR = 26, padT = 18, padB = 28;
+      const W = 460, H = 165;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const totalSlots = n + 1; // historische punten + 1 prognosepunt
+
+      const xAt = (i) => padL + (totalSlots <= 1 ? plotW / 2 : (i / (totalSlots - 1)) * plotW);
+      const yAt = (val) => padT + (1 - (val - minY) / rangeY) * plotH;
+
+      const isDark = currentDept === "sales";
+      const lineStroke = isDark ? "#38bdf8" : "#003057";
+      const textFill = isDark ? "#cbd5e1" : "#475569";
+      const gridStroke = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,48,87,0.1)";
+
+      const targetY = yAt(targetVal);
+      const actualPath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(p.osat).toFixed(1)}`).join(" ");
+      const regStartY = yAt(Math.max(0, Math.min(100, intercept)));
+      const regEndY = yAt(forecastClamped);
+      const lastX = xAt(n - 1);
+      const lastY = yAt(points[n - 1].osat);
+      const fcX = xAt(n);
+      const fcY = yAt(forecastClamped);
+
+      const dotsHtml = points.map((p, i) => {
+        const cx = xAt(i).toFixed(1);
+        const cy = yAt(p.osat).toFixed(1);
+        return `
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="${lineStroke}" stroke="#ffffff" stroke-width="1.8" />
+          <text x="${cx}" y="${(yAt(p.osat) - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${textFill}">${p.osat.toFixed(0)}%</text>
+          <text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="${textFill}">${p.label}</text>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="${gridStroke}" stroke-width="1" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="${gridStroke}" stroke-width="1" />
+        <text x="4" y="${padT + 4}" font-size="9.5" fill="${textFill}">${maxY}%</text>
+        <text x="4" y="${padT + plotH + 4}" font-size="9.5" fill="${textFill}">${minY}%</text>
+
+        <!-- Doellijn -->
+        <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.85" />
+        <text x="${W - padR}" y="${(targetY - 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#16a34a">Doel ${targetVal}%</text>
+
+        <!-- Lineaire regressie trendlijn -->
+        <line x1="${xAt(0).toFixed(1)}" y1="${regStartY.toFixed(1)}" x2="${fcX.toFixed(1)}" y2="${regEndY.toFixed(1)}" stroke="#f5c400" stroke-width="2" stroke-dasharray="5 4" opacity="0.9" />
+
+        <!-- Werkelijke OSAT lijn (geanimeerd) -->
+        <path d="${actualPath}" fill="none" stroke="${lineStroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="trend-line-anim" />
+        <!-- Verbindingslijn naar prognose -->
+        <line x1="${lastX.toFixed(1)}" y1="${lastY.toFixed(1)}" x2="${fcX.toFixed(1)}" y2="${fcY.toFixed(1)}" stroke="#f5c400" stroke-width="2.5" stroke-dasharray="3 3" />
+
+        ${dotsHtml}
+
+        <!-- Prognosepunt -->
+        <circle cx="${fcX.toFixed(1)}" cy="${fcY.toFixed(1)}" r="5.5" fill="#f5c400" stroke="${lineStroke}" stroke-width="2" />
+        <text x="${fcX.toFixed(1)}" y="${(fcY - 10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">${forecastClamped.toFixed(1).replace(".", ",")}%</text>
+        <text x="${fcX.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#d97706">${nextLabel}</text>
+      `;
+
+      const slopeSign = slope >= 0 ? "+" : "";
+      const trendWord = slope > 0.3 ? "📈 Stijgende lijn" : slope < -0.3 ? "📉 Dalende lijn" : "➡️ Stabiele lijn";
+      summaryEl.innerHTML = `
+        <span><strong>${trendWord}</strong> (${slopeSign}${slope.toFixed(1).replace(".", ",")}% / maand) • Formule: <code>y = a + bx</code></span>
+        <span>Prognose ${nextLabel.replace("*", "")}: <strong style="color: ${forecastClamped >= targetVal ? "var(--green)" : "var(--amber)"};">${formatPct(forecastClamped)}</strong></span>
+      `;
+    }
+
+    // Videogame Spotlight Tutorial Engine (per overzicht eigen meerstaps-uitleg)
+    const TUTORIAL_BY_TAB = {
+      branches: [
+        {
+          targetId: "matrix-pane-branches",
+          title: "📊 Gekleurde KPI-chips & Doelstellingen",
+          body: "Elke cel toont het behaalde Top-Box percentage van die vestiging. Groen betekent op of boven de Volvo-doelstelling, oranje zit er net onder (binnen 5%) en rood vraagt direct aandacht."
+        },
+        {
+          targetId: "matrix-pane-branches",
+          title: "🖱️ Klik op een vestiging om te filteren",
+          body: "Door op een rij (Echt, Venlo, Boxmeer of Rutten Totaal) te klikken, schakelt het complete dashboard — inclusief Hero, reviews en grafieken — direct naar die vestiging."
+        },
+        {
+          targetId: "matrix-pane-branches",
+          title: "👥 Respondenten (Resp.) & Aantal 10’en",
+          body: "Bekijk naast de percentages altijd de kolommen Resp. en 10’en. Zo ziet de directie of een hoge of lage score gebaseerd is op een grote of kleine steekproef."
+        }
+      ],
+      compare: [
+        {
+          targetId: "matrix-pane-compare",
+          title: "⚖️ Kies twee vestigingen naar keuze",
+          body: "Selecteer links en rechts twee vestigingen (bijv. Echt vs Venlo, of een vestiging tegen Rutten Totaal) om hun prestaties van deze maand direct naast elkaar te zetten."
+        },
+        {
+          targetId: "matrix-pane-compare",
+          title: "➕➖ De Verschil-kolom (+/- %)",
+          body: "De kolom Verschil berekent automatisch hoeveel procentpunt de linker vestiging voorloopt (groen) of achterblijft (rood) ten opzichte van de rechter vestiging."
+        },
+        {
+          targetId: "matrix-pane-compare",
+          title: "💡 Inzicht voor het directie-overleg",
+          body: "Zie in één oogopslag op welke specifieke proces-KPI (zoals Begrip, Toelichting/Uitleg of RFTIT/Updates) twee vestigingen van elkaar kunnen leren."
+        }
+      ],
+      trend: [
+        {
+          targetId: "trend-chart-box",
+          title: "🔵 De hoofdlijn: Werkelijke OSAT per maand",
+          body: "De doorgetrokken lijn laat het daadwerkelijk behaalde OSAT-percentage zien over de afgelopen maanden. Zo herkent u direct of een dip eenmalig is of langer aanhoudt."
+        },
+        {
+          targetId: "trend-chart-box",
+          title: "🟢 De groene stippellijn: Volvo Doelstelling",
+          body: "De horizontale groene lijn markeert het doel (67% voor Service, 80% voor Sales). Punten boven deze lijn zitten op koers; punten eronder laten de exacte achterstand zien."
+        },
+        {
+          targetId: "trend-chart-box",
+          title: "🟡 De gele stippellijn: Vaste trendformule (y = a + bx)",
+          body: "Via lineaire regressie berekent de website de vaste richtingscoëfficiënt per maand (bijv. +1,4% of -1,2% per maand), los van kleine schommelingen."
+        },
+        {
+          targetId: "trend-chart-box",
+          title: "🎯 Het gele prognosepunt rechts (volgende maand*)",
+          body: "Dit punt geeft de berekende OSAT-voorspelling voor volgende maand als de huidige trend doorzet. Daarmee kan de directie proactief bijsturen vóór de maand voorbij is."
+        }
+      ]
+    };
+
+    let activeTutorialTab = "branches";
+    let activeTutorialStep = 0;
+
+    function getActiveTutorialSteps() {
+      return TUTORIAL_BY_TAB[activeTutorialTab] || TUTORIAL_BY_TAB.branches;
+    }
+
+    function positionTutorialElements() {
+      const root = document.getElementById("tutorial-overlay-root");
+      const box = document.getElementById("tutorial-spotlight-box");
+      const tip = document.getElementById("tutorial-tooltip");
+      if (!root || !box || !tip || !root.classList.contains("active")) return;
+
+      const steps = getActiveTutorialSteps();
+      const step = steps[activeTutorialStep] || steps[0];
+      const targetEl = document.getElementById(step.targetId) || document.getElementById("matrix-card-box");
+      if (!targetEl) return;
+
+      const rect = targetEl.getBoundingClientRect();
+      const pad = 8;
+      const top = Math.max(8, rect.top - pad);
+      const left = Math.max(8, rect.left - pad);
+      const width = Math.min(window.innerWidth - 16, rect.width + pad * 2);
+      const height = Math.min(window.innerHeight - 16, rect.height + pad * 2);
+
+      box.style.top = `${top}px`;
+      box.style.left = `${left}px`;
+      box.style.width = `${width}px`;
+      box.style.height = `${height}px`;
+
+      const tipW = Math.min(360, window.innerWidth - 24);
+      const tipH = tip.offsetHeight || 210;
+      let tipTop = rect.bottom + 16;
+      if (tipTop + tipH > window.innerHeight - 12) {
+        tipTop = Math.max(12, rect.top - tipH - 16);
+      }
+      let tipLeft = Math.max(12, Math.min(window.innerWidth - tipW - 12, rect.left + (rect.width - tipW) / 2));
+
+      tip.style.top = `${tipTop}px`;
+      tip.style.left = `${tipLeft}px`;
+    }
+
+    function renderTutorialStep() {
+      const steps = getActiveTutorialSteps();
+      const step = steps[activeTutorialStep];
+      switchMatrixTab(activeTutorialTab);
+
+      document.getElementById("tutorial-step-badge").textContent = `Stap ${activeTutorialStep + 1} van ${steps.length}`;
+      document.getElementById("tutorial-title").textContent = step.title;
+      document.getElementById("tutorial-body").textContent = step.body;
+
+      const prevBtn = document.getElementById("tutorial-prev-btn");
+      const nextBtn = document.getElementById("tutorial-next-btn");
+      prevBtn.style.visibility = activeTutorialStep === 0 ? "hidden" : "visible";
+      nextBtn.textContent = activeTutorialStep === steps.length - 1 ? "Begrepen ✓" : "Volgende →";
+
+      const targetEl = document.getElementById(step.targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      requestAnimationFrame(() => {
+        positionTutorialElements();
+        setTimeout(positionTutorialElements, 180);
+        setTimeout(positionTutorialElements, 380);
+      });
+    }
+
+    function isTutorialActive() {
+      return Boolean(document.getElementById("tutorial-overlay-root")?.classList.contains("active"));
+    }
+
+    function blockUserScrollDuringTutorial(e) {
+      if (!isTutorialActive()) return;
+      e.preventDefault();
+    }
+
+    function blockScrollKeysDuringTutorial(e) {
+      if (!isTutorialActive()) return;
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space", " ", "Home", "End"].includes(e.key)) {
+        e.preventDefault();
+      }
+    }
+
+    window.addEventListener("wheel", blockUserScrollDuringTutorial, { passive: false });
+    window.addEventListener("touchmove", blockUserScrollDuringTutorial, { passive: false });
+    window.addEventListener("keydown", blockScrollKeysDuringTutorial);
+
+    function startTutorial(tabName) {
+      activeTutorialTab = TUTORIAL_BY_TAB[tabName] ? tabName : "branches";
+      activeTutorialStep = 0;
+      document.documentElement.classList.add("tutorial-scroll-lock");
+      document.body.classList.add("tutorial-scroll-lock");
+      document.getElementById("tutorial-overlay-root").classList.add("active");
+      renderTutorialStep();
+    }
+
+    function closeTutorial() {
+      document.getElementById("tutorial-overlay-root").classList.remove("active");
+      document.documentElement.classList.remove("tutorial-scroll-lock");
+      document.body.classList.remove("tutorial-scroll-lock");
+    }
+
+    document.querySelectorAll("[data-tutorial-tab]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        startTutorial(btn.dataset.tutorialTab);
+      });
+    });
+
+    document.getElementById("tutorial-prev-btn")?.addEventListener("click", () => {
+      if (activeTutorialStep > 0) {
+        activeTutorialStep--;
+        renderTutorialStep();
+      }
+    });
+
+    document.getElementById("tutorial-next-btn")?.addEventListener("click", () => {
+      const steps = getActiveTutorialSteps();
+      if (activeTutorialStep < steps.length - 1) {
+        activeTutorialStep++;
+        renderTutorialStep();
+      } else {
+        closeTutorial();
+      }
+    });
+
+    document.getElementById("tutorial-close-btn")?.addEventListener("click", closeTutorial);
+    document.getElementById("tutorial-overlay-root")?.addEventListener("click", (e) => {
+      if (e.target.id === "tutorial-overlay-root") closeTutorial();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("tutorial-overlay-root")?.classList.contains("active")) {
+        closeTutorial();
+      }
+    });
+    window.addEventListener("resize", positionTutorialElements);
+    window.addEventListener("scroll", positionTutorialElements, { passive: true });
 
     let currentLeaderboardRanking = [];
     let showAllLeaderboard = false;
@@ -5903,7 +6645,6 @@ Customer Champion • Volvo Rutten`;
     });
 
     openVoucherBtn.addEventListener("click", () => {
-      if (getCurrentUserRole() === "directie") return;
       const h = window.currentHeroData || {
         name: document.getElementById("hero-name").textContent || "Customer Hero",
         initials: "CH",
