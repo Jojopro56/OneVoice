@@ -2087,11 +2087,760 @@
         padding: 8px 6px;
       }
     }
+
+    /* ==================== OMGEVING-SCHAKELAAR (SERVICE ↔ SALES) ==================== */
+    .dept-segmented-control {
+      background: rgba(0, 48, 87, 0.08);
+      border: 1px solid rgba(0, 48, 87, 0.08);
+    }
+
+    .dept-segmented-control .seg-pill-indicator {
+      background: linear-gradient(135deg, #003b6b 0%, var(--volvo-navy) 100%);
+      box-shadow: 0 4px 12px rgba(0, 48, 87, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .dept-segmented-control .seg-btn.active {
+      color: #ffffff;
+    }
+
+    .dept-segmented-control:not(.pill-ready) .seg-btn.active {
+      background: linear-gradient(135deg, #003b6b 0%, var(--volvo-navy) 100%);
+      color: #ffffff;
+    }
+
+    /* ==================== APPLE GLASS LAAD- & TRANSITIE-OVERLAY ==================== */
+    #dept-transition-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      background: rgba(234, 239, 245, 0.42);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      transition: opacity 0.24s var(--spring-ease), background 0.28s ease;
+    }
+
+    #dept-transition-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #dept-transition-overlay.to-sales {
+      background: rgba(15, 23, 42, 0.62);
+    }
+
+    .dept-transition-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 22px 50px rgba(0, 24, 48, 0.2), inset 0 1px 0 #ffffff;
+      color: var(--volvo-navy);
+      font-weight: 700;
+      font-size: 0.96rem;
+      transform: scale(0.94);
+      transition: transform 0.28s var(--spring-ease);
+    }
+
+    #dept-transition-overlay.active .dept-transition-pill {
+      transform: scale(1);
+    }
+
+    #dept-transition-overlay.to-sales .dept-transition-pill {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #f1f5f9;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .dept-pulse-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 48, 87, 0.18);
+      border-top-color: var(--volvo-navy);
+      border-right-color: var(--rutten-gold);
+      animation: deptSpin 0.72s linear infinite;
+      flex-shrink: 0;
+    }
+
+    #dept-transition-overlay.to-sales .dept-pulse-ring {
+      border-color: rgba(56, 189, 248, 0.2);
+      border-top-color: #38bdf8;
+      border-right-color: var(--rutten-gold);
+    }
+
+    @keyframes deptSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==================== SCANDINAVIAN DARK MODE VOOR SALES ==================== */
+    body.sales-theme {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container {
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+
+    body.sales-theme #app-container .review-explorer-tip {
+      background: rgba(245, 158, 11, 0.15) !important;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a !important;
+    }
+
+    body.sales-theme .ambient-bg {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(245, 196, 0, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 76% 84%, rgba(28, 107, 186, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(15, 23, 42, 0.85) 0%, transparent 45%),
+        linear-gradient(145deg, #0b1220 0%, #131c2e 52%, #0f172a 100%);
+    }
+
+    body.sales-theme .ambient-bg::before {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(28, 107, 186, 0.05) 70%, transparent 100%);
+    }
+
+    body.sales-theme .ambient-bg::after {
+      background: radial-gradient(circle, rgba(245, 196, 0, 0.14) 0%, rgba(56, 189, 248, 0.06) 70%, transparent 100%);
+    }
+
+    body.sales-theme #app-container .topbar {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.76) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    body.sales-theme #app-container .brand-logo-topbar,
+    body.sales-theme #app-container .glass-footer .brand-logo {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(255, 255, 255, 0.95);
+      padding: 6px 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    body.sales-theme #app-container .segmented-control {
+      background: rgba(15, 23, 42, 0.65);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.sales-theme #app-container .seg-pill-indicator {
+      background: linear-gradient(180deg, rgba(51, 65, 85, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    body.sales-theme #app-container .dept-segmented-control .seg-pill-indicator {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    body.sales-theme #app-container .seg-btn {
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .seg-btn:hover,
+    body.sales-theme #app-container .seg-btn.active {
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .month-pill-select,
+    body.sales-theme #app-container .icon-pill-btn {
+      background: rgba(30, 41, 59, 0.82);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    body.sales-theme #app-container .month-pill-select option {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .icon-pill-btn:hover,
+    body.sales-theme #app-container .month-pill-select:hover {
+      background: rgba(51, 65, 85, 0.92);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    body.sales-theme #app-container .icon-pill-btn.navy {
+      background: linear-gradient(135deg, #0284c7 0%, #003b6b 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #ffffff;
+    }
+
+    body.sales-theme #app-container .context-title {
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .context-meta {
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .glass-card {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.70) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    body.sales-theme #app-container .glass-card::before {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%);
+    }
+
+    body.sales-theme #app-container .osat-hero-card {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(245, 196, 0, 0.18) 0%, transparent 50%),
+        linear-gradient(145deg, rgba(12, 45, 82, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    body.sales-theme #app-container #respondent-badge-pill {
+      color: #f1f5f9 !important;
+      background: rgba(30, 41, 59, 0.8) !important;
+      border-color: rgba(56, 189, 248, 0.25) !important;
+    }
+
+    body.sales-theme #app-container .card-kicker {
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .rank-number {
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .rank-number span,
+    body.sales-theme #app-container .csa-item-head small {
+      color: #94a3b8 !important;
+    }
+
+    body.sales-theme #app-container .csa-item-head {
+      color: #e2e8f0;
+    }
+
+    body.sales-theme #app-container .csa-bar-track {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    body.sales-theme #app-container .delta-light-neutral {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    body.sales-theme #app-container .delta-light-up {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(134, 239, 172, 0.28);
+    }
+
+    body.sales-theme #app-container .delta-light-down {
+      background: rgba(248, 113, 113, 0.18);
+      color: #fca5a5;
+      border-color: rgba(252, 165, 165, 0.28);
+    }
+
+    body.sales-theme #app-container .card-footer-muted {
+      color: #94a3b8 !important;
+      border-top-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    body.sales-theme #app-container .hero-spotlight {
+      background: linear-gradient(135deg, rgba(245, 196, 0, 0.14) 0%, rgba(30, 41, 59, 0.78) 55%, rgba(56, 189, 248, 0.10) 100%);
+      border-color: rgba(245, 196, 0, 0.38);
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    body.sales-theme #app-container #hero-name {
+      color: #f1f5f9 !important;
+    }
+
+    body.sales-theme #app-container #hero-branch-meta {
+      color: #94a3b8 !important;
+    }
+
+    body.sales-theme #app-container #hero-osat-meta {
+      color: #4ade80 !important;
+    }
+
+    body.sales-theme #app-container .btn-voucher {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      border-color: rgba(245, 196, 0, 0.65);
+    }
+
+    body.sales-theme #app-container .pst-row {
+      background: rgba(15, 23, 42, 0.56);
+      border-color: rgba(255, 255, 255, 0.09);
+      box-shadow: none;
+      color: #e2e8f0;
+    }
+
+    body.sales-theme #app-container .pst-row:hover {
+      background: rgba(30, 41, 59, 0.88);
+    }
+
+    body.sales-theme #app-container .pst-rank-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+    }
+
+    body.sales-theme #app-container .pst-row-sub {
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .tens-pill {
+      background: rgba(245, 196, 0, 0.18);
+      border-color: rgba(245, 196, 0, 0.42);
+      color: #fde047;
+    }
+
+    body.sales-theme #app-container .glass-table-wrap {
+      background: rgba(15, 23, 42, 0.52);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    body.sales-theme #app-container table.glass-table th {
+      color: #94a3b8;
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.sales-theme #app-container table.glass-table td {
+      color: #e2e8f0;
+      border-bottom-color: rgba(255, 255, 255, 0.06);
+    }
+
+    body.sales-theme #app-container table.glass-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    body.sales-theme #app-container table.glass-table tbody tr.active-branch-row {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    body.sales-theme #app-container .chip-green {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(134, 239, 172, 0.25);
+    }
+
+    body.sales-theme #app-container .chip-amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(252, 211, 77, 0.25);
+    }
+
+    body.sales-theme #app-container .chip-red {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(252, 165, 165, 0.25);
+    }
+
+    body.sales-theme #app-container .month-history-strip {
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.sales-theme #app-container .history-pill {
+      background: rgba(15, 23, 42, 0.56);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    body.sales-theme #app-container .history-pill > div:first-child {
+      color: #94a3b8 !important;
+    }
+
+    body.sales-theme #app-container .history-pill > div:last-child {
+      color: #f1f5f9 !important;
+    }
+
+    body.sales-theme #app-container .history-pill.ytd {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(28, 107, 186, 0.14));
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    body.sales-theme #app-container .history-pill.ytd > div:first-child {
+      color: #38bdf8 !important;
+    }
+
+    body.sales-theme #app-container .quote-box {
+      background: rgba(15, 23, 42, 0.54);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+      color: #f1f5f9 !important;
+    }
+
+    body.sales-theme #app-container #tip-month-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.82), rgba(56, 189, 248, 0.08)) !important;
+    }
+
+    body.sales-theme #app-container #tip-month-kicker,
+    body.sales-theme #app-container #tip-month-author {
+      color: #38bdf8 !important;
+    }
+
+    body.sales-theme #app-container .tip-month-points li {
+      color: #cbd5e1;
+    }
+
+    body.sales-theme #app-container .tip-month-points li::before {
+      color: #38bdf8;
+    }
+
+    body.sales-theme #app-container .tip-month-points li strong {
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .review-nav {
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .mini-arrow-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      box-shadow: none;
+    }
+
+    body.sales-theme #app-container .mini-arrow-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    body.sales-theme #app-container .focus-card h2 {
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .focus-list li {
+      background: rgba(15, 23, 42, 0.54);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+      color: #cbd5e1;
+    }
+
+    body.sales-theme #app-container .focus-list li strong {
+      color: #38bdf8;
+    }
+
+    body.sales-theme #app-container .mobile-branch-card {
+      background: rgba(15, 23, 42, 0.62);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+    }
+
+    body.sales-theme #app-container .mobile-branch-card.active-branch-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(30, 41, 59, 0.85));
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    body.sales-theme #app-container .mobile-branch-head {
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .mobile-branch-meta {
+      background: rgba(56, 189, 248, 0.14);
+      color: #cbd5e1;
+    }
+
+    body.sales-theme #app-container .mobile-kpi-label {
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .glass-footer {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==================== REVIEW EXPLORER (ZOEKEN & FILTEREN) ==================== */
+    .review-explorer-card {
+      margin-top: 18px;
+      padding: 26px;
+    }
+
+    .review-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .review-search-input {
+      flex: 1 1 260px;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 48, 87, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .review-search-input:focus {
+      border-color: var(--volvo-blue);
+      box-shadow: 0 0 0 3px rgba(28, 107, 186, 0.15);
+      background: #ffffff;
+    }
+
+    .review-pst-select {
+      flex: 0 1 220px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 48, 87, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--volvo-navy);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .review-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .review-filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 48, 87, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s var(--spring-ease);
+    }
+
+    .review-filter-pill:hover {
+      background: #ffffff;
+      color: var(--volvo-navy);
+    }
+
+    .review-filter-pill.active {
+      background: var(--volvo-navy);
+      color: #ffffff;
+      border-color: var(--volvo-navy);
+      box-shadow: 0 4px 12px rgba(0, 48, 87, 0.22);
+    }
+
+    .review-explorer-list {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-explorer-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 8px rgba(0, 32, 64, 0.03), inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-explorer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-score-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-explorer-comment {
+      font-size: 0.87rem;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    .review-subtags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .review-subtag {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(0, 48, 87, 0.055);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .review-explorer-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Dark Mode overrides voor Review Explorer (Sales) */
+    body.sales-theme #app-container .review-explorer-card h2 {
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .review-search-input,
+    body.sales-theme #app-container .review-pst-select {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .review-search-input::placeholder {
+      color: #64748b;
+    }
+
+    body.sales-theme #app-container .review-pst-select option {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .review-filter-pill {
+      background: rgba(15, 23, 42, 0.56);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+
+    body.sales-theme #app-container .review-filter-pill:hover {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f1f5f9;
+    }
+
+    body.sales-theme #app-container .review-filter-pill.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.28);
+    }
+
+    body.sales-theme #app-container .review-explorer-item {
+      background: rgba(15, 23, 42, 0.58);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    body.sales-theme #app-container .review-explorer-comment {
+      color: #e2e8f0;
+    }
+
+    body.sales-theme #app-container .review-subtag {
+      background: rgba(56, 189, 248, 0.12);
+      color: #cbd5e1;
+    }
+
+    /* Batch Workflow Tabs & Cards in Admin Modal */
+    .batch-dept-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 48, 87, 0.08);
+      margin-top: 10px;
+    }
+
+    .batch-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .batch-tab-btn.active {
+      background: var(--volvo-navy);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 48, 87, 0.24);
+    }
+
+    .dept-rank-section {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 48, 87, 0.1);
+    }
+
+    .dept-rank-section.sales-rank-section {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.04), rgba(56, 189, 248, 0.07));
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+
+    .batch-tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 48, 87, 0.1);
+    }
+
+    .batch-tip-col {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 48, 87, 0.1);
+    }
+
+    @media (max-width: 720px) {
+      .batch-tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
 <body>
   <div class="ambient-bg"></div>
+
+  <!-- Apple Glass Omgeving Transitie Overlay -->
+  <div id="dept-transition-overlay" aria-hidden="true">
+    <div class="dept-transition-pill">
+      <div class="dept-pulse-ring"></div>
+      <span id="dept-transition-text">Schakelen naar Sales Dashboard...</span>
+    </div>
+  </div>
 
   <!-- ==================== 1. LOGIN PAGINA ==================== -->
   <section id="login-screen">
@@ -2134,6 +2883,13 @@
       <div class="brand-logo brand-logo-topbar">
         <img class="brand-logo-img" src="logo.png" alt="VOLVO | Rutten" />
       </div>
+
+      <!-- Omgeving-schakelaar: Service (Light Mode) ↔ Sales (Scandinavian Dark Mode) -->
+      <nav class="segmented-control dept-segmented-control" id="dept-switcher" aria-label="Afdeling kiezen">
+        <div class="seg-pill-indicator" id="dept-pill-indicator" aria-hidden="true"></div>
+        <button class="seg-btn active" data-dept="service">🔧 Service</button>
+        <button class="seg-btn" data-dept="sales">🚗 Sales</button>
+      </nav>
 
       <nav class="segmented-control" id="branch-switcher" aria-label="Vestiging kiezen">
         <div class="seg-pill-indicator" id="seg-pill-indicator" aria-hidden="true"></div>
@@ -2179,7 +2935,7 @@
         <p class="context-meta" id="dashboard-subheading">Aftersales &amp; Service Klanttevredenheid • Bron: One Voice
           Portal</p>
       </div>
-      <div class="glass-card"
+      <div class="glass-card" id="respondent-badge-pill"
         style="padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: var(--volvo-navy);">
         <span id="respondent-badge">0 respondenten</span> • <span id="tens-total-badge">0× een 10</span>
       </div>
@@ -2189,7 +2945,7 @@
     <section class="kpi-grid">
       <!-- Card 1: OSAT -->
       <article class="glass-card osat-hero-card animate-in" style="--delay: 80ms;">
-        <div class="card-kicker">OSAT Score (Algemene Tevredenheid)</div>
+        <div class="card-kicker" id="kpi-osat-kicker">OSAT Score (Algemene Tevredenheid)</div>
         <div class="osat-main-row">
           <div>
             <div class="big-metric" id="kpi-osat">--%</div>
@@ -2208,7 +2964,7 @@
           </div>
         </div>
         <div style="font-size: 0.8rem; opacity: 0.82; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 10px;">
-          Cumulatief 2026: <strong id="kpi-osat-ytd">--%</strong> • Doel: <strong>&gt; Land</strong>
+          Cumulatief <span id="kpi-osat-year-label">2026</span>: <strong id="kpi-osat-ytd">--%</strong> • Doel: <strong>&gt; Land</strong>
         </div>
       </article>
 
@@ -2222,7 +2978,7 @@
             <span style="font-size: 0.76rem; color: var(--text-muted);">t.o.v. vorige maand</span>
           </div>
         </div>
-        <div
+        <div class="card-footer-muted" id="rank-card-month-footer"
           style="font-size: 0.78rem; color: var(--text-secondary); border-top: 1px solid rgba(0,48,87,0.08); padding-top: 10px; margin-top: 14px;">
           Landelijke ranking Nederlandse Volvo-dealers
         </div>
@@ -2237,19 +2993,19 @@
             🎯 Doel: Top 20 van Nederland
           </div>
         </div>
-        <div
+        <div class="card-footer-muted" id="rank-card-cum-footer"
           style="font-size: 0.78rem; color: var(--text-secondary); border-top: 1px solid rgba(0,48,87,0.08); padding-top: 10px; margin-top: 14px;">
           Jaarstand Volvo Cars Nederland
         </div>
       </article>
 
-      <!-- Card 4: CSA KPI's -->
+      <!-- Card 4: CSA / Sales Proces KPI's -->
       <article class="glass-card stat-card animate-in" style="--delay: 260ms;">
-        <div class="card-kicker">CSA KPI-Scores (Doelstellingen)</div>
+        <div class="card-kicker" id="kpi-card4-title">CSA KPI-Scores (Doelstellingen)</div>
         <div class="csa-list">
           <div>
             <div class="csa-item-head">
-              <span>Begrip klantbehoefte <small style="color:var(--text-muted)">(doel 69%)</small></span>
+              <span><span id="kpi1-label">Begrip klantbehoefte</span> <small id="kpi1-target" style="color:var(--text-muted)">(doel 69%)</small></span>
               <strong id="kpi-begrip-val">--%</strong>
             </div>
             <div class="csa-bar-track">
@@ -2258,7 +3014,7 @@
           </div>
           <div>
             <div class="csa-item-head">
-              <span>Ontvangen toelichting <small style="color:var(--text-muted)">(doel 66%)</small></span>
+              <span><span id="kpi2-label">Ontvangen toelichting</span> <small id="kpi2-target" style="color:var(--text-muted)">(doel 66%)</small></span>
               <strong id="kpi-toelichting-val">--%</strong>
             </div>
             <div class="csa-bar-track">
@@ -2267,7 +3023,7 @@
           </div>
           <div>
             <div class="csa-item-head">
-              <span>Right First Time (RFTIT) <small style="color:var(--text-muted)">(doel 93%)</small></span>
+              <span><span id="kpi3-label">Right First Time (RFTIT)</span> <small id="kpi3-target" style="color:var(--text-muted)">(doel 93%)</small></span>
               <strong id="kpi-rftit-val">--%</strong>
             </div>
             <div class="csa-bar-track">
@@ -2278,7 +3034,7 @@
       </article>
     </section>
 
-    <!-- ROW 2: CUSTOMER HERO (PST) & VESTIGINGEN / HISTORIE MATRIX -->
+    <!-- ROW 2: CUSTOMER HERO (PST / VERKOOP) & VESTIGINGEN / HISTORIE MATRIX -->
     <section class="mid-grid">
       <!-- Customer Hero Card -->
       <article class="glass-card hero-pst-card animate-in" style="--delay: 320ms;">
@@ -2310,8 +3066,9 @@
             </button>
           </div>
 
-          <div class="card-kicker" style="margin-bottom: 10px;">PST Ranking — Aantal 10’en deze maand</div>
+          <div class="card-kicker" id="hero-ranking-title" style="margin-bottom: 10px;">PST Ranking — Aantal 10’en deze maand</div>
           <div class="pst-leaderboard" id="pst-leaderboard-list"></div>
+          <button type="button" id="toggle-ranking-more-btn" class="icon-pill-btn" style="margin-top: 10px; width: 100%; justify-content: center; display: none;">Meer tonen</button>
         </div>
       </article>
 
@@ -2330,9 +3087,9 @@
                 <tr>
                   <th>Vestiging</th>
                   <th>OSAT</th>
-                  <th>Begrip (69)</th>
-                  <th>Toel. (66)</th>
-                  <th>RFTIT (93)</th>
+                  <th id="th-kpi1">Begrip (69)</th>
+                  <th id="th-kpi2">Toel. (66)</th>
+                  <th id="th-kpi3">RFTIT (93)</th>
                   <th>Resp.</th>
                   <th>10’en</th>
                 </tr>
@@ -2380,10 +3137,10 @@
         </div>
       </article>
 
-      <article class="glass-card review-card animate-in"
+      <article class="glass-card review-card animate-in" id="tip-month-card"
         style="--delay: 560ms; background: linear-gradient(145deg, rgba(255,255,255,0.84), rgba(0,48,87,0.06));">
         <div>
-          <div class="card-kicker" style="color: var(--volvo-navy);">🎯 Tip van de Maand (Focuspunten)</div>
+          <div class="card-kicker" id="tip-month-kicker" style="color: var(--volvo-navy);">🎯 Tip van de Maand (Focuspunten)</div>
           <div class="quote-box" style="font-style: normal; font-weight: 700; color: var(--volvo-navy);"
             id="tip-month-quote">“Doe alsof het je eigen auto is”</div>
           <div id="tip-month-body"></div>
@@ -2395,20 +3152,37 @@
       </article>
     </section>
 
-    <!-- ROW 4: CONCRETE FOCUSPUNTEN VOOR DE WERKPLAATS / PST'ERS -->
-    <section class="glass-card focus-card animate-in" style="--delay: 620ms;">
+    <!-- ROW 4: DOELBEWUST ZOEKEN & FILTEREN IN ALLE REVIEWS VAN DE MAAND -->
+    <section class="glass-card review-explorer-card animate-in" id="review-explorer-section" style="--delay: 620ms;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <div>
-          <div class="card-kicker">Actiepunten voor het Team</div>
-          <h2 style="font-size: 1.18rem; font-weight: 700; margin-top: 3px;">Focuspunten: Begrip van klantbehoefte &amp;
-            Ontvangen toelichting</h2>
+          <div class="card-kicker">Review Verkenner • Deze Maand</div>
+          <h2 style="font-size: 1.18rem; font-weight: 700; margin-top: 3px;">Zoek &amp; Filter in Klantreviews</h2>
         </div>
-        <span style="font-size: 0.8rem; color: var(--text-muted);">Praktische handvatten voor elke werkorder</span>
+        <span id="review-explorer-count" class="tens-pill" style="font-size: 0.78rem;">0 reviews</span>
       </div>
-      <div class="focus-columns">
-        <ul class="focus-list" id="focus-list-left"></ul>
-        <ul class="focus-list" id="focus-list-right"></ul>
+
+      <div class="review-filter-bar">
+        <input
+          type="search"
+          id="review-search-input"
+          class="review-search-input"
+          placeholder="🔍 Zoek op trefwoord, opmerking, score of medewerker..."
+          aria-label="Zoek in reviews"
+        />
+        <select id="review-pst-filter" class="review-pst-select" aria-label="Filter op medewerker">
+          <option value="ALL">Alle medewerkers</option>
+        </select>
       </div>
+
+      <div class="review-filter-pills" id="review-sentiment-pills">
+        <button type="button" class="review-filter-pill active" data-review-filter="all">Alle reviews</button>
+        <button type="button" class="review-filter-pill" data-review-filter="positive">★ Alleen positief (9–10)</button>
+        <button type="button" class="review-filter-pill" data-review-filter="negative">💡 Alleen negatief / leermoment (≤ 8)</button>
+        <button type="button" class="review-filter-pill" data-review-filter="with_comment">💬 Alleen met opmerking</button>
+      </div>
+
+      <div class="review-explorer-list" id="review-explorer-list"></div>
     </section>
 
     <!-- APPLE GLASS FOOTER MET OFFICIEEL LOGO -->
@@ -2435,68 +3209,90 @@
         <button id="close-upload-btn" class="icon-pill-btn">✕ Sluiten</button>
       </div>
 
-      <!-- Stap 1: Excel Upload -->
+      <!-- Stap 1: Excel Upload (Gecombineerd Service + Sales) -->
       <div style="margin-top: 18px;">
-        <strong style="font-size: 0.92rem;">Stap 1: Sleep jouw One Voice Excel-export hierin</strong>
+        <strong style="font-size: 0.92rem;">Stap 1: Sleep jouw One Voice Excel-export hierin (Service + Sales in 1x)</strong>
         <div class="dropzone" id="excel-dropzone">
           <div style="font-size: 1.8rem; margin-bottom: 6px;">📊</div>
           <div style="font-weight: 700; color: var(--volvo-navy);">Klik of sleep
             <code>Volvo_Cars_Responses_Export.xlsx</code> hierheen</div>
-          <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Filtert automatisch op <em>Type
-              evenement = Service</em> en herkent Echt, Venlo &amp; Boxmeer</div>
+          <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Herkent automatisch zowel <strong>Service</strong> als <strong>Sales</strong> (<em>Aflevering / Proefrit / Sign-up en Shop</em>) voor Echt, Venlo &amp; Boxmeer</div>
           <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" style="display:none;" />
         </div>
         <div id="upload-parse-status"
           style="margin-top: 10px; font-size: 0.86rem; font-weight: 600; color: var(--green);"></div>
       </div>
 
-      <!-- Stap 2: 3 handmatige cijfers per vestiging -->
+      <!-- Stap 2: Landelijke posities (Service + Sales) in één overzicht -->
       <div style="margin-top: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <strong style="font-size: 0.92rem;">Stap 2: Vul de landelijke positie (van 82) per vestiging in</strong>
+          <strong style="font-size: 0.92rem;">Stap 2: Vul de landelijke positie (van 82) per vestiging in (Service &amp; Sales)</strong>
           <select id="admin-target-month" class="month-pill-select"></select>
         </div>
 
-        <div class="rank-inputs-grid">
-          <div class="rank-box">
-            <h4>📍 Echt (6NL134000)</h4>
-            <div class="rank-pair">
-              <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="rank-Echt-month" min="1"
-                  max="82" placeholder="16" /></div>
-              <div><label>Cumulatief</label><input class="glass-input" type="number" id="rank-Echt-cum" min="1" max="82"
-                  placeholder="19" /></div>
+        <div class="dept-rank-section">
+          <div style="font-size: 0.82rem; font-weight: 800; color: var(--volvo-navy);">🔧 Service — Landelijke Positie (#/82)</div>
+          <div class="rank-inputs-grid" style="margin-top: 8px;">
+            <div class="rank-box">
+              <h4>📍 Echt (6NL134000)</h4>
+              <div class="rank-pair">
+                <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="rank-Echt-month" min="1" max="82" placeholder="16" /></div>
+                <div><label>Cumulatief</label><input class="glass-input" type="number" id="rank-Echt-cum" min="1" max="82" placeholder="19" /></div>
+              </div>
+            </div>
+            <div class="rank-box">
+              <h4>📍 Venlo (6NL178800)</h4>
+              <div class="rank-pair">
+                <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="rank-Venlo-month" min="1" max="82" placeholder="14" /></div>
+                <div><label>Cumulatief</label><input class="glass-input" type="number" id="rank-Venlo-cum" min="1" max="82" placeholder="17" /></div>
+              </div>
+            </div>
+            <div class="rank-box">
+              <h4>📍 Boxmeer (6NL199600)</h4>
+              <div class="rank-pair">
+                <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="rank-Boxmeer-month" min="1" max="82" placeholder="22" /></div>
+                <div><label>Cumulatief</label><input class="glass-input" type="number" id="rank-Boxmeer-cum" min="1" max="82" placeholder="24" /></div>
+              </div>
             </div>
           </div>
-          <div class="rank-box">
-            <h4>📍 Venlo (6NL178800)</h4>
-            <div class="rank-pair">
-              <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="rank-Venlo-month" min="1"
-                  max="82" placeholder="14" /></div>
-              <div><label>Cumulatief</label><input class="glass-input" type="number" id="rank-Venlo-cum" min="1"
-                  max="82" placeholder="17" /></div>
+        </div>
+
+        <div class="dept-rank-section sales-rank-section">
+          <div style="font-size: 0.82rem; font-weight: 800; color: #0369a1;">🚗 Sales — Landelijke Positie (#/82)</div>
+          <div class="rank-inputs-grid" style="margin-top: 8px;">
+            <div class="rank-box">
+              <h4>📍 Echt (6NL134000)</h4>
+              <div class="rank-pair">
+                <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="sales-rank-Echt-month" min="1" max="82" placeholder="12" /></div>
+                <div><label>Cumulatief</label><input class="glass-input" type="number" id="sales-rank-Echt-cum" min="1" max="82" placeholder="15" /></div>
+              </div>
             </div>
-          </div>
-          <div class="rank-box">
-            <h4>📍 Boxmeer (6NL199600)</h4>
-            <div class="rank-pair">
-              <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="rank-Boxmeer-month" min="1"
-                  max="82" placeholder="22" /></div>
-              <div><label>Cumulatief</label><input class="glass-input" type="number" id="rank-Boxmeer-cum" min="1"
-                  max="82" placeholder="24" /></div>
+            <div class="rank-box">
+              <h4>📍 Venlo (6NL178800)</h4>
+              <div class="rank-pair">
+                <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="sales-rank-Venlo-month" min="1" max="82" placeholder="10" /></div>
+                <div><label>Cumulatief</label><input class="glass-input" type="number" id="sales-rank-Venlo-cum" min="1" max="82" placeholder="14" /></div>
+              </div>
+            </div>
+            <div class="rank-box">
+              <h4>📍 Boxmeer (6NL199600)</h4>
+              <div class="rank-pair">
+                <div><label>Maand (#/82)</label><input class="glass-input" type="number" id="sales-rank-Boxmeer-month" min="1" max="82" placeholder="18" /></div>
+                <div><label>Cumulatief</label><input class="glass-input" type="number" id="sales-rank-Boxmeer-cum" min="1" max="82" placeholder="20" /></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Stap 3: AI Focuspunten & Tip van de Maand Generator (op basis van ANONIEME leermoment-reviews) -->
+      <!-- Stap 3: AI Focuspunten & Tip van de Maand Generator (Service & Sales in 1 workflow) -->
       <div class="ai-workflow-box">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
           <div>
             <strong style="font-size: 0.92rem; color: var(--volvo-navy);">Stap 3: Genereer ‘Tip van de Maand’ &amp;
-              Focuspunten met AI (100% Anoniem)</strong>
+              Focuspunten met AI (Service &amp; Sales • 100% Anoniem)</strong>
             <div id="bad-reviews-status" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">
-              Upload eerst het Excel-bestand in Stap 1 (of selecteer een maand met verbeterpunten) om de anonieme
-              leermomenten te kunnen downloaden.
+              Kies Service of Sales om de anonieme leermomenten + AI-prompt te downloaden of te kopiëren.
             </div>
           </div>
           <span id="bad-reviews-count-pill" class="tens-pill"
@@ -2504,7 +3300,13 @@
             leermomenten</span>
         </div>
 
-        <!-- Knoppen naast elkaar: 1. Download slechte reviews deze maand (grijs totdat data er is) + 2. Kopieer AI Prompt -->
+        <!-- Tabs voor AI-prompt: Service vs Sales -->
+        <div class="batch-dept-tabs" role="tablist">
+          <button type="button" class="batch-tab-btn active" id="ai-tab-service" data-ai-dept="service">🔧 Service Leermomenten</button>
+          <button type="button" class="batch-tab-btn" id="ai-tab-sales" data-ai-dept="sales">🚗 Sales Leermomenten</button>
+        </div>
+
+        <!-- Knoppen naast elkaar: Download slechte reviews + Kopieer AI Prompt -->
         <div class="ai-actions-grid">
           <button type="button" id="download-bad-reviews-btn" class="btn-primary" disabled>
             🔒 Download slechte reviews deze maand (.txt)
@@ -2514,48 +3316,81 @@
           </button>
         </div>
 
-        <!-- Klaargezette AI Prompt direct zichtbaar / uitklapbaar naast de knop -->
+        <!-- Klaargezette AI Prompt direct zichtbaar / uitklapbaar -->
         <details style="margin-top: 10px;">
           <summary style="cursor: pointer; font-size: 0.8rem; font-weight: 700; color: var(--volvo-blue);">
-            👁️ Bekijk of bewerk de klaargezette AI-prompt (voor ChatGPT / Copilot / Claude)
+            👁️ Bekijk de klaargezette AI-prompt (voor ChatGPT / Copilot / Claude)
           </summary>
           <div class="ai-prompt-preview" id="ai-prompt-preview-box"></div>
         </details>
 
-        <!-- Invulvelden voor de AI-conclusie die het vak "Tip van de Maand" op het dashboard vult -->
-        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0, 48, 87, 0.1);">
-          <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px;">
-            <div>
-              <label
-                style="font-size: 0.78rem; font-weight: 700; color: var(--volvo-navy); display: block; margin-bottom: 4px;">Hoofdtitel
-                / Kernquote in ‘Tip van de Maand’</label>
-              <input class="glass-input" type="text" id="admin-tip-quote"
-                placeholder="Bijv. Focuspunten deze maand: Duidelijke afspraken &amp; proactieve updates" />
+        <!-- Invulvelden voor Service én Sales AI-conclusies naast elkaar -->
+        <div class="batch-tips-grid">
+          <div class="batch-tip-col">
+            <div style="font-size: 0.82rem; font-weight: 800; color: var(--volvo-navy); margin-bottom: 8px;">🔧 Service — Tip van de Maand</div>
+            <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+              <div>
+                <label style="font-size: 0.74rem; font-weight: 700; color: var(--volvo-navy); display: block; margin-bottom: 3px;">Kernquote</label>
+                <input class="glass-input" type="text" id="admin-tip-quote" placeholder="Doe alsof het je eigen auto is" />
+              </div>
+              <div>
+                <label style="font-size: 0.74rem; font-weight: 700; color: var(--volvo-navy); display: block; margin-bottom: 3px;">Bron / Auteur</label>
+                <input class="glass-input" type="text" id="admin-tip-author" placeholder="AI Klantanalyse" />
+              </div>
             </div>
-            <div>
-              <label
-                style="font-size: 0.78rem; font-weight: 700; color: var(--volvo-navy); display: block; margin-bottom: 4px;">Ondertekening
-                / Bron</label>
-              <input class="glass-input" type="text" id="admin-tip-author"
-                placeholder="Bijv. AI Klantanalyse • Focuspunten" />
+            <div style="margin-top: 8px;">
+              <label style="font-size: 0.74rem; font-weight: 700; color: var(--volvo-navy); display: block; margin-bottom: 3px;">AI Focuspunten Service (1 per regel)</label>
+              <textarea class="glass-textarea" rows="4" id="admin-tip-body"
+                placeholder="• **Zorg voor een duidelijke werkorder.** ..."></textarea>
             </div>
           </div>
-          <div style="margin-top: 10px;">
-            <label
-              style="font-size: 0.78rem; font-weight: 700; color: var(--volvo-navy); display: block; margin-bottom: 4px;">
-              Plak hier de AI Focuspunten voor in het vak ‘Tip van de Maand’ (1 focuspunt per regel,
-              <code>**Vetgedrukt**</code> wordt automatisch opgemaakt)
-            </label>
-            <textarea class="glass-textarea" rows="4" id="admin-tip-body"
-              placeholder="• **Zorg voor een duidelijke werkorder.** Stel bij het maken van de afspraak de juiste vragen en noteer alle relevante informatie volledig in de werkorder.&#10;• **Geef de klant een zo nauwkeurig mogelijke prijsopgave.** Licht toe dat diagnose tijd én geld kost, en stem extra onderzoek altijd vooraf af.&#10;• **Houd de klant op de hoogte** van de voortgang. Informeer de klant bij vertraging, extra werkzaamheden of aanvullende kosten."></textarea>
+
+          <div class="batch-tip-col" style="border-color: rgba(2, 132, 199, 0.24);">
+            <div style="font-size: 0.82rem; font-weight: 800; color: #0369a1; margin-bottom: 8px;">🚗 Sales — Tip van de Maand</div>
+            <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;">
+              <div>
+                <label style="font-size: 0.74rem; font-weight: 700; color: #0369a1; display: block; margin-bottom: 3px;">Kernquote</label>
+                <input class="glass-input" type="text" id="admin-sales-tip-quote" placeholder="Elke aflevering een beleving" />
+              </div>
+              <div>
+                <label style="font-size: 0.74rem; font-weight: 700; color: #0369a1; display: block; margin-bottom: 3px;">Bron / Auteur</label>
+                <input class="glass-input" type="text" id="admin-sales-tip-author" placeholder="AI Klantanalyse Sales" />
+              </div>
+            </div>
+            <div style="margin-top: 8px;">
+              <label style="font-size: 0.74rem; font-weight: 700; color: #0369a1; display: block; margin-bottom: 3px;">AI Focuspunten Sales (1 per regel)</label>
+              <textarea class="glass-textarea" rows="4" id="admin-sales-tip-body"
+                placeholder="• **Proactieve updates tijdens levertijd.** ..."></textarea>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Stap 4: 1 bestand genereren voor GitHub map 'maandoverzichten' -->
+      <!-- Stap 4: Alles-in-1 Cadeaubonnen + data.js opslaan -->
       <div style="margin-top: 18px;">
-        <strong style="font-size: 0.92rem; display: block; margin-bottom: 8px;">Stap 4: Sla het maandoverzicht op &amp;
-          publiceer</strong>
+        <strong style="font-size: 0.92rem; display: block; margin-bottom: 8px;">Stap 4: Cadeaubonnen uitdraaien &amp; maandoverzicht opslaan</strong>
+
+        <!-- Beide Cadeaubon PDF's in 1 klik -->
+        <div style="padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(245, 196, 0, 0.14), rgba(0, 48, 87, 0.04)); border: 1px solid rgba(245, 196, 0, 0.45); margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="flex: 1 1 260px;">
+              <div style="font-size: 0.84rem; font-weight: 800; color: var(--volvo-navy);">🏆 Maandelijkse Customer Hero Cadeaubonnen (Service + Sales)</div>
+              <div id="batch-voucher-summary" style="font-size: 0.77rem; color: var(--text-secondary); margin-top: 2px;">Genereert direct beide A4 PDF-certificaten achter elkaar.</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <select id="batch-voucher-gift-type" class="month-pill-select" style="font-size: 0.8rem; padding: 7px 12px;">
+                <option value="bol">🛍️ Bol.com bon € 25,-</option>
+                <option value="custom">✨ Custom cadeau...</option>
+              </select>
+              <input id="batch-voucher-custom-text" class="glass-input" type="text" placeholder="Custom cadeau..." style="display:none; width: 190px; padding: 7px 11px; font-size: 0.82rem;" />
+              <button type="button" id="download-both-vouchers-btn" class="btn-voucher" style="padding: 9px 15px; font-size: 0.82rem;">
+                🎁 Download Beide Cadeaubon PDF's (Service + Sales)
+              </button>
+            </div>
+          </div>
+          <div id="batch-voucher-status" style="margin-top: 6px; font-size: 0.78rem; font-weight: 600; color: var(--green);"></div>
+        </div>
+
         <div class="action-buttons-row" style="margin-top: 0;">
           <button id="download-datajs-btn" class="btn-primary">
             ⬇️ Download <code>data.js</code> (voor map <code>maandoverzichten/</code>)
@@ -2769,13 +3604,88 @@
       "6NL199600": "Boxmeer"
     };
 
-    let appData = window.VOLVO_RUTTEN_DATA || { responses: [], nationalRanks: {} };
+    let appData = window.VOLVO_RUTTEN_DATA || { responses: [], salesResponses: [], nationalRanks: {}, salesNationalRanks: {} };
+    let currentDept = "service"; // "service" | "sales"
     let currentBranch = "Totaal";
     let currentMonth = appData.latestMonth || "2026-10";
     let topReviewIdx = 0;
     let tipReviewIdx = 0;
     let currentTopReviews = [];
     let currentTipReviews = [];
+
+    const DEFAULT_SALES_FOCUS_LEFT = [
+      {
+        title: "Diepgaande behoefteanalyse bij proefrit & offerte",
+        text: "Breng het gebruikspatroon, laadmogelijkheden en persoonlijke wensen scherp in kaart en bevestig dit in een heldere samenvatting."
+      },
+      {
+        title: "Proactieve updates tijdens de levertijd",
+        text: "Informeer de klant actief over productiestatus, transport en kentekenaanvraag zonder dat de klant zelf hoeft te bellen."
+      }
+    ];
+    const DEFAULT_SALES_FOCUS_RIGHT = [
+      {
+        title: "Vlekkeloze aflevering & uitleg bediening",
+        text: "Neem uitgebreid de tijd voor Google Automotive, rijhulpsystemen, Volvo Cars App en laadinstellingen bij aflevering."
+      },
+      {
+        title: "Warm nazorgmoment na 1 week",
+        text: "Bel of mail de klant kort na aflevering om vragen te beantwoorden en de ervaring op een 10-niveau te borgen."
+      }
+    ];
+    const DEFAULT_SERVICE_FOCUS_LEFT = [
+      {
+        title: "Zorg voor een duidelijke werkorder",
+        text: "Stel bij het maken van de afspraak de juiste vragen en noteer alle relevante informatie en bijzonderheden volledig."
+      },
+      {
+        title: "Geef een nauwkeurige prijsopgave",
+        text: "Licht toe dat diagnose tijd en geld kost en stem extra onderzoek altijd vooraf af met de klant."
+      }
+    ];
+    const DEFAULT_SERVICE_FOCUS_RIGHT = [
+      {
+        title: "Houd de klant op de hoogte",
+        text: "Informeer de klant proactief bij vertraging, extra werkzaamheden of aanvullende kosten."
+      },
+      {
+        title: "Heldere toelichting bij ophalen",
+        text: "Loop de uitgevoerde werkzaamheden en factuur rustig door zodat de klant precies weet wat er is gedaan."
+      }
+    ];
+
+    const DEPT_CONFIG = {
+      service: {
+        label: "Service",
+        subtitle: "Aftersales & Service Klanttevredenheid • Bron: One Voice Portal",
+        osatKicker: "OSAT Score (Algemene Tevredenheid)",
+        osatTarget: 67,
+        card4Title: "CSA KPI-Scores (Doelstellingen)",
+        kpi1: { label: "Begrip klantbehoefte", short: "Begrip (69)", target: 69 },
+        kpi2: { label: "Ontvangen toelichting", short: "Toel. (66)", target: 66 },
+        kpi3: { label: "Right First Time (RFTIT)", short: "RFTIT (93)", target: 93 },
+        rankingTitle: "PST Ranking — Aantal 10’en deze maand",
+        emptyHeroTitle: "Nog geen PST-data",
+        focusTitle: "Focuspunten: Begrip van klantbehoefte & Ontvangen toelichting",
+        focusSub: "Praktische handvatten voor elke werkorder",
+        voucherSubtitle: "Uitgeroepen tot nr. 1 PST'er met de meeste 10'en in de One Voice klanttevredenheid"
+      },
+      sales: {
+        label: "Sales",
+        subtitle: "Sales & Aflevering Klanttevredenheid • Bron: One Voice Portal",
+        osatKicker: "OSAT Score (Sales Tevredenheid)",
+        osatTarget: 80,
+        card4Title: "Sales Proces KPI-Scores (Doelstellingen)",
+        kpi1: { label: "Begrip van klantbehoeftes", short: "Begrip (80)", target: 80 },
+        kpi2: { label: "Uitleg bediening & functies", short: "Uitleg (80)", target: 80 },
+        kpi3: { label: "Updates bestelstatus", short: "Updates (75)", target: 75 },
+        rankingTitle: "Verkoopadviseur Ranking — Aantal 10’en deze maand",
+        emptyHeroTitle: "Nog geen Sales-data",
+        focusTitle: "Focuspunten: Behoefteanalyse, Bestelupdates & Vlekkeloze Aflevering",
+        focusSub: "Praktische handvatten voor elke verkoop & aflevering",
+        voucherSubtitle: "Uitgeroepen tot nr. 1 Verkoopadviseur met de meeste 10'en in de One Voice klanttevredenheid"
+      }
+    };
 
     // Ingebouwde base64 fallback voor het officiële VOLVO | Rutten logo (werkt ook als los HTML-bestand)
     const OFFICIAL_LOGO_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATAAAAA0CAYAAAANHWRRAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABNlSURBVHhe7Z0PlB1Vfcf3Xwgg/8lm9829v3vnbbbEEhQkWlEp/qFSKtjaqtRC/xxtEQRFkxYFCxVbKlXCH1FRexREabVpa3sIhR6UbrBBQppk585mSWTBgPwLSRNC/uzOnbfJ9Hxn7qyzd99u3r73djen537OuSebeXfunbkz853f73d/M9PS4nA4HA6Hw+FwOByO/yckSUubDsSSJBQn5sv2rS13JYNLjhhf85ckLS2t6b9JS2vc75+RKFmOlX9WpOQVySA/ya7vcDgcTQMCtGPNgmP1Bv76ZGN3pw79lclmdjIEaXcoToxD/5FEMQ5xQymuu3JlS/tIIN8JwcNvceBfrpUfDveLt2klt8ShXI22ius4HA5H4yQtrcnKlnZYV1qJD0C4tJL/Gim5TQ/4vx9t4L2RErdpJXdG/fLKWJX/OK0PIUvX6zxmz3pvQRzKW6JAPKRD8cEolH1ayeFYyV1aSY2/db/4tN21w+FwNETS5x+p++Ul8cby6fGAuEqHckQreVAreUCr9O9dWomKVnJUB3I4CsRle+FeDizsSoZ6O7WSq2Llr9VK7jPrRDpM/03GSiBHtZLr7b4dDoejIeAyaiWfjwJappV8zIjNL8VnfIE1tXkkEDdtH+w8Busnqrw4DqUy4mXXz8torORGu2+Hw+FoiEj556dWEyyszPKyxWecgMXK/3IxmJ/c0NK2X8kztZJbq9QvrCduG9+zw+FwNMhIWD7HuH+26EwosZLbhzfKt0SqvHh43SJCDAxtROtpkQ7lU3b9sfVCf89wIM62+3Y4HI6G2IsZRyU32aIzSdE6lC9qJZ+LlNwcK/HdOJC3aiX7jXtp10f8axgB/q19/pF23w6Hw9EQSV9Lh1Z0mg79wLiSmRuJWFgW0N+vlYwncS/hduK3YvwL9dDO3kjJn2slvpBsWXCs3a/D4XA0hTQlIhQn6kB8EQF9reRLcSgfrYTi01EgPx4F8n4jVuMFLJQj5jdYZNvS1Aslt8ahvCMakBcggTVJWjrs/hwOh2NGyHO88PfQA73zK6FcHgVixyQWGMqqPY+zk2HJJX3v6EDiq92mw+FwzBpJ0tJeQRZ9IPsLeWG2cKUlDtO8r4vzgL7D4XDMKfGmnjfFSr6sAzHRbZxYDsYD8lvP/ZQfZbfjcDgcs06s5AoTnLfFqnoJ5ea9atFCux2Hw+GYdWLlf2cqt7FKGdHKv9a5kQ6HY87Robw+xgPYgaikZWKqRLWydpvqeo3dlsPhcMwqiGfhXV56oHxRRYlzR5QsR0p+bUq3MpQqGeo9zm7L4XA4Zh0845imVKxfOm+kX16MxNQJb5kolDiUO3Xov9Zux+FwOGYdJKCmLzJU4rZYyd01uJBRFNAKux2HwzEztHPO30HElhfKMiHYp4jYx3y/2/c87+iWlvFvH62B9s7OzmO6uibEgyZbftiQZuQP9R63b53frUP/MzqQeLyollQKlDgK5Cq7zSmRsnTmoYv3BiJaZFbpYIydPrFOVjhv+N3Vbb29vfMZY6egPaLSG/MiRGkpY+yM3t6T4CfPs1esk9ZSqSSwj/a+FAv69X3/BHvlOmnlnDO7j2oFY+376UOsrVIuKFXfTu8Nvu/B9J7uhVKkdcmSJUd4nrcA7WGsi2OPfoTo6kEdXEj2ynMBY+xkKWUJ227/NhvguDDGVhCxA0RsmIjtLxYh2B4ido85b2reRrTLOVslhHdHcTnn/CjOvQeJ2K3F5XMFXomzb9Dvjgf9M+JQLI0H6I2VgfJ5sfLxbq/hqdzFqgUJr6F/jd3PlBCxSpUyakr+/xEi7z7UxwlOxHZOVp/z0iV2H9OgFRcsEQuJ2N5C2zhBUPC3JmJP4S5nr1wPEEvO+VdMu1ONw27OS79rr18P6JOIfaHKOFfr938556+DcBCxv6y2nULwmIg9jruz3VetZBeNh3F4kYihvXwb8vHHv7uJ2GqcA/b6cwHn3p9y7v2VEdVZpyBgcalU+tVyuSR7ekoCBWJPxC43Y/kdY4nVBIQK48y59+3icrRB5D1CxO4sLp8L8BbWKBA/iZCsisB89hJDCBbKdNIniuWZfQPlLruvKSHyrjDlH9OLg7OEaKyMcs6+CXNYCHYh6uOgCcE/yrn3OSL+anZi80HO+SfQDuf8V+w+agEXtRDsMnOR4MJE//s5925C30LwS4nYLiJ20FxQENUf4mDbbU2TNs75280+XgvBKOw/+hqCa4Btk7KrbK9cJ22e5701G3e2zIh1cdwPcs42Z/3yjwqRftmlLbOG2MeI2GNmjPYJwT+PdoRgH6zXMvI8b7EQ7KdELDL7jG14PDse3vtwARoBw3JckE9JyS6w25ltOC9divPwcBCwBQvStyXAyspLG36HBUbEX5rOuZMLGJF3V3F5QcC+Xlw+m+ARIVhaOrOyJnvDRL1lU/ErRrWSDnh3d3cnEXvaupAOcM6+W8XnbjcXO074Yc69i83FU7OZbNGOA2zEI7+ARom8fzN9p9uYCY0H0cy3r0Lk3Qzxsxusg3wMnivuP5H338ayqXffpiI90YnY9ZkgjxPOXeakLz6JD3dXGiGHoKxOx6eBh1+xPo5x4aaRkGB7Edsxbnob6hCxNYU66BuWYe8MjUtNHE4CNon1245jyzl7GVY0XEkpvbd6nkeFcWtDeAbndnYT717COf8tGAVE3o+E8H4D5wHWz5azJzhnDwjBzkXoI28Hf2NZVqf0mybkk547S5e2zENIhqj062gLbaKeEN7bqlzbU5Ks946OlPxxDQH5aZdYyW17VVd92fjYSSLvw0aUxkSMc28Pkfc7+TfbQE9Pz/FEbMBYaM+amFTdJzLuOIzY9y3xHCby/qBYD3c5IrbOutCfPumktP+GMe7xBAGb7kGeLr5/wgmcs/6CeKdFCPao1TcuiOvMMdpvj089SMneYgSxOPaBFe9rh1hYIjvCufhkvVZfMzicBKyKBZYG3IVg9xOxFyBaRF2nEXkvcc7/sBCv7CBinyViryB+zLl3AxF73sTUYJlvhYFgQg5YjviaWV56P9o55ZRTcN7iutienb/og20WQpy6dOnSecai+5r5HeGZ54k4QgUvCMH+ZTrjlzzdc7xWco8tPs0omKkcXpeKe30gsEzkDVonMy6kh00gGeAiwmDiZN7FGDvXamba4MBh0K1+cUBfV6yHgeac/YdV78DChQun5zdPwjQFrAOi32DgfAwzczXu5oGT1bhqEIk2Y6XiJEyt00nu+tOCyLvSEiaUOy3XvI3zbtz9cfHkdWIhvHstC3FWOYwEDJbp8kI4BqGUqzL3MRWb5Zk7ObmAcWKv4EaGBdNxITPRY5s5Z48S0Zsgnr7vdwvB/gvnsrHe0N6dJvRyF9oxMVXMmu5mjJ1VqwGC93NVcxujKoJUR9na6Ads24UonT3OncjKPin5e7CTiJdwns6uIE5zfzPct0w4JgjYrnK5vLhYD4MuxAQBO0i0wKv1AEzFNAQM7uybheCfgUtn/VYXsGLRl7VvCZH3EKwhMzOFeCTctxEp2bvsNupBiNInqwjnrYUbFkCc8PyigHHu4RxZ6QQsFTCMCSymfeZmkMZoheA/Z4xdm2/fVAKGG3YdAtaG+DBESAjvvegnLyaui1DAJQUBG+a8ZezGhJgq3Fsp+e/VeiNOLbBAvlJFfBotB3Qgv9fX1+D5lMU70qlaHITChcx+AWXn3Lsjmwnjr8KXbpJwHE3E0WfxIsLgQzTHqO5C8hfh0hbr1cs0BKzdiMlOCL71W720wVWvYg3Blb6iq6troYn/HcTkhXHbGyaLm6Q3pGKfqy3rDvlOtgsJ0fuscyHZCk6sUiqVzkQqC6wZE0veLqUsw4XLr5EZEDDEomG5Qzx/JgTrR0EIwEwCjWKSByEWIv5VztmTxfQjz0N6lLdNCHZRzQI22HlMjE+nVbHCGigHIyV/lASc2f3VQzuCe1Xuypi+/7q5Cx/g3Pv7JswA5rQjFsP5uNk43OG/sWRJy9jJabarGK+BNXJXs7bDCNgvCu0Xg/ggzZUiovOMmOwjonOsZuoGs41ErM8a9wPZLC/7sYmRbevu7vabJRzYNyLvP8fH37xXkc6Sx3NM2ge2K5+JRF24HnmdOeFwEbBiEB+CxRj7AM5TITjyuMYEAwF6CJgQ7I9ywUB9KdNJnHECJmsUMCL251m4hd1O5P2FlPzqYiEqnZMZJfyrRN6mosWM3EYIGJH3oZoFrM8/Mlb+7dNITp26IFcsEHcnAx5hhtPur146iPi3zZR5fiHl6QsJrC+4UM08eY2LdLu5y6cXEyYQpOx+jxDdp2IGBQfKCBt+hxU4iGTGBi/mDmRMY3YoE6YJaRQhY+xdsLQYY+808T+IqElebJ6AYVuyYG+anlIM6Odjn944LPeuURA2WGqEO7e6K3DVkdCKOCQRu6UQVkCdnbDIGhz3hjkcBQwYC+obJpn1T/Lty2YC0zy7y/Oxy+pCXOqywOBCGrEc7w1ldek03BTzPjhnAw0L2OCSI6JAfOIQH6+ttcDyehapE81+jXRbln2fJqzCEssLrDAIx1equFXNADGuy4Rgz5jgZ0yEJM30gq5wnl5EMJd3COF9GcLTqIhmiaypW4x2i/ta2F/8zast391EFzLFnLwI/kLIi32OcO5tN1PnNZ1s06BDCAHr4IdGnNE3xhr9Iq4Dyys2ruYAUek8HCu7kdmGyPsI0hSMmzbrTCZgIItpsscxW0hEiNG2l8vlLtwocBOCwGQ3bf56zOQXBczkj/UhvQXng5nhNOcGBMz7Fv7u6TnxeKRLmJvuPRArk5h9FBF9yFwn726qgA31zo8C8XdVLLBqLuU+HaSfW3shVv52Hcpn41C+Wqh7UAdiHdxSu5+mYDKJ/5qI3UjE/iYvMyReRdqRIoCpX87Z94j4PwjB74W7iDQCxOLsFRoAJvwFQnBMX2Nf8/3E38VSbfl1RkSbSRuyuLME1bQ/jP2NQng34G5b64lWJ60mgxx93p2PO44B5/wOzkvnN/ERrobhnP8arOO5mkgwAvQlCL0tYDiHs2Tl1AhY7fud3aiP42hulrcIUbpWCLYFQoN6uYBBkInYfVnKg3czhBrHvTCJNYAYLGOZK8o5/zOEFog4rLPlQnjYJoR6foBZyqxfHD8WWAKGp15erDUGhlQqiE2kxCPWY0IHogCfPyuIVygPxKG4235BYSXwryl8/xFtPIjcsmKdZoKdwgbYpSGrp0bQNwbbLjPRf5q3U2dp9raAybbnkCdZE8j7tscdZSb2tREwHnO2TUZoLsdM8SRx2PxG/ACeaMD2GqsNSeB4wuMpotIyk395X1EEMblCxNcjPQIhlDweaR4ef4xz9rBJdE6Pl+d5ryViD2XeC1d4gsNkCJi4bfrUB1xPHNuUxVlazvdNGOSQ44jX4uzfIN5rJ7HGodwT95cvHbdM4WO0AmGG8W3g02tKbhkTsEDe696F73DMDbjo55nnHKsKAMQDv5ucQZAKCtxCFIiMSXvARTzWBupjPdP2mOjk/ZnlxRtaR+5uQghNf3l76XZWEdl29F/YtklJP14biIt0aCWxZm9bfVAH4p8sAdsePTHxsUKIoA7k9abeaBT4X4RbatdzOByOppGortfESq41woMY1rBWUuEDtJVQXBMj3jUmYKKC5cnWiZNNCNaPDogLzXOUo1Egb8HMpl3P4XA4msau9T3HR4Hsg9sXh/6eSImrks3s5ORn3gIdCHyJG3EvCJvWyg+TLeQVHz8sEiv/zWMvOAzEDxLnQjocjpkkFTAl18DyGgnkR/Ivb2O5VuJ/zIxiJQr8byZbWtJZ08nAW1qjQKxKBSwUK5PnnIA5HI4ZJBnkvemHapXsL8asMMsYBfLjcAljJR9GrGz8mhMZeqB3fqTk1ekHbZV8bMbSKBwOhwMgeTUK5PZ4U/rA+Dj0RnFq+puSK2rJph9Lhk0FzH85Wd+cRwEdDodjAhAcreQ/x8r/CYL59u871iw4FtZXrOSaWiywVMD65ZXGAhvdH4qldr6Yw+FwNIUsd8sPY8wYmtjXuN+HeudXQv8aHcjhWuJZELA49JfFSu6Ildyllf85l0rhcDhmBN3vvy9Scls0IKu+RhyfTxtV9NuIgyX9/gmHeq4RaRNayRu18p/UoY/8sQ07tmSPSzkcDkfTGBrqnY/AvVbyucled4O4VyX03478r0ogzj6UO4hHh7QSK2Plh1EgLsOzkpgksOs5HA5H3cCSipV/llZib4RnFieZLUxjWkp8Kn3AOxQ3HcodhEsaKbkVibCVsHwOvsgdBeLCQ1luDofDUTOwpHQgr4vxvUYlv7R1kox5BO5HAv/DJjt/Q7Jl8ZTuYLyxfLpWcqcO5DPRAC3SaVKruGdblQkCh8PhqAu4hlrJm83bIx7EF7ftOgCWE95lHym5A3Urqnw1ZibtejkjSpZjCFj2ONH7YeFpJV8ansRFdTgcjmmDGccRJf9WK7kZllWkxn+jogjSK7SST+hADmklN+pw/Ad5ikSDvDeto/wn41DcpkP5hFZybzQg3r3yEPEzh8PhqJXWnWt7j0sGyl17N/Z2TpXjBbFLNvZ27l8vS4latBBxMbtODmYtk6GsLh4rwgdt8fYKrcS/Hyp+5nA4HA6Hw+GYK/4PoUHtPCuzz6kAAAAASUVORK5CYII=";
@@ -2826,31 +3736,75 @@
     }
 
     function updateSegmentedPill() {
-      const container = document.getElementById("branch-switcher");
-      const indicator = document.getElementById("seg-pill-indicator");
-      const activeBtn = container ? container.querySelector(".seg-btn.active") : null;
-      if (!container || !indicator || !activeBtn) return;
+      const pairs = [
+        { cId: "branch-switcher", iId: "seg-pill-indicator" },
+        { cId: "dept-switcher", iId: "dept-pill-indicator" }
+      ];
+      pairs.forEach(({ cId, iId }) => {
+        const container = document.getElementById(cId);
+        const indicator = document.getElementById(iId);
+        const activeBtn = container ? container.querySelector(".seg-btn.active") : null;
+        if (!container || !indicator || !activeBtn) return;
 
-      const left = activeBtn.offsetLeft;
-      const width = activeBtn.offsetWidth;
-      if (width > 0) {
-        container.classList.add("pill-ready");
-        indicator.style.width = `${width}px`;
-        indicator.style.transform = `translate3d(${left}px, 0, 0)`;
-      }
+        const left = activeBtn.offsetLeft;
+        const width = activeBtn.offsetWidth;
+        if (width > 0) {
+          container.classList.add("pill-ready");
+          indicator.style.width = `${width}px`;
+          indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        }
+      });
     }
 
     window.addEventListener("resize", () => {
       requestAnimationFrame(updateSegmentedPill);
     });
 
-    function triggerDataSwitchAnim() {
+    function triggerDataSwitchAnim(useEntrance = false) {
       const cards = document.querySelectorAll("#app-container .glass-card");
-      cards.forEach(c => {
+      cards.forEach((c, idx) => {
         c.classList.remove("animate-in", "data-switching");
         void c.offsetWidth;
-        c.classList.add("data-switching");
+        if (useEntrance) {
+          c.style.setProperty("--delay", `${Math.min(idx * 45, 420)}ms`);
+          c.classList.add("animate-in");
+        } else {
+          c.classList.add("data-switching");
+        }
       });
+    }
+
+    function selectDept(deptName) {
+      if (!deptName || deptName === currentDept) return;
+      const overlay = document.getElementById("dept-transition-overlay");
+      const overlayText = document.getElementById("dept-transition-text");
+      const toSales = deptName === "sales";
+
+      document.querySelectorAll("#dept-switcher .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.dept === deptName);
+      });
+      updateSegmentedPill();
+
+      if (overlay && overlayText) {
+        overlayText.textContent = toSales
+          ? "Schakelen naar Sales Dashboard..."
+          : "Schakelen naar Service Dashboard...";
+        overlay.classList.toggle("to-sales", toSales);
+        overlay.classList.add("active");
+      }
+
+      setTimeout(() => {
+        currentDept = deptName;
+        document.body.classList.toggle("sales-theme", toSales);
+        populateMonthSelectors();
+        renderDashboard();
+        triggerDataSwitchAnim(true);
+        requestAnimationFrame(updateSegmentedPill);
+
+        setTimeout(() => {
+          if (overlay) overlay.classList.remove("active");
+        }, 190);
+      }, 240);
     }
 
     // ==================== 1. LOGIN LOGICA ====================
@@ -2865,11 +3819,16 @@
     function applyRolePermissions(role) {
       const uploadBtn = document.getElementById("open-upload-btn");
       const uploadModalEl = document.getElementById("upload-modal");
+      const voucherBtn = document.getElementById("open-voucher-btn");
+      const voucherModalEl = document.getElementById("voucher-modal");
       if (role === "directie") {
         if (uploadBtn) uploadBtn.style.display = "none";
         if (uploadModalEl) uploadModalEl.style.display = "none";
+        if (voucherBtn) voucherBtn.style.display = "none";
+        if (voucherModalEl) voucherModalEl.style.display = "none";
       } else {
         if (uploadBtn) uploadBtn.style.display = "";
+        if (voucherBtn) voucherBtn.style.display = "";
       }
     }
 
@@ -3043,13 +4002,38 @@
       return val.toFixed(1).replace(".", ",") + "%";
     }
 
-    function getAvailableMonths() {
-      const set = new Set((appData.responses || []).map(r => r.month).filter(Boolean));
+    function getDeptResponses(dept = currentDept) {
+      return dept === "sales" ? (appData.salesResponses || []) : (appData.responses || []);
+    }
+
+    function getDeptRanks(dept = currentDept) {
+      return dept === "sales" ? (appData.salesNationalRanks || {}) : (appData.nationalRanks || {});
+    }
+
+    function isValidReviewText(txt) {
+      const t = String(txt || "").trim();
+      return t.length > 6 && !["nee", "geen", "nvt", "n.v.t.", "-", "niks", "niets"].includes(t.toLowerCase());
+    }
+
+    function getAvailableMonths(dept = currentDept) {
+      const deptRows = getDeptResponses(dept);
+      const set = new Set(deptRows.map(r => r.month).filter(Boolean));
+      if (set.size === 0) {
+        // Fallback naar alle maanden uit de andere afdeling als deze afdeling nog leeg is
+        const all = [...(appData.responses || []), ...(appData.salesResponses || [])];
+        all.forEach(r => { if (r.month) set.add(r.month); });
+      }
       return Array.from(set).sort().reverse();
     }
 
     function populateMonthSelectors() {
-      const months = getAvailableMonths();
+      const months = getAvailableMonths(currentDept);
+      const allCombinedSet = new Set([
+        ...(appData.responses || []).map(r => r.month),
+        ...(appData.salesResponses || []).map(r => r.month)
+      ].filter(Boolean));
+      const adminMonths = Array.from(allCombinedSet).sort().reverse();
+
       const mainSel = document.getElementById("month-selector");
       const adminSel = document.getElementById("admin-target-month");
       mainSel.innerHTML = "";
@@ -3060,23 +4044,31 @@
         opt1.value = m;
         opt1.textContent = formatMonthLabel(m);
         mainSel.appendChild(opt1);
+      });
 
+      adminMonths.forEach(m => {
         const opt2 = document.createElement("option");
         opt2.value = m;
         opt2.textContent = formatMonthLabel(m);
         adminSel.appendChild(opt2);
       });
 
-      if (months.includes(appData.latestMonth)) currentMonth = appData.latestMonth;
-      else if (months.length > 0) currentMonth = months[0];
+      const targetLatest = currentDept === "sales" ? (appData.salesLatestMonth || appData.latestMonth) : appData.latestMonth;
+      if (months.includes(currentMonth)) {
+        // behoud huidige maand als die bestaat
+      } else if (months.includes(targetLatest)) {
+        currentMonth = targetLatest;
+      } else if (months.length > 0) {
+        currentMonth = months[0];
+      }
 
       mainSel.value = currentMonth;
-      adminSel.value = currentMonth;
+      adminSel.value = adminMonths.includes(currentMonth) ? currentMonth : (adminMonths[0] || currentMonth);
     }
 
-    function calcMetrics(rows) {
+    function calcMetrics(rows, dept = currentDept) {
       if (!rows || rows.length === 0) {
-        return { count: 0, osat: null, begrip: null, toelichting: null, rftit: null, tens: 0, unhappy: 0 };
+        return { count: 0, osat: null, kpi1: null, kpi2: null, kpi3: null, begrip: null, toelichting: null, rftit: null, uitleg: null, updates: null, tens: 0, unhappy: 0 };
       }
       const validOsat = rows.filter(r => typeof r.osat === "number" && !isNaN(r.osat));
       const top2 = validOsat.filter(r => r.osat >= 9).length;
@@ -3085,19 +4077,50 @@
 
       const validBegrip = rows.filter(r => typeof r.begrip === "number" && !isNaN(r.begrip));
       const topBegrip = validBegrip.filter(r => r.begrip === 5).length;
+      const begripPct = validBegrip.length ? (topBegrip / validBegrip.length) * 100 : null;
+
+      if (dept === "sales") {
+        const validUitleg = rows.filter(r => typeof r.uitleg === "number" && !isNaN(r.uitleg));
+        const topUitleg = validUitleg.filter(r => r.uitleg === 5).length;
+        const uitlegPct = validUitleg.length ? (topUitleg / validUitleg.length) * 100 : null;
+
+        const validUpdates = rows.filter(r => typeof r.updates === "number" && !isNaN(r.updates));
+        const topUpdates = validUpdates.filter(r => r.updates === 5).length;
+        const updatesPct = validUpdates.length ? (topUpdates / validUpdates.length) * 100 : null;
+
+        return {
+          count: rows.length,
+          osat: validOsat.length ? (top2 / validOsat.length) * 100 : null,
+          kpi1: begripPct,
+          kpi2: uitlegPct,
+          kpi3: updatesPct,
+          begrip: begripPct,
+          uitleg: uitlegPct,
+          updates: updatesPct,
+          toelichting: uitlegPct,
+          rftit: updatesPct,
+          tens,
+          unhappy
+        };
+      }
 
       const validToel = rows.filter(r => typeof r.toelichting === "number" && !isNaN(r.toelichting));
       const topToel = validToel.filter(r => r.toelichting === 5).length;
+      const toelPct = validToel.length ? (topToel / validToel.length) * 100 : null;
 
       const validRftit = rows.filter(r => typeof r.rftit === "boolean");
       const topRftit = validRftit.filter(r => r.rftit === true).length;
+      const rftitPct = validRftit.length ? (topRftit / validRftit.length) * 100 : null;
 
       return {
         count: rows.length,
         osat: validOsat.length ? (top2 / validOsat.length) * 100 : null,
-        begrip: validBegrip.length ? (topBegrip / validBegrip.length) * 100 : null,
-        toelichting: validToel.length ? (topToel / validToel.length) * 100 : null,
-        rftit: validRftit.length ? (topRftit / validRftit.length) * 100 : null,
+        kpi1: begripPct,
+        kpi2: toelPct,
+        kpi3: rftitPct,
+        begrip: begripPct,
+        toelichting: toelPct,
+        rftit: rftitPct,
         tens,
         unhappy
       };
@@ -3120,7 +4143,7 @@
     function selectBranch(branchName) {
       if (!branchName) return;
       currentBranch = branchName;
-      document.querySelectorAll(".seg-btn").forEach(b => {
+      document.querySelectorAll("#branch-switcher .seg-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.branch === branchName);
       });
       updateSegmentedPill();
@@ -3128,26 +4151,69 @@
       renderDashboard();
     }
 
+    function computeHeroForDept(monthStr, branchFilterName, dept) {
+      const rows = getDeptResponses(dept).filter(r =>
+        r.month === monthStr && (branchFilterName === "Totaal" || r.branch === branchFilterName)
+      );
+      const map = {};
+      rows.forEach(r => {
+        const name = (r.pst || "").trim();
+        if (!name || name.toLowerCase() === "onbekend") return;
+        if (!map[name]) map[name] = { name, branch: r.branch, tens: 0, top2: 0, total: 0 };
+        map[name].total += 1;
+        if (r.osat === 10) map[name].tens += 1;
+        if (r.osat >= 9) map[name].top2 += 1;
+      });
+      const ranking = Object.values(map).sort((a, b) => {
+        if (b.tens !== a.tens) return b.tens - a.tens;
+        const osatA = a.total ? a.top2 / a.total : 0;
+        const osatB = b.total ? b.top2 / b.total : 0;
+        if (osatB !== osatA) return osatB - osatA;
+        return b.total - a.total;
+      });
+      return { ranking, rows };
+    }
+
     function renderDashboard() {
-      const months = getAvailableMonths();
+      const cfg = DEPT_CONFIG[currentDept] || DEPT_CONFIG.service;
+      const months = getAvailableMonths(currentDept);
       const idx = months.indexOf(currentMonth);
       const prevMonth = idx >= 0 && idx + 1 < months.length ? months[idx + 1] : null;
       const currentYear = (currentMonth || "2026").split("-")[0];
 
-      const allResponses = appData.responses || [];
+      const allResponses = getDeptResponses(currentDept);
+      const ranksData = getDeptRanks(currentDept);
       const filterByBranch = (r) => currentBranch === "Totaal" || r.branch === currentBranch;
 
       const monthRows = allResponses.filter(r => r.month === currentMonth && filterByBranch(r));
       const prevRows = prevMonth ? allResponses.filter(r => r.month === prevMonth && filterByBranch(r)) : [];
       const ytdRows = allResponses.filter(r => r.year === currentYear && r.month <= currentMonth && filterByBranch(r));
 
-      const mStats = calcMetrics(monthRows);
-      const pStats = calcMetrics(prevRows);
-      const yStats = calcMetrics(ytdRows);
+      const mStats = calcMetrics(monthRows, currentDept);
+      const pStats = calcMetrics(prevRows, currentDept);
+      const yStats = calcMetrics(ytdRows, currentDept);
 
-      // Header
-      const branchTitle = currentBranch === "Totaal" ? "Volvo Rutten (Totaal)" : `Volvo Rutten — ${currentBranch}`;
+      // Header & Omgeving-specifieke labels
+      const deptPrefix = currentDept === "sales" ? "Sales — " : "";
+      const branchTitle = currentBranch === "Totaal" ? `Volvo Rutten (${deptPrefix}Totaal)` : `Volvo Rutten — ${deptPrefix}${currentBranch}`;
       document.getElementById("dashboard-heading").textContent = `${branchTitle} • ${formatMonthLabel(currentMonth)}`;
+      document.getElementById("dashboard-subheading").textContent = cfg.subtitle;
+      document.getElementById("kpi-osat-kicker").textContent = cfg.osatKicker;
+      document.getElementById("kpi-osat-year-label").textContent = currentYear;
+
+      document.getElementById("kpi-card4-title").textContent = cfg.card4Title;
+      document.getElementById("kpi1-label").textContent = cfg.kpi1.label;
+      document.getElementById("kpi1-target").textContent = `(doel ${cfg.kpi1.target}%)`;
+      document.getElementById("kpi2-label").textContent = cfg.kpi2.label;
+      document.getElementById("kpi2-target").textContent = `(doel ${cfg.kpi2.target}%)`;
+      document.getElementById("kpi3-label").textContent = cfg.kpi3.label;
+      document.getElementById("kpi3-target").textContent = `(doel ${cfg.kpi3.target}%)`;
+
+      document.getElementById("th-kpi1").textContent = cfg.kpi1.short;
+      document.getElementById("th-kpi2").textContent = cfg.kpi2.short;
+      document.getElementById("th-kpi3").textContent = cfg.kpi3.short;
+      document.getElementById("hero-ranking-title").textContent = cfg.rankingTitle;
+
       animateValue(document.getElementById("respondent-badge"), mStats.count, v => `${Math.round(v || 0)} respondenten`, 520);
       animateValue(document.getElementById("tens-total-badge"), mStats.tens, v => `${Math.round(v || 0)}× een 10`, 520);
 
@@ -3160,7 +4226,7 @@
       const pct = mStats.osat || 0;
       requestAnimationFrame(() => {
         ringCircle.style.strokeDashoffset = circumference - (pct / 100) * circumference;
-        ringCircle.style.stroke = pct >= 67 ? "#22c55e" : pct >= 62 ? "#f5c400" : "#f87171";
+        ringCircle.style.stroke = pct >= cfg.osatTarget ? "#22c55e" : pct >= (cfg.osatTarget - 5) ? "#f5c400" : "#f87171";
       });
 
       const deltaEl = document.getElementById("kpi-osat-delta");
@@ -3175,8 +4241,8 @@
       }
 
       // Card 2 & 3: Landelijke Positie
-      const rankObj = (appData.nationalRanks && appData.nationalRanks[currentMonth] && appData.nationalRanks[currentMonth][currentBranch]) || {};
-      const prevRankObj = (prevMonth && appData.nationalRanks && appData.nationalRanks[prevMonth] && appData.nationalRanks[prevMonth][currentBranch]) || {};
+      const rankObj = (ranksData[currentMonth] && ranksData[currentMonth][currentBranch]) || {};
+      const prevRankObj = (prevMonth && ranksData[prevMonth] && ranksData[prevMonth][currentBranch]) || {};
 
       const mRank = rankObj.monthRank;
       const cRank = rankObj.cumRank;
@@ -3187,7 +4253,7 @@
 
       const rankDeltaEl = document.getElementById("kpi-rank-delta");
       if (mRank && prevRankObj.monthRank) {
-        const rDiff = prevRankObj.monthRank - mRank; // Positief = gestegen op ranglijst!
+        const rDiff = prevRankObj.monthRank - mRank;
         const sign = rDiff > 0 ? "+" : "";
         rankDeltaEl.textContent = rDiff === 0 ? "Gelijk" : `${sign}${rDiff} plekken`;
         rankDeltaEl.className = "delta-pill " + (rDiff > 0 ? "delta-light-up" : rDiff < 0 ? "delta-light-down" : "delta-light-neutral");
@@ -3208,37 +4274,21 @@
         top20Pill.className = "delta-pill delta-light-neutral";
       }
 
-      // Card 4: CSA KPI's met geanimeerde balken en tellers
-      animateValue(document.getElementById("kpi-begrip-val"), mStats.begrip, formatPct, 700);
-      document.getElementById("kpi-begrip-bar").style.width = `${Math.min(100, mStats.begrip || 0)}%`;
-      document.getElementById("kpi-begrip-bar").style.background = getBarColor(mStats.begrip, 69);
+      // Card 4: Proces KPI's met geanimeerde balken en tellers
+      animateValue(document.getElementById("kpi-begrip-val"), mStats.kpi1, formatPct, 700);
+      document.getElementById("kpi-begrip-bar").style.width = `${Math.min(100, mStats.kpi1 || 0)}%`;
+      document.getElementById("kpi-begrip-bar").style.background = getBarColor(mStats.kpi1, cfg.kpi1.target);
 
-      animateValue(document.getElementById("kpi-toelichting-val"), mStats.toelichting, formatPct, 700);
-      document.getElementById("kpi-toelichting-bar").style.width = `${Math.min(100, mStats.toelichting || 0)}%`;
-      document.getElementById("kpi-toelichting-bar").style.background = getBarColor(mStats.toelichting, 66);
+      animateValue(document.getElementById("kpi-toelichting-val"), mStats.kpi2, formatPct, 700);
+      document.getElementById("kpi-toelichting-bar").style.width = `${Math.min(100, mStats.kpi2 || 0)}%`;
+      document.getElementById("kpi-toelichting-bar").style.background = getBarColor(mStats.kpi2, cfg.kpi2.target);
 
-      animateValue(document.getElementById("kpi-rftit-val"), mStats.rftit, formatPct, 700);
-      document.getElementById("kpi-rftit-bar").style.width = `${Math.min(100, mStats.rftit || 0)}%`;
-      document.getElementById("kpi-rftit-bar").style.background = getBarColor(mStats.rftit, 93);
+      animateValue(document.getElementById("kpi-rftit-val"), mStats.kpi3, formatPct, 700);
+      document.getElementById("kpi-rftit-bar").style.width = `${Math.min(100, mStats.kpi3 || 0)}%`;
+      document.getElementById("kpi-rftit-bar").style.background = getBarColor(mStats.kpi3, cfg.kpi3.target);
 
-      // Customer Hero (PST met meeste 10'en in geselecteerde maand & vestiging)
-      const pstMap = {};
-      monthRows.forEach(r => {
-        const name = (r.pst || "").trim();
-        if (!name || name.toLowerCase() === "onbekend") return;
-        if (!pstMap[name]) pstMap[name] = { name, branch: r.branch, tens: 0, top2: 0, total: 0 };
-        pstMap[name].total += 1;
-        if (r.osat === 10) pstMap[name].tens += 1;
-        if (r.osat >= 9) pstMap[name].top2 += 1;
-      });
-
-      const pstRanking = Object.values(pstMap).sort((a, b) => {
-        if (b.tens !== a.tens) return b.tens - a.tens;
-        const osatA = a.total ? a.top2 / a.total : 0;
-        const osatB = b.total ? b.top2 / b.total : 0;
-        if (osatB !== osatA) return osatB - osatA;
-        return b.total - a.total;
-      });
+      // Customer Hero (PST / Verkoopadviseur met meeste 10'en)
+      const { ranking: pstRanking } = computeHeroForDept(currentMonth, currentBranch, currentDept);
 
       const lbEl = document.getElementById("pst-leaderboard-list");
       lbEl.innerHTML = "";
@@ -3252,13 +4302,10 @@
         document.getElementById("hero-branch-meta").textContent = `Vestiging ${winner.branch} • ${winner.tens}× een 10 (${winner.total} reacties)`;
         document.getElementById("hero-osat-meta").textContent = `${winOsat}% OSAT • Maandwinnaar Bol.com bon!`;
 
-        // Zoek een mooie klantquote voor deze winnaar (indien aanwezig)
         const winnerQuotes = monthRows.filter(r =>
           (r.pst || "").trim().toLowerCase() === winner.name.toLowerCase() &&
           r.osat >= 9 &&
-          r.comment &&
-          r.comment.trim().length > 8 &&
-          !["nee", "geen", "nvt", "n.v.t."].includes(r.comment.trim().toLowerCase())
+          isValidReviewText(r.comment)
         );
         const bestQuote = winnerQuotes.length > 0
           ? `“${winnerQuotes[0].comment.trim()}”`
@@ -3272,27 +4319,19 @@
           tens: winner.tens,
           total: winner.total,
           osat: `${winOsat}%`,
-          quote: bestQuote
+          quote: bestQuote,
+          dept: currentDept
         };
 
-        pstRanking.slice(0, 5).forEach((p, i) => {
-          const pOsat = ((p.top2 / p.total) * 100).toFixed(0);
-          const row = document.createElement("div");
-          row.className = "pst-row";
-          row.innerHTML = `
-            <div class="pst-row-left">
-              <span class="pst-rank-badge">${i + 1}</span>
-              <div class="pst-row-text">
-                <strong>${p.name}</strong>
-                <span class="pst-row-sub">${p.branch} • ${pOsat}% OSAT</span>
-              </div>
-            </div>
-            <span class="tens-pill">${p.tens}× 10</span>
-          `;
-          lbEl.appendChild(row);
-        });
+        currentLeaderboardRanking = pstRanking;
+        showAllLeaderboard = false;
+        renderLeaderboardList();
       } else {
-        document.getElementById("hero-name").textContent = "Nog geen PST-data";
+        currentLeaderboardRanking = [];
+        showAllLeaderboard = false;
+        renderLeaderboardList();
+        document.getElementById("hero-initials").innerHTML = `CH<span class="hero-crown">👑</span>`;
+        document.getElementById("hero-name").textContent = cfg.emptyHeroTitle;
         document.getElementById("hero-branch-meta").textContent = "Upload een Excel-bestand met WerknemerID";
         document.getElementById("hero-osat-meta").textContent = "—";
         window.currentHeroData = {
@@ -3303,7 +4342,8 @@
           tens: 0,
           total: 0,
           osat: "--%",
-          quote: "Bedankt voor jouw geweldige inzet, gastvrijheid en vakmanschap voor onze Volvo-klanten!"
+          quote: "Bedankt voor jouw geweldige inzet, gastvrijheid en vakmanschap voor onze Volvo-klanten!",
+          dept: currentDept
         };
       }
 
@@ -3314,7 +4354,7 @@
       if (mobileCardsEl) mobileCardsEl.innerHTML = "";
       ["Totaal", "Echt", "Venlo", "Boxmeer"].forEach(bName => {
         const bRows = allResponses.filter(r => r.month === currentMonth && (bName === "Totaal" || r.branch === bName));
-        const st = calcMetrics(bRows);
+        const st = calcMetrics(bRows, currentDept);
         const label = bName === "Totaal" ? "Rutten Totaal" : bName;
         const tr = document.createElement("tr");
         if (bName === currentBranch) tr.className = "active-branch-row";
@@ -3322,10 +4362,10 @@
         tr.addEventListener("click", () => selectBranch(bName));
         tr.innerHTML = `
           <td><strong>${label}</strong></td>
-          <td><span class="kpi-chip ${getChipClass(st.osat, 67)}">${formatPct(st.osat)}</span></td>
-          <td><span class="kpi-chip ${getChipClass(st.begrip, 69)}">${formatPct(st.begrip)}</span></td>
-          <td><span class="kpi-chip ${getChipClass(st.toelichting, 66)}">${formatPct(st.toelichting)}</span></td>
-          <td><span class="kpi-chip ${getChipClass(st.rftit, 93)}">${formatPct(st.rftit)}</span></td>
+          <td><span class="kpi-chip ${getChipClass(st.osat, cfg.osatTarget)}">${formatPct(st.osat)}</span></td>
+          <td><span class="kpi-chip ${getChipClass(st.kpi1, cfg.kpi1.target)}">${formatPct(st.kpi1)}</span></td>
+          <td><span class="kpi-chip ${getChipClass(st.kpi2, cfg.kpi2.target)}">${formatPct(st.kpi2)}</span></td>
+          <td><span class="kpi-chip ${getChipClass(st.kpi3, cfg.kpi3.target)}">${formatPct(st.kpi3)}</span></td>
           <td>${st.count}</td>
           <td><strong>${st.tens}</strong></td>
         `;
@@ -3343,19 +4383,19 @@
             <div class="mobile-branch-kpis">
               <div class="mobile-kpi-col">
                 <span class="mobile-kpi-label">OSAT</span>
-                <span class="kpi-chip ${getChipClass(st.osat, 67)}">${formatPct(st.osat)}</span>
+                <span class="kpi-chip ${getChipClass(st.osat, cfg.osatTarget)}">${formatPct(st.osat)}</span>
               </div>
               <div class="mobile-kpi-col">
-                <span class="mobile-kpi-label">Begrip (69)</span>
-                <span class="kpi-chip ${getChipClass(st.begrip, 69)}">${formatPct(st.begrip)}</span>
+                <span class="mobile-kpi-label">${cfg.kpi1.short}</span>
+                <span class="kpi-chip ${getChipClass(st.kpi1, cfg.kpi1.target)}">${formatPct(st.kpi1)}</span>
               </div>
               <div class="mobile-kpi-col">
-                <span class="mobile-kpi-label">Toel. (66)</span>
-                <span class="kpi-chip ${getChipClass(st.toelichting, 66)}">${formatPct(st.toelichting)}</span>
+                <span class="mobile-kpi-label">${cfg.kpi2.short}</span>
+                <span class="kpi-chip ${getChipClass(st.kpi2, cfg.kpi2.target)}">${formatPct(st.kpi2)}</span>
               </div>
               <div class="mobile-kpi-col">
-                <span class="mobile-kpi-label">RFTIT (93)</span>
-                <span class="kpi-chip ${getChipClass(st.rftit, 93)}">${formatPct(st.rftit)}</span>
+                <span class="mobile-kpi-label">${cfg.kpi3.short}</span>
+                <span class="kpi-chip ${getChipClass(st.kpi3, cfg.kpi3.target)}">${formatPct(st.kpi3)}</span>
               </div>
             </div>
           `;
@@ -3369,7 +4409,7 @@
       const recent3 = months.slice(idx >= 0 ? idx : 0, (idx >= 0 ? idx : 0) + 3);
       recent3.forEach(m => {
         const rRows = allResponses.filter(r => r.month === m && filterByBranch(r));
-        const rSt = calcMetrics(rRows);
+        const rSt = calcMetrics(rRows, currentDept);
         const div = document.createElement("div");
         div.className = "history-pill";
         div.title = `Bekijk ${formatMonthLabel(m)}`;
@@ -3393,15 +4433,30 @@
       `;
       histStrip.appendChild(ytdDiv);
 
-      // Reviews (Top & Tip)
-      currentTopReviews = monthRows.filter(r => r.osat >= 9 && r.comment && r.comment.trim().length > 6 && !["nee", "geen", "nvt", "n.v.t."].includes(r.comment.trim().toLowerCase()));
-      currentTipReviews = monthRows.filter(r => r.osat <= 8 && r.comment && r.comment.trim().length > 6 && !["nee", "geen", "nvt", "n.v.t."].includes(r.comment.trim().toLowerCase()));
+      // Reviews (Top & Tip) — Sales gebruikt 2e Opmerking-kolom (tipComment) of lage OSAT opmerking
+      currentTopReviews = monthRows.filter(r => r.osat >= 9 && isValidReviewText(r.comment));
+      if (currentDept === "sales") {
+        currentTipReviews = monthRows
+          .map(r => {
+            const tipText = isValidReviewText(r.tipComment)
+              ? r.tipComment.trim()
+              : (typeof r.osat === "number" && r.osat <= 8 && isValidReviewText(r.comment) ? r.comment.trim() : "");
+            return tipText ? { ...r, displayTipComment: tipText } : null;
+          })
+          .filter(Boolean);
+      } else {
+        currentTipReviews = monthRows
+          .filter(r => typeof r.osat === "number" && r.osat <= 8 && isValidReviewText(r.comment))
+          .map(r => ({ ...r, displayTipComment: r.comment.trim() }));
+      }
       topReviewIdx = 0;
       tipReviewIdx = 0;
       renderReviews();
 
-      // Tip van de Maand & Focuspunten (per maand of algemeen, met automatische opmaak voor focuspunten)
-      const tipByMonth = (appData.tipsByMonth && appData.tipsByMonth[currentMonth]) || appData.tipOfTheMonth || {};
+      // Tip van de Maand & Focuspunten (per afdeling & per maand)
+      const tipByMonth = currentDept === "sales"
+        ? ((appData.salesTipsByMonth && appData.salesTipsByMonth[currentMonth]) || appData.salesTipOfTheMonth || { quote: "Elke aflevering een echte Volvo-beleving", author: "Customer Champion Sales", body: "" })
+        : ((appData.tipsByMonth && appData.tipsByMonth[currentMonth]) || appData.tipOfTheMonth || {});
       document.getElementById("tip-month-quote").textContent = `“${tipByMonth.quote || "Doe alsof het je eigen auto is"}”`;
       document.getElementById("tip-month-author").textContent = tipByMonth.author || "Customer Champion";
 
@@ -3418,7 +4473,6 @@
         if (safe.includes("**")) {
           safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
         } else {
-          // Maak automatisch de eerste korte zin / aanhef vetgedrukt als die op een punt of dubbele punt eindigt (zoals in het voorbeeld)
           safe = safe.replace(/^([^.!?:]{4,68}[.:])(\s+.*)$/, "<strong>$1</strong>$2");
         }
         return safe;
@@ -3435,11 +4489,155 @@
         }
       }
 
-      const leftList = document.getElementById("focus-list-left");
-      const rightList = document.getElementById("focus-list-right");
-      leftList.innerHTML = (appData.focusPointsLeft || []).map(f => `<li><strong>${f.title}</strong>${f.text}</li>`).join("");
-      rightList.innerHTML = (appData.focusPointsRight || []).map(f => `<li><strong>${f.title}</strong>${f.text}</li>`).join("");
+      currentExplorerMonthRows = monthRows;
+      populateExplorerPstDropdown(monthRows);
+      renderReviewExplorer();
+
+      applyRolePermissions(getCurrentUserRole());
     }
+
+    let currentLeaderboardRanking = [];
+    let showAllLeaderboard = false;
+
+    function renderLeaderboardList() {
+      const lbEl = document.getElementById("pst-leaderboard-list");
+      const moreBtn = document.getElementById("toggle-ranking-more-btn");
+      if (!lbEl) return;
+      lbEl.innerHTML = "";
+
+      const listToShow = showAllLeaderboard ? currentLeaderboardRanking : currentLeaderboardRanking.slice(0, 5);
+      listToShow.forEach((p, i) => {
+        const pOsat = p.total ? ((p.top2 / p.total) * 100).toFixed(0) : "0";
+        const row = document.createElement("div");
+        row.className = "pst-row";
+        row.innerHTML = `
+          <div class="pst-row-left">
+            <span class="pst-rank-badge">${i + 1}</span>
+            <div class="pst-row-text">
+              <strong>${p.name}</strong>
+              <span class="pst-row-sub">${p.branch} • ${pOsat}% OSAT (${p.total} resp.)</span>
+            </div>
+          </div>
+          <span class="tens-pill">${p.tens}× 10</span>
+        `;
+        lbEl.appendChild(row);
+      });
+
+      if (moreBtn) {
+        if (currentLeaderboardRanking.length > 5) {
+          moreBtn.style.display = "inline-flex";
+          moreBtn.textContent = showAllLeaderboard
+            ? "▲ Minder tonen"
+            : `▼ Meer (alle ${currentLeaderboardRanking.length} medewerkers)`;
+        } else {
+          moreBtn.style.display = "none";
+        }
+      }
+    }
+
+    document.getElementById("toggle-ranking-more-btn")?.addEventListener("click", () => {
+      showAllLeaderboard = !showAllLeaderboard;
+      renderLeaderboardList();
+    });
+
+    let currentExplorerMonthRows = [];
+    let currentExplorerFilter = "all";
+
+    function populateExplorerPstDropdown(rows) {
+      const sel = document.getElementById("review-pst-filter");
+      if (!sel) return;
+      const prevVal = sel.value || "ALL";
+      const names = Array.from(new Set(rows.map(r => (r.pst || "").trim()).filter(n => n && n.toLowerCase() !== "onbekend"))).sort();
+      sel.innerHTML = `<option value="ALL">Alle medewerkers (${names.length})</option>`;
+      names.forEach(n => {
+        const opt = document.createElement("option");
+        opt.value = n;
+        opt.textContent = n;
+        sel.appendChild(opt);
+      });
+      sel.value = names.includes(prevVal) ? prevVal : "ALL";
+    }
+
+    function renderReviewExplorer() {
+      const listEl = document.getElementById("review-explorer-list");
+      const countEl = document.getElementById("review-explorer-count");
+      if (!listEl || !countEl) return;
+
+      const query = (document.getElementById("review-search-input")?.value || "").trim().toLowerCase();
+      const pstFilter = document.getElementById("review-pst-filter")?.value || "ALL";
+
+      const filtered = currentExplorerMonthRows.filter(r => {
+        const hasAnyComment = isValidReviewText(r.comment) || isValidReviewText(r.tipComment);
+        if (currentExplorerFilter === "positive" && !(typeof r.osat === "number" && r.osat >= 9)) return false;
+        if (currentExplorerFilter === "negative" && !(typeof r.osat === "number" && r.osat <= 8)) return false;
+        if (currentExplorerFilter === "with_comment" && !hasAnyComment) return false;
+
+        if (pstFilter !== "ALL" && (r.pst || "").trim() !== pstFilter) return false;
+
+        if (query) {
+          const haystack = `${r.pst || ""} ${r.branch || ""} ${r.comment || ""} ${r.tipComment || ""} ${r.osat ?? ""} ${r.date || ""} ${r.eventType || ""}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} van ${currentExplorerMonthRows.length} reacties`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 26px 14px; color: var(--text-muted); font-size: 0.88rem;">Geen reviews gevonden die voldoen aan deze zoek- of filtercriteria.</div>`;
+        return;
+      }
+
+      const escapeSafe = (s) => String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      listEl.innerHTML = filtered.slice(0, 80).map(r => {
+        const score = typeof r.osat === "number" ? r.osat : null;
+        const scoreClass = score === null ? "delta-light-neutral" : score >= 9 ? "chip-green" : score >= 7 ? "chip-amber" : "chip-red";
+        const mainComment = isValidReviewText(r.comment) ? `“${escapeSafe(r.comment.trim())}”` : `<span style="color: var(--text-muted); font-style: italic;">(Geen opmerking ingevuld)</span>`;
+        const extraTip = isValidReviewText(r.tipComment)
+          ? `<div class="review-explorer-tip" style="margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(217, 119, 6, 0.1); font-size: 0.82rem; color: var(--amber);"><strong>💡 Verbeterpunt:</strong> “${escapeSafe(r.tipComment.trim())}”</div>`
+          : "";
+
+        const subtags = [];
+        if (typeof r.begrip === "number") subtags.push(`Begrip: ${r.begrip}/5`);
+        if (currentDept === "sales") {
+          if (typeof r.uitleg === "number") subtags.push(`Uitleg: ${r.uitleg}/5`);
+          if (typeof r.updates === "number") subtags.push(`Updates: ${r.updates}/5`);
+        } else {
+          if (typeof r.toelichting === "number") subtags.push(`Toel.: ${r.toelichting}/5`);
+          if (typeof r.rftit === "boolean") subtags.push(`RFTIT: ${r.rftit ? "Ja" : "Nee"}`);
+        }
+
+        return `
+          <div class="review-explorer-item">
+            <div>
+              <div class="review-explorer-head">
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">
+                  <strong style="color: var(--text-primary);">${escapeSafe(r.pst || "Onbekend")}</strong> • ${escapeSafe(r.branch)} • ${escapeSafe(r.date || "")}
+                </div>
+                <span class="review-score-badge ${scoreClass}">${score !== null ? `${score}/10` : "n.v.t."}</span>
+              </div>
+              <div class="review-explorer-comment" style="margin-top: 8px;">${mainComment}${extraTip}</div>
+            </div>
+            ${subtags.length ? `<div class="review-subtags">${subtags.map(t => `<span class="review-subtag">${t}</span>`).join("")}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("review-search-input")?.addEventListener("input", renderReviewExplorer);
+    document.getElementById("review-pst-filter")?.addEventListener("change", renderReviewExplorer);
+    document.querySelectorAll("[data-review-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentExplorerFilter = btn.dataset.reviewFilter;
+        document.querySelectorAll("[data-review-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviewExplorer();
+      });
+    });
 
     function animateQuoteBox(id) {
       const el = document.getElementById(id);
@@ -3450,11 +4648,12 @@
     }
 
     function renderReviews(which) {
+      const deptFallback = currentDept === "sales" ? "Sales" : "Service";
       if (!which || which === "top") {
         if (currentTopReviews.length > 0) {
           const r = currentTopReviews[topReviewIdx % currentTopReviews.length];
           document.getElementById("top-review-quote").textContent = `“${r.comment}”`;
-          document.getElementById("top-review-meta").textContent = `Score ${r.osat}/10 • ${r.branch} (${r.pst || "Service"}) • ${topReviewIdx + 1}/${currentTopReviews.length}`;
+          document.getElementById("top-review-meta").textContent = `Score ${r.osat}/10 • ${r.branch} (${r.pst || deptFallback}) • ${topReviewIdx + 1}/${currentTopReviews.length}`;
         } else {
           document.getElementById("top-review-quote").textContent = "“Geen opmerkingen met score 9 of 10 in deze selectie.”";
           document.getElementById("top-review-meta").textContent = "0 reviews";
@@ -3465,8 +4664,9 @@
       if (!which || which === "tip") {
         if (currentTipReviews.length > 0) {
           const r = currentTipReviews[tipReviewIdx % currentTipReviews.length];
-          document.getElementById("tip-review-quote").textContent = `“${r.comment}”`;
-          document.getElementById("tip-review-meta").textContent = `Score ${r.osat}/10 • ${r.branch} (${r.pst || "Service"}) • ${tipReviewIdx + 1}/${currentTipReviews.length}`;
+          const txt = r.displayTipComment || r.comment;
+          document.getElementById("tip-review-quote").textContent = `“${txt}”`;
+          document.getElementById("tip-review-meta").textContent = `Score ${r.osat ?? "--"}/10 • ${r.branch} (${r.pst || deptFallback}) • ${tipReviewIdx + 1}/${currentTipReviews.length}`;
         } else {
           document.getElementById("tip-review-quote").textContent = "“Geen verbeterpunten gemeld in deze selectie!”";
           document.getElementById("tip-review-meta").textContent = "0 tips";
@@ -3523,8 +4723,14 @@
       () => document.getElementById("next-tip-review").click()
     );
 
-    // Branch & Month Switchers
-    document.querySelectorAll(".seg-btn").forEach(btn => {
+    // Dept, Branch & Month Switchers
+    document.querySelectorAll("#dept-switcher .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectDept(btn.dataset.dept);
+      });
+    });
+
+    document.querySelectorAll("#branch-switcher .seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         selectBranch(btn.dataset.branch);
       });
@@ -3539,6 +4745,7 @@
     // ==================== 4. EXCEL PARSER & ADMIN UPLOAD STUDIO ====================
     const uploadModal = document.getElementById("upload-modal");
     document.getElementById("open-upload-btn").addEventListener("click", () => {
+      if (getCurrentUserRole() === "directie") return;
       syncAdminModalFields();
       uploadModal.style.display = "flex";
     });
@@ -3554,16 +4761,24 @@
       }
     });
 
-    // Hulpfuncties voor Stap 3: Anonieme slechte reviews (Tip reviews / Leermomenten) & AI Prompt
-    function getAnonymousBadReviewsForMonth(monthStr) {
-      const all = appData.responses || [];
+    // Hulpfuncties voor Stap 3: Anonieme slechte reviews (Tip reviews / Leermomenten) & AI Prompt (Service + Sales)
+    let activeAiDept = "service";
+
+    function getAnonymousBadReviewsForMonth(monthStr, dept = activeAiDept) {
+      const all = getDeptResponses(dept);
+      if (dept === "sales") {
+        return all.filter(r => {
+          if (r.month !== monthStr) return false;
+          const hasTip = isValidReviewText(r.tipComment);
+          const hasLowComment = typeof r.osat === "number" && r.osat <= 8 && isValidReviewText(r.comment);
+          return hasTip || hasLowComment;
+        });
+      }
       return all.filter(r =>
         r.month === monthStr &&
         typeof r.osat === "number" &&
         r.osat <= 8 &&
-        r.comment &&
-        r.comment.trim().length > 6 &&
-        !["nee", "geen", "nvt", "n.v.t.", "-", "niks", "niets"].includes(r.comment.trim().toLowerCase())
+        isValidReviewText(r.comment)
       );
     }
 
@@ -3579,83 +4794,149 @@
       return cleaned;
     }
 
-    function buildAiPromptText(monthStr, badReviews) {
+    function buildAiPromptText(monthStr, badReviews, dept = activeAiDept) {
       const mLabel = formatMonthLabel(monthStr);
       const count = badReviews.length;
+      const isSales = dept === "sales";
+
       const reviewLines = badReviews.map((r, i) => {
-        const anonComment = scrubPersonalNames(r.comment, r.pst);
+        const rawTxt = isSales
+          ? (isValidReviewText(r.tipComment) ? r.tipComment : r.comment)
+          : r.comment;
+        const anonComment = scrubPersonalNames(rawTxt, r.pst);
+        if (isSales) {
+          const begripStr = r.begrip !== null && r.begrip !== undefined ? `${r.begrip}/5` : "n.v.t.";
+          const uitlegStr = r.uitleg !== null && r.uitleg !== undefined ? `${r.uitleg}/5` : "n.v.t.";
+          const updatesStr = r.updates !== null && r.updates !== undefined ? `${r.updates}/5` : "n.v.t.";
+          return `${i + 1}. [Score: ${r.osat ?? "--"}/10 | Begrip klantbehoeftes: ${begripStr} | Uitleg bediening: ${uitlegStr} | Updates bestelstatus: ${updatesStr}] "${anonComment}"`;
+        }
         const begripStr = r.begrip !== null && r.begrip !== undefined ? `${r.begrip}/5` : "n.v.t.";
         const toelStr = r.toelichting !== null && r.toelichting !== undefined ? `${r.toelichting}/5` : "n.v.t.";
         const rftitStr = r.rftit === true ? "Ja" : r.rftit === false ? "Nee" : "n.v.t.";
         return `${i + 1}. [Score: ${r.osat}/10 | Begrip klantbehoefte: ${begripStr} | Ontvangen toelichting: ${toelStr} | In 1x goed (RFTIT): ${rftitStr}] "${anonComment}"`;
       }).join("\n");
 
-      return `Je bent een kwaliteits- en klanttevredenheidscoach voor de werkplaats en receptie (PST / Service Adviseurs) van autobedrijf Volvo Rutten.
-Hieronder staan ${count} volledig geanonimiseerde klantreacties uit ${mLabel} met een lagere tevredenheidsscore (score t/m 8 — onze "Tip Reviews / Leermomenten").
+      const roleLine = isSales
+        ? "Je bent een kwaliteits- en klanttevredenheidscoach voor de verkoopafdeling (Verkoopadviseurs / Sales) van autobedrijf Volvo Rutten."
+        : "Je bent een kwaliteits- en klanttevredenheidscoach voor de werkplaats en receptie (PST / Service Adviseurs) van autobedrijf Volvo Rutten.";
+
+      const teamLine = isSales
+        ? "voor ons salesteam om te plaatsen in het vak \"Tip van de Maand\" op ons Sales-dashboard."
+        : "voor ons serviceteam om te plaatsen in het vak \"Tip van de Maand\" op ons Service-dashboard.";
+
+      const exampleBullets = isSales
+        ? `• **Breng de klantbehoefte scherp in kaart.** Vraag tijdens het eerste gesprek en de proefrit door naar het dagelijks gebruik en laadwensen, en vat dit samen in de offerte.
+• **Geef proactieve updates tijdens de levertijd.** Informeer de klant actief bij productiestatus, transport en kentekenaanvraag zodat de klant nooit zelf hoeft te bellen.
+• **Neem de tijd bij aflevering.** Loop Google Automotive, de Volvo Cars App en de belangrijkste rijhulpsystemen rustig en begrijpelijk door.`
+        : `• **Zorg voor een duidelijke werkorder.** Stel bij het maken van de afspraak de juiste vragen en noteer alle relevante informatie en bijzonderheden zo duidelijk en volledig mogelijk in de werkorder.
+• **Geef de klant een zo nauwkeurig mogelijke prijsopgave.** Licht toe dat diagnose tijd én geld kost, en stem extra onderzoek altijd vooraf af met de klant.
+• **Houd de klant op de hoogte van de voortgang.** Informeer de klant bij vertraging, extra werkzaamheden of aanvullende kosten. Dit zorgt voor transparantie en voorkomt verrassingen bij de factuur.`;
+
+      return `${roleLine}
+Hieronder staan ${count} volledig geanonimiseerde klantreacties uit ${mLabel} (${isSales ? "Sales" : "Service"}) met leermomenten.
 
 OPDRACHT:
-Analyseer de rode draad in deze anonieme klantopmerkingen en vat ze samen in exact 3 concrete, positief en actiegericht geformuleerde FOCUSPUNTEN voor ons serviceteam om te plaatsen in het vak "Tip van de Maand" op ons dashboard.
+Analyseer de rode draad in deze anonieme klantopmerkingen en vat ze samen in exact 3 concrete, positief en actiegericht geformuleerde FOCUSPUNTEN ${teamLine}
 
 VEREISTE OPMAAK VAN JE ANTWOORD:
 1. Geef eerst 1 korte, krachtige overkoepelende zin als **Hoofdtitel / Kernquote** (max. 10 woorden).
 2. Geef daarna exact **3 bullets (Focuspunten)** volgens exact deze stijl en opbouw:
-• **[Korte actiegericht vetgedrukte kernzin met punt.]** [1 tot 2 praktische zinnen met uitleg hoe we dit aan de balie of in de werkplaats toepassen en wat het de klant oplevert.]
+• **[Korte actiegericht vetgedrukte kernzin met punt.]** [1 tot 2 praktische zinnen met uitleg hoe we dit toepassen en wat het de klant oplevert.]
 
 Voorbeeld van de gewenste stijl:
-• **Zorg voor een duidelijke werkorder.** Stel bij het maken van de afspraak de juiste vragen en noteer alle relevante informatie en bijzonderheden zo duidelijk en volledig mogelijk in de werkorder.
-• **Geef de klant een zo nauwkeurig mogelijke prijsopgave.** Licht toe dat diagnose tijd én geld kost, en stem extra onderzoek altijd vooraf af met de klant.
-• **Houd de klant op de hoogte van de voortgang.** Informeer de klant bij vertraging, extra werkzaamheden of aanvullende kosten. Dit zorgt voor transparantie en voorkomt verrassingen bij de factuur.
+${exampleBullets}
 
-ANONIEME LEERMOMENT-REVIEWS (${mLabel.toUpperCase()} — ${count} REACTIES):
+ANONIEME LEERMOMENT-REVIEWS (${isSales ? "SALES" : "SERVICE"} • ${mLabel.toUpperCase()} — ${count} REACTIES):
 ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
     }
 
     function updateBadReviewsWorkflowUI() {
       const targetM = document.getElementById("admin-target-month").value || currentMonth;
-      const badReviews = getAnonymousBadReviewsForMonth(targetM);
+      const svcBad = getAnonymousBadReviewsForMonth(targetM, "service");
+      const slsBad = getAnonymousBadReviewsForMonth(targetM, "sales");
+      const badReviews = activeAiDept === "sales" ? slsBad : svcBad;
+
       const dlBtn = document.getElementById("download-bad-reviews-btn");
       const copyBtn = document.getElementById("copy-ai-prompt-btn");
       const statusEl = document.getElementById("bad-reviews-status");
       const pillEl = document.getElementById("bad-reviews-count-pill");
       const previewEl = document.getElementById("ai-prompt-preview-box");
+      const deptLabel = activeAiDept === "sales" ? "Sales" : "Service";
 
-      // Als er voor de geselecteerde maand slechte reviews aanwezig zijn (al eerder geüpload in data.js of net geüpload), staat de knop direct AAN
+      const tabSvc = document.getElementById("ai-tab-service");
+      const tabSls = document.getElementById("ai-tab-sales");
+      if (tabSvc) tabSvc.textContent = `🔧 Service (${svcBad.length})`;
+      if (tabSls) tabSls.textContent = `🚗 Sales (${slsBad.length})`;
+
       const canUnlock = badReviews.length > 0;
 
       if (pillEl) {
-        pillEl.textContent = `${badReviews.length} anonieme leermomenten (${formatMonthLabel(targetM)})`;
+        pillEl.textContent = `${deptLabel}: ${badReviews.length} leermomenten (${formatMonthLabel(targetM)})`;
       }
 
       if (previewEl) {
-        previewEl.textContent = buildAiPromptText(targetM, badReviews);
+        previewEl.textContent = buildAiPromptText(targetM, badReviews, activeAiDept);
       }
 
       if (canUnlock) {
         dlBtn.disabled = false;
         copyBtn.disabled = false;
-        dlBtn.innerHTML = `⬇️ Download slechte reviews ${formatMonthLabel(targetM)} (${badReviews.length})`;
+        dlBtn.innerHTML = `⬇️ Download ${deptLabel} reviews ${formatMonthLabel(targetM)} (${badReviews.length})`;
         statusEl.style.color = "var(--green)";
-        statusEl.innerHTML = `✅ <strong>${badReviews.length} anonieme leermoment-reviews</strong> beschikbaar voor ${formatMonthLabel(targetM)}. Download het bestand of kopieer de prompt voor AI.`;
+        statusEl.innerHTML = `✅ <strong>${badReviews.length} anonieme ${deptLabel}-leermomenten</strong> beschikbaar voor ${formatMonthLabel(targetM)}.`;
       } else {
         dlBtn.disabled = true;
         copyBtn.disabled = true;
-        dlBtn.innerHTML = `🔒 Download slechte reviews deze maand`;
+        dlBtn.innerHTML = `🔒 Download ${deptLabel} reviews deze maand`;
         statusEl.style.color = "var(--text-secondary)";
-        statusEl.textContent = `Geen slechte reviews (score ≤ 8 met opmerking) gevonden voor ${formatMonthLabel(targetM)}. Upload eerst de gegevens voor deze maand in Stap 1.`;
+        statusEl.textContent = `Geen ${deptLabel} leermomenten gevonden voor ${formatMonthLabel(targetM)}.`;
       }
+    }
+
+    document.querySelectorAll("[data-ai-dept]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeAiDept = btn.dataset.aiDept;
+        document.querySelectorAll("[data-ai-dept]").forEach(b => b.classList.toggle("active", b === btn));
+        updateBadReviewsWorkflowUI();
+      });
+    });
+
+    function updateBatchVoucherSummary() {
+      const targetM = document.getElementById("admin-target-month").value || currentMonth;
+      const svcHero = computeHeroForDept(targetM, "Totaal", "service").ranking[0];
+      const slsHero = computeHeroForDept(targetM, "Totaal", "sales").ranking[0];
+      const el = document.getElementById("batch-voucher-summary");
+      if (!el) return;
+      const svcStr = svcHero ? `Service: ${svcHero.name} (${svcHero.tens}× 10)` : "Service: geen winnaar";
+      const slsStr = slsHero ? `Sales: ${slsHero.name} (${slsHero.tens}× 10)` : "Sales: geen winnaar";
+      el.textContent = `${svcStr}  •  ${slsStr}`;
     }
 
     function syncAdminModalFields() {
       const targetM = document.getElementById("admin-target-month").value || currentMonth;
       const ranks = (appData.nationalRanks && appData.nationalRanks[targetM]) || {};
+      const salesRanks = (appData.salesNationalRanks && appData.salesNationalRanks[targetM]) || {};
       ["Echt", "Venlo", "Boxmeer"].forEach(b => {
         document.getElementById(`rank-${b}-month`).value = (ranks[b] && ranks[b].monthRank) || "";
         document.getElementById(`rank-${b}-cum`).value = (ranks[b] && ranks[b].cumRank) || "";
+        const sm = document.getElementById(`sales-rank-${b}-month`);
+        const sc = document.getElementById(`sales-rank-${b}-cum`);
+        if (sm) sm.value = (salesRanks[b] && salesRanks[b].monthRank) || "";
+        if (sc) sc.value = (salesRanks[b] && salesRanks[b].cumRank) || "";
       });
+
       const tip = (appData.tipsByMonth && appData.tipsByMonth[targetM]) || appData.tipOfTheMonth || {};
       document.getElementById("admin-tip-quote").value = tip.quote || "";
       document.getElementById("admin-tip-author").value = tip.author || "";
       document.getElementById("admin-tip-body").value = tip.body || "";
+
+      const salesTip = (appData.salesTipsByMonth && appData.salesTipsByMonth[targetM]) || appData.salesTipOfTheMonth || {};
+      const stq = document.getElementById("admin-sales-tip-quote");
+      const sta = document.getElementById("admin-sales-tip-author");
+      const stb = document.getElementById("admin-sales-tip-body");
+      if (stq) stq.value = salesTip.quote || "";
+      if (sta) sta.value = salesTip.author || "";
+      if (stb) stb.value = salesTip.body || "";
 
       // Laad opgeslagen GitHub instellingen
       document.getElementById("gh-repo").value = localStorage.getItem("vr_gh_repo") || "";
@@ -3663,6 +4944,7 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
       document.getElementById("gh-token").value = localStorage.getItem("vr_gh_token") || "";
 
       updateBadReviewsWorkflowUI();
+      updateBatchVoucherSummary();
       updateDirectorEmailPreview();
     }
 
@@ -3703,22 +4985,22 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
       return safe;
     }
 
-    function buildDirectorEmailData() {
-      const targetM = document.getElementById("admin-target-month").value || currentMonth;
-      const mLabel = formatMonthLabel(targetM);
-      const months = getAvailableMonths();
+    function buildDirectorEmailDeptSection(dept, targetM, mLabel) {
+      const isSales = dept === "sales";
+      const cfg = DEPT_CONFIG[dept];
+      const months = getAvailableMonths(dept);
       const idx = months.indexOf(targetM);
       const prevMonth = idx >= 0 && idx + 1 < months.length ? months[idx + 1] : null;
       const currentYear = (targetM || "2026").split("-")[0];
 
-      const allResponses = appData.responses || [];
+      const allResponses = getDeptResponses(dept);
       const monthRows = allResponses.filter(r => r.month === targetM);
       const prevRows = prevMonth ? allResponses.filter(r => r.month === prevMonth) : [];
       const ytdRows = allResponses.filter(r => r.year === currentYear && r.month <= targetM);
 
-      const mStats = calcMetrics(monthRows);
-      const pStats = calcMetrics(prevRows);
-      const yStats = calcMetrics(ytdRows);
+      const mStats = calcMetrics(monthRows, dept);
+      const pStats = calcMetrics(prevRows, dept);
+      const yStats = calcMetrics(ytdRows, dept);
 
       let deltaStr = "n.v.t.";
       let deltaBg = "#1e3a5f";
@@ -3732,13 +5014,13 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
         else if (diff < -0.05) { deltaBg = "#fee2e2"; deltaColor = "#b91c1c"; deltaBorder = "#fca5a5"; }
       }
 
-      // Lees de actuele Maand- en Cumulatieve posities direct uit de Stap 2 invoervelden
+      const rankPrefix = isSales ? "sales-rank-" : "rank-";
       const mRanks = [];
       const cRanks = [];
       const branchRankMap = {};
       ["Echt", "Venlo", "Boxmeer"].forEach(b => {
-        const mEl = document.getElementById(`rank-${b}-month`);
-        const cEl = document.getElementById(`rank-${b}-cum`);
+        const mEl = document.getElementById(`${rankPrefix}${b}-month`);
+        const cEl = document.getElementById(`${rankPrefix}${b}-cum`);
         const mVal = mEl ? parseInt(mEl.value, 10) : NaN;
         const cVal = cEl ? parseInt(cEl.value, 10) : NaN;
         branchRankMap[b] = {
@@ -3751,23 +5033,13 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
       const avgMonthRank = mRanks.length ? Math.round(mRanks.reduce((a, b) => a + b, 0) / mRanks.length) : null;
       const avgCumRank = cRanks.length ? Math.round(cRanks.reduce((a, b) => a + b, 0) / cRanks.length) : null;
 
-      // Customer Hero van de maand berekenen
-      const pstMap = {};
-      monthRows.forEach(r => {
-        if (!r.pst || typeof r.osat !== "number") return;
-        if (!pstMap[r.pst]) pstMap[r.pst] = { name: r.pst, branch: r.branch, tens: 0, total: 0, top2: 0 };
-        pstMap[r.pst].total++;
-        if (r.osat === 10) pstMap[r.pst].tens++;
-        if (r.osat >= 9) pstMap[r.pst].top2++;
-      });
-      const pstRanking = Object.values(pstMap).sort((a, b) => (b.tens - a.tens) || ((b.top2 / b.total) - (a.top2 / a.total)) || (b.total - a.total));
-      const hero = pstRanking.length > 0 ? pstRanking[0] : null;
+      const { ranking } = computeHeroForDept(targetM, "Totaal", dept);
+      const hero = ranking.length > 0 ? ranking[0] : null;
       const heroOsat = hero ? ((hero.top2 / hero.total) * 100).toFixed(0) + "%" : "--%";
 
-      // Vestigingen overzicht
       const branchSummary = ["Totaal", "Echt", "Venlo", "Boxmeer"].map(bName => {
         const rows = allResponses.filter(r => r.month === targetM && (bName === "Totaal" || r.branch === bName));
-        const st = calcMetrics(rows);
+        const st = calcMetrics(rows, dept);
         const rnk = bName === "Totaal"
           ? { monthRank: avgMonthRank, cumRank: avgCumRank }
           : (branchRankMap[bName] || { monthRank: null, cumRank: null });
@@ -3780,26 +5052,30 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
         };
       });
 
-      // Focuspunten uit Stap 3
-      const tipQuote = (document.getElementById("admin-tip-quote")?.value || "").trim() || "Doe alsof het je eigen auto is";
-      const tipAuthor = (document.getElementById("admin-tip-author")?.value || "").trim() || "Customer Champion";
-      const tipBodyRaw = (document.getElementById("admin-tip-body")?.value || "").trim();
+      const tipQuote = (document.getElementById(isSales ? "admin-sales-tip-quote" : "admin-tip-quote")?.value || "").trim()
+        || (isSales ? "Elke aflevering een echte Volvo-beleving" : "Doe alsof het je eigen auto is");
+      const tipAuthor = (document.getElementById(isSales ? "admin-sales-tip-author" : "admin-tip-author")?.value || "").trim()
+        || (isSales ? "Customer Champion Sales" : "Customer Champion Service");
+      const tipBodyRaw = (document.getElementById(isSales ? "admin-sales-tip-body" : "admin-tip-body")?.value || "").trim();
       const focusLines = tipBodyRaw
         ? tipBodyRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean)
-        : [
-          "**Zorg voor een duidelijke werkorder.** Stel bij het maken van de afspraak de juiste vragen en noteer alle relevante informatie volledig in de werkorder.",
-          "**Geef de klant een zo nauwkeurig mogelijke prijsopgave.** Licht toe dat diagnose tijd én geld kost, en stem extra onderzoek altijd vooraf af met de klant.",
-          "**Houd de klant op de hoogte** van de voortgang. Informeer de klant bij vertraging, extra werkzaamheden of aanvullende kosten."
-        ];
+        : (isSales
+          ? [
+              "**Breng de klantbehoefte scherp in kaart.** Vraag tijdens het gesprek en de proefrit door naar het gebruik en laadwensen.",
+              "**Geef proactieve updates tijdens de levertijd.** Informeer de klant actief over productiestatus, transport en kentekenaanvraag.",
+              "**Neem uitgebreid de tijd bij aflevering.** Loop Google Automotive, rijhulpsystemen en de Volvo Cars App rustig door."
+            ]
+          : [
+              "**Zorg voor een duidelijke werkorder.** Stel bij het maken van de afspraak de juiste vragen en noteer alle relevante informatie volledig in de werkorder.",
+              "**Geef de klant een zo nauwkeurig mogelijke prijsopgave.** Licht toe dat diagnose tijd én geld kost, en stem extra onderzoek altijd vooraf af met de klant.",
+              "**Houd de klant op de hoogte** van de voortgang. Informeer de klant bij vertraging, extra werkzaamheden of aanvullende kosten."
+            ]);
 
-      const subject = `📊 Nieuw Maandoverzicht One Voice Klanttevredenheid — ${mLabel} (Volvo Rutten)`;
-
-      // Helper voor een Outlook-proof gekleurde KPI-chip (gebruikt een geneste <td> met bgcolor zodat Outlook nooit de achtergrondkleur stript)
       const renderEmailChip = (val, target) => {
         const c = getEmailChipColors(val, target);
         return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;border-collapse:separate;">
           <tr>
-            <td bgcolor="${c.bg}" align="center" style="background-color:${c.bg};color:${c.fg};border:1px solid ${c.border};border-radius:8px;padding:4px 10px;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;line-height:16px;white-space:nowrap;">
+            <td bgcolor="${c.bg}" align="center" style="background-color:${c.bg};color:${c.fg};border:1px solid ${c.border};border-radius:8px;padding:4px 9px;font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;font-weight:700;line-height:15px;white-space:nowrap;">
               <font color="${c.fg}"><strong>${formatPct(val)}</strong></font>
             </td>
           </tr>
@@ -3810,25 +5086,17 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
         const rowBg = b.isTotal ? "#f0f5fa" : "#ffffff";
         return `
         <tr bgcolor="${rowBg}" style="background-color:${rowBg};">
-          <td bgcolor="${rowBg}" style="background-color:${rowBg};padding:10px 12px;border-bottom:1px solid #e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-weight:${b.isTotal ? "800" : "600"};color:#003057;font-size:13px;">
+          <td bgcolor="${rowBg}" style="background-color:${rowBg};padding:9px 10px;border-bottom:1px solid #e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-weight:${b.isTotal ? "800" : "600"};color:#003057;font-size:12.5px;">
             <font color="#003057">${b.isTotal ? `<strong>${escapeEmailHtml(b.label)}</strong>` : escapeEmailHtml(b.label)}</font>
           </td>
-          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:8px 6px;border-bottom:1px solid #e2e8f0;">
-            ${renderEmailChip(b.osat, 67)}
-          </td>
-          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:8px 6px;border-bottom:1px solid #e2e8f0;">
-            ${renderEmailChip(b.begrip, 69)}
-          </td>
-          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:8px 6px;border-bottom:1px solid #e2e8f0;">
-            ${renderEmailChip(b.toelichting, 66)}
-          </td>
-          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:8px 6px;border-bottom:1px solid #e2e8f0;">
-            ${renderEmailChip(b.rftit, 93)}
-          </td>
-          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:10px 8px;border-bottom:1px solid #e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;font-weight:700;color:#003057;">
+          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:7px 4px;border-bottom:1px solid #e2e8f0;">${renderEmailChip(b.osat, cfg.osatTarget)}</td>
+          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:7px 4px;border-bottom:1px solid #e2e8f0;">${renderEmailChip(b.kpi1, cfg.kpi1.target)}</td>
+          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:7px 4px;border-bottom:1px solid #e2e8f0;">${renderEmailChip(b.kpi2, cfg.kpi2.target)}</td>
+          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:7px 4px;border-bottom:1px solid #e2e8f0;">${renderEmailChip(b.kpi3, cfg.kpi3.target)}</td>
+          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:9px 6px;border-bottom:1px solid #e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-size:12.5px;font-weight:700;color:#003057;">
             <font color="#003057">${b.monthRank ? `#${b.monthRank}` : "—"}</font>
           </td>
-          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:10px 8px;border-bottom:1px solid #e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#334155;white-space:nowrap;">
+          <td bgcolor="${rowBg}" align="center" style="background-color:${rowBg};padding:9px 6px;border-bottom:1px solid #e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-size:12.5px;color:#334155;white-space:nowrap;">
             <font color="#334155"><strong>${b.count}</strong></font> <font color="#64748b" style="font-size:11px;">(${b.tens}× 10)</font>
           </td>
         </tr>`;
@@ -3836,30 +5104,188 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
 
       const focusListHtml = focusLines.map(line => `
         <tr>
-          <td valign="top" width="18" style="padding:5px 6px 5px 0;font-family:'Segoe UI',Arial,sans-serif;color:#003057;font-weight:900;font-size:15px;line-height:20px;">
+          <td valign="top" width="16" style="padding:4px 6px 4px 0;font-family:'Segoe UI',Arial,sans-serif;color:#003057;font-weight:900;font-size:14px;line-height:19px;">
             <font color="#003057">•</font>
           </td>
-          <td valign="top" style="padding:5px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:13.5px;line-height:20px;color:#334155;">
+          <td valign="top" style="padding:4px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;line-height:19px;color:#334155;">
             <font color="#334155">${formatEmailFocusBullet(line)}</font>
           </td>
         </tr>
       `).join("");
 
-      // 100% Outlook-proof HTML (elke kaart en badge is een eigen <table> met bgcolor + <font color="..."> + white-space:nowrap)
+      const accentBg = isSales ? "#0f172a" : "#003057";
+      const accentBorder = isSales ? "#0284c7" : "#003057";
+      const deptBadgeTitle = isSales ? "🚗 SALES MAANDOVERZICHT" : "🔧 SERVICE (AFTERSALES) MAANDOVERZICHT";
+
+      const sectionHtml = `
+    <!-- SECTIE HEADER: ${deptBadgeTitle} -->
+    <tr>
+      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:18px 26px 8px 26px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+          <tr>
+            <td bgcolor="${accentBg}" style="background-color:${accentBg};border:1px solid ${accentBorder};border-radius:12px;padding:10px 16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="font-family:'Segoe UI',Arial,sans-serif;font-size:13px;font-weight:800;color:#ffffff;letter-spacing:0.4px;">
+                    <font color="#ffffff"><strong>${deptBadgeTitle} — ${escapeEmailHtml(mLabel.toUpperCase())}</strong></font>
+                  </td>
+                  <td align="right" style="font-family:'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;color:#f5c400;white-space:nowrap;">
+                    <font color="#f5c400"><strong>${mStats.count} resp. • ${mStats.tens}× een 10</strong></font>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- 3 KPI Kaarten -->
+    <tr>
+      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:8px 26px 12px 26px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;width:100%;">
+          <tr>
+            <td width="32%" valign="top" bgcolor="${accentBg}" style="width:32%;background-color:${accentBg};border:1px solid ${accentBorder};border-radius:14px;padding:13px 13px;">
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:700;color:#cbd5e1;">
+                <font color="#cbd5e1">OSAT SCORE (${isSales ? "SALES" : "SERVICE"})</font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:800;color:#ffffff;margin:5px 0;">
+                <font color="#ffffff"><strong>${formatPct(mStats.osat)}</strong></font>
+              </div>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-bottom:7px;">
+                <tr>
+                  <td bgcolor="${deltaBg}" style="background-color:${deltaBg};border:1px solid ${deltaBorder};border-radius:999px;padding:2px 8px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:700;color:${deltaColor};">
+                    <font color="${deltaColor}"><strong>${escapeEmailHtml(deltaStr)}</strong></font>
+                  </td>
+                </tr>
+              </table>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:15px;color:#cbd5e1;padding-top:6px;border-top:1px solid #244b6e;">
+                <font color="#cbd5e1">Cumulatief ${currentYear}:</font> <font color="#ffffff"><strong>${formatPct(yStats.osat)}</strong></font>
+              </div>
+            </td>
+            <td width="2%" style="width:2%;font-size:1px;">&nbsp;</td>
+            <td width="32%" valign="top" bgcolor="#f8fafc" style="width:32%;background-color:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:13px 13px;">
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:700;color:#64748b;">
+                <font color="#64748b">POSITIE IN HET LAND</font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:800;color:#003057;margin:5px 0;">
+                <font color="#003057"><strong>${avgMonthRank ? `#${avgMonthRank}` : "#--"}</strong></font> <font color="#64748b" style="font-size:12px;font-weight:600;">/ 82</font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:16px;color:#475569;margin-bottom:7px;">
+                <font color="#475569">Cumulatief:</font> <font color="#003057"><strong>${avgCumRank ? `#${avgCumRank} / 82` : "n.v.t."}</strong></font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:15px;color:#64748b;padding-top:6px;border-top:1px solid #e2e8f0;">
+                <font color="#64748b">Doelstelling:</font> <font color="#003057"><strong>Top 20 NL</strong></font>
+              </div>
+            </td>
+            <td width="2%" style="width:2%;font-size:1px;">&nbsp;</td>
+            <td width="32%" valign="top" bgcolor="#fffdf5" style="width:32%;background-color:#fffdf5;border:1.5px solid #f5c400;border-radius:14px;padding:13px 13px;">
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:800;color:#b45309;">
+                <font color="#b45309">🏆 CUSTOMER HERO</font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:15.5px;line-height:20px;font-weight:800;color:#003057;margin:5px 0 3px 0;">
+                <font color="#003057"><strong>${escapeEmailHtml(hero ? hero.name : "Nog niet bekend")}</strong></font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:16px;color:#475569;font-weight:600;margin-bottom:7px;">
+                <font color="#475569">${hero ? `Vestiging ${escapeEmailHtml(hero.branch)} • <strong style="color:#003057;"><font color="#003057">${hero.tens}× een 10</font></strong>` : "—"}</font>
+              </div>
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:15px;color:#15803d;font-weight:700;padding-top:6px;border-top:1px solid #fde68a;">
+                <font color="#15803d"><strong>${hero ? `${heroOsat} OSAT (${hero.total} reacties)` : "Winnaar maandbon"}</strong></font>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Vestigingentabel -->
+    <tr>
+      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:4px 26px 10px 26px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;border-collapse:collapse;">
+          <thead>
+            <tr bgcolor="#f1f5f9" style="background-color:#f1f5f9;">
+              <th align="left" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 10px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">VESTIGING</font></th>
+              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 4px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">OSAT</font></th>
+              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 4px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">${escapeEmailHtml(cfg.kpi1.short.toUpperCase())}</font></th>
+              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 4px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">${escapeEmailHtml(cfg.kpi2.short.toUpperCase())}</font></th>
+              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 4px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">${escapeEmailHtml(cfg.kpi3.short.toUpperCase())}</font></th>
+              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 4px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">LAND</font></th>
+              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:8px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">RESP.</font></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${branchRowsHtml}
+          </tbody>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Focuspunten -->
+    <tr>
+      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:6px 26px 14px 26px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f4f8fc;border:1px solid #cbd5e1;border-radius:14px;border-collapse:separate;">
+          <tr>
+            <td bgcolor="#f4f8fc" style="background-color:#f4f8fc;border-radius:14px;padding:14px 16px;">
+              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.5px;color:#003057;margin-bottom:6px;">
+                <font color="#003057"><strong>🎯 FOCUSPUNTEN ${isSales ? "SALES" : "SERVICE"} (${escapeEmailHtml(tipAuthor.toUpperCase())})</strong></font>
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:8px;border-collapse:separate;">
+                <tr>
+                  <td bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #cbd5e1;border-radius:9px;padding:8px 12px;font-family:'Segoe UI',Arial,sans-serif;font-weight:800;font-size:13.5px;color:#003057;">
+                    <font color="#003057"><strong>“${escapeEmailHtml(tipQuote)}”</strong></font>
+                  </td>
+                </tr>
+              </table>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                ${focusListHtml}
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>`;
+
+      const plainBranchLines = branchSummary.map(b =>
+        `- ${b.label}: OSAT ${formatPct(b.osat)} | ${cfg.kpi1.short} ${formatPct(b.kpi1)} | ${cfg.kpi2.short} ${formatPct(b.kpi2)} | ${cfg.kpi3.short} ${formatPct(b.kpi3)} | Positie NL: ${b.monthRank ? "#" + b.monthRank : "n.v.t."} (${b.count} resp., ${b.tens}x een 10)`
+      ).join("\n");
+      const plainFocusLines = focusLines.map(l => `• ${l.replace(/\*\*/g, "")}`).join("\n");
+
+      const sectionPlain = `${isSales ? "=== SALES MAANDOVERZICHT ===" : "=== SERVICE (AFTERSALES) MAANDOVERZICHT ==="}
+• OSAT: ${formatPct(mStats.osat)} (${deltaStr}) — Cumulatief ${currentYear}: ${formatPct(yStats.osat)}
+• Positie in het land (van 82): Maand ${avgMonthRank ? "#" + avgMonthRank : "n.v.t."} | Cumulatief ${avgCumRank ? "#" + avgCumRank : "n.v.t."}
+• Customer Hero: ${hero ? `${hero.name} (Vestiging ${hero.branch}) met ${hero.tens}x een 10 (${heroOsat} OSAT uit ${hero.total} reacties)` : "Nog niet bekend"}
+
+Resultaten per vestiging:
+${plainBranchLines}
+
+Focuspunten (“${tipQuote}”):
+${plainFocusLines}`;
+
+      return { sectionHtml, sectionPlain, count: mStats.count, tens: mStats.tens };
+    }
+
+    function buildDirectorEmailData() {
+      const targetM = document.getElementById("admin-target-month").value || currentMonth;
+      const mLabel = formatMonthLabel(targetM);
+
+      const svc = buildDirectorEmailDeptSection("service", targetM, mLabel);
+      const sls = buildDirectorEmailDeptSection("sales", targetM, mLabel);
+
+      const subject = `📊 Nieuw Maandoverzicht Service & Sales Klanttevredenheid — ${mLabel} (Volvo Rutten)`;
+
       const html = `
 <div style="font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;background-color:#eaeff5;padding:20px 14px;color:#0f172a;">
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="660" align="center" style="width:100%;max-width:660px;margin:0 auto;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #d0dceb;border-collapse:separate;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="680" align="center" style="width:100%;max-width:680px;margin:0 auto;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #d0dceb;border-collapse:separate;">
     <!-- Top Header Banner in Volvo Rutten stijl -->
     <tr>
       <td bgcolor="#003057" style="background-color:#003057;background-image:linear-gradient(135deg,#003057 0%,#001b33 100%);padding:24px 26px;color:#ffffff;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           <tr>
             <td valign="middle" style="padding-right:12px;">
-              <!-- Gouden Badge als aparte table zodat Outlook de kleuren & rand 100% behoudt -->
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
                 <tr>
                   <td bgcolor="#163b5c" style="background-color:#163b5c;border:1px solid #f5c400;border-radius:999px;padding:4px 12px;font-family:'Segoe UI',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:0.5px;color:#f5c400;">
-                    <font color="#f5c400">★ NIEUW MAANDOVERZICHT BESCHIKBAAR</font>
+                    <font color="#f5c400">★ NIEUW MAANDOVERZICHT SERVICE &amp; SALES</font>
                   </td>
                 </tr>
               </table>
@@ -3867,19 +5293,18 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
                 <font color="#ffffff"><strong>VOLVO | Rutten — ${escapeEmailHtml(mLabel)}</strong></font>
               </div>
               <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:12.5px;line-height:18px;color:#cbd5e1;">
-                <font color="#cbd5e1">Aftersales &amp; Service Klanttevredenheid (One Voice) • Echt • Venlo • Boxmeer</font>
+                <font color="#cbd5e1">One Voice Klanttevredenheid (Service &amp; Sales) • Echt • Venlo • Boxmeer</font>
               </div>
             </td>
-            <td align="right" valign="top" width="175" style="width:175px;">
-              <!-- Steekproef Box met nowrap zodat "23x een 10" nooit lelijk afbreekt -->
+            <td align="right" valign="top" width="185" style="width:185px;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right" style="border-collapse:separate;">
                 <tr>
                   <td bgcolor="#133f66" align="right" style="background-color:#133f66;border:1px solid #386186;padding:9px 14px;border-radius:12px;text-align:right;white-space:nowrap;">
                     <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;color:#cbd5e1;font-weight:700;letter-spacing:0.5px;">
-                      <font color="#cbd5e1">STEEKPROEF</font>
+                      <font color="#cbd5e1">TOTAAL STEEKPROEF</font>
                     </div>
                     <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:13.5px;line-height:19px;font-weight:800;color:#ffffff;margin-top:2px;white-space:nowrap;">
-                      <font color="#ffffff"><strong>${mStats.count} resp.</strong></font> <font color="#cbd5e1">•</font> <font color="#f5c400"><strong>${mStats.tens}× een 10</strong></font>
+                      <font color="#ffffff"><strong>${svc.count + sls.count} resp.</strong></font> <font color="#cbd5e1">•</font> <font color="#f5c400"><strong>${svc.tens + sls.tens}× een 10</strong></font>
                     </div>
                   </td>
                 </tr>
@@ -3892,133 +5317,18 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
 
     <!-- Introductietekst -->
     <tr>
-      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:22px 26px 8px 26px;font-family:'Segoe UI',Arial,sans-serif;font-size:14px;line-height:22px;color:#334155;">
+      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:22px 26px 4px 26px;font-family:'Segoe UI',Arial,sans-serif;font-size:14px;line-height:22px;color:#334155;">
         <font color="#334155">
           Beste directie,<br><br>
-          Het nieuwe maandoverzicht van de <strong style="color:#003057;"><font color="#003057">One Voice klanttevredenheid voor ${escapeEmailHtml(mLabel)}</font></strong> staat live op het Customer Champion Dashboard. Hieronder vinden jullie de belangrijkste inzichten, de vestigingsscores en onze focuspunten voor deze maand.
+          Het nieuwe maandoverzicht van de <strong style="color:#003057;"><font color="#003057">One Voice klanttevredenheid voor ${escapeEmailHtml(mLabel)}</font></strong> (zowel <strong>Service</strong> als <strong>Sales</strong>) staat live op het Customer Champion Dashboard. Hieronder vinden jullie per afdeling de belangrijkste inzichten, de vestigingsscores en onze focuspunten.
         </font>
       </td>
     </tr>
 
-    <!-- 1. BELANGRIJKSTE INZICHTEN (3 KPI Kaarten naast elkaar met gelijke hoogte) -->
-    <tr>
-      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:12px 26px;">
-        <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:0.6px;color:#64748b;margin-bottom:10px;">
-          <font color="#64748b"><strong>1. BELANGRIJKSTE INZICHTEN — ${escapeEmailHtml(mLabel.toUpperCase())}</strong></font>
-        </div>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;width:100%;">
-          <tr>
-            <!-- Kaart 1: OSAT -->
-            <td width="32%" valign="top" bgcolor="#003057" style="width:32%;background-color:#003057;border:1px solid #003057;border-radius:14px;padding:14px 14px;">
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.5px;color:#cbd5e1;">
-                <font color="#cbd5e1">OSAT SCORE (MAAND)</font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:26px;line-height:32px;font-weight:800;color:#ffffff;margin:6px 0;">
-                <font color="#ffffff"><strong>${formatPct(mStats.osat)}</strong></font>
-              </div>
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-bottom:8px;">
-                <tr>
-                  <td bgcolor="${deltaBg}" style="background-color:${deltaBg};border:1px solid ${deltaBorder};border-radius:999px;padding:2px 8px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;line-height:15px;font-weight:700;color:${deltaColor};">
-                    <font color="${deltaColor}"><strong>${escapeEmailHtml(deltaStr)}</strong></font>
-                  </td>
-                </tr>
-              </table>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:16px;color:#cbd5e1;padding-top:7px;border-top:1px solid #244b6e;">
-                <font color="#cbd5e1">Cumulatief ${currentYear}:</font> <font color="#ffffff"><strong>${formatPct(yStats.osat)}</strong></font>
-              </div>
-            </td>
+    ${svc.sectionHtml}
+    ${sls.sectionHtml}
 
-            <td width="2%" style="width:2%;font-size:1px;line-height:1px;">&nbsp;</td>
-
-            <!-- Kaart 2: Landelijke Positie -->
-            <td width="32%" valign="top" bgcolor="#f8fafc" style="width:32%;background-color:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:14px 14px;">
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.5px;color:#64748b;">
-                <font color="#64748b">POSITIE IN HET LAND</font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:26px;line-height:32px;font-weight:800;color:#003057;margin:6px 0;">
-                <font color="#003057"><strong>${avgMonthRank ? `#${avgMonthRank}` : "#--"}</strong></font> <font color="#64748b" style="font-size:13px;font-weight:600;">/ 82</font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:17px;color:#475569;margin-bottom:8px;">
-                <font color="#475569">Cumulatief:</font> <font color="#003057"><strong>${avgCumRank ? `#${avgCumRank} / 82` : "n.v.t."}</strong></font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:16px;color:#64748b;padding-top:7px;border-top:1px solid #e2e8f0;">
-                <font color="#64748b">Doelstelling:</font> <font color="#003057"><strong>Top 20 NL</strong></font>
-              </div>
-            </td>
-
-            <td width="2%" style="width:2%;font-size:1px;line-height:1px;">&nbsp;</td>
-
-            <!-- Kaart 3: Customer Hero -->
-            <td width="32%" valign="top" bgcolor="#fffdf5" style="width:32%;background-color:#fffdf5;border:1.5px solid #f5c400;border-radius:14px;padding:14px 14px;">
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:14px;font-weight:800;letter-spacing:0.5px;color:#b45309;">
-                <font color="#b45309">🏆 CUSTOMER HERO</font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:22px;font-weight:800;color:#003057;margin:6px 0 3px 0;">
-                <font color="#003057"><strong>${escapeEmailHtml(hero ? hero.name : "Nog niet bekend")}</strong></font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;line-height:17px;color:#475569;font-weight:600;margin-bottom:8px;">
-                <font color="#475569">${hero ? `Vestiging ${escapeEmailHtml(hero.branch)} • <strong style="color:#003057;"><font color="#003057">${hero.tens}× een 10</font></strong>` : "—"}</font>
-              </div>
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:16px;color:#15803d;font-weight:700;padding-top:7px;border-top:1px solid #fde68a;">
-                <font color="#15803d"><strong>${hero ? `${heroOsat} OSAT (${hero.total} reacties)` : "Winnaar maandbon"}</strong></font>
-              </div>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-
-    <!-- 2. OVERZICHT PER VESTIGING -->
-    <tr>
-      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:14px 26px;">
-        <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:0.6px;color:#64748b;margin-bottom:8px;">
-          <font color="#64748b"><strong>2. RESULTATEN PER VESTIGING (GROEN = OP DOEL)</strong></font>
-        </div>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;border-collapse:collapse;">
-          <thead>
-            <tr bgcolor="#f1f5f9" style="background-color:#f1f5f9;">
-              <th align="left" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 12px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">VESTIGING</font></th>
-              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">OSAT</font></th>
-              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">BEGRIP (69)</font></th>
-              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">TOEL. (66)</font></th>
-              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">RFTIT (93)</font></th>
-              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">LAND (#/82)</font></th>
-              <th align="center" bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:9px 8px;font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#475569;border-bottom:1px solid #cbd5e1;"><font color="#475569">RESP.</font></th>
-            </tr>
-          </thead>
-          <tbody>
-            ${branchRowsHtml}
-          </tbody>
-        </table>
-      </td>
-    </tr>
-
-    <!-- 3. FOCUSPUNTEN VAN DEZE MAAND (Ingesteld in Stap 3) -->
-    <tr>
-      <td bgcolor="#ffffff" style="background-color:#ffffff;padding:14px 26px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f4f8fc;border:1.5px solid #cbd5e1;border-radius:14px;border-collapse:separate;">
-          <tr>
-            <td bgcolor="#f4f8fc" style="background-color:#f4f8fc;border-radius:14px;padding:16px 18px;">
-              <div style="font-family:'Segoe UI',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:0.6px;color:#003057;margin-bottom:8px;">
-                <font color="#003057"><strong>🎯 3. FOCUSPUNTEN &amp; TIP VAN DE MAAND (${escapeEmailHtml(tipAuthor.toUpperCase())})</strong></font>
-              </div>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:10px;border-collapse:separate;">
-                <tr>
-                  <td bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font-family:'Segoe UI',Arial,sans-serif;font-weight:800;font-size:14px;color:#003057;">
-                    <font color="#003057"><strong>“${escapeEmailHtml(tipQuote)}”</strong></font>
-                  </td>
-                </tr>
-              </table>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                ${focusListHtml}
-              </table>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-
-    <!-- 4. DIRECTE KNOP NAAR HET LIVE DASHBOARD -->
+    <!-- DIRECTE KNOP NAAR HET LIVE DASHBOARD -->
     <tr>
       <td bgcolor="#ffffff" align="center" style="background-color:#ffffff;padding:16px 26px 24px 26px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;border-collapse:separate;">
@@ -4045,32 +5355,17 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
   </table>
 </div>`.trim();
 
-      // Platte tekst fallback
-      const plainBranchLines = branchSummary.map(b =>
-        `- ${b.label}: OSAT ${formatPct(b.osat)} | Begrip ${formatPct(b.begrip)} | Toelichting ${formatPct(b.toelichting)} | RFTIT ${formatPct(b.rftit)} | Positie NL: ${b.monthRank ? "#" + b.monthRank : "n.v.t."} (${b.count} resp., ${b.tens}x een 10)`
-      ).join("\n");
-
-      const plainFocusLines = focusLines.map(l => `• ${l.replace(/\*\*/g, "")}`).join("\n");
-
       const plainText = `Onderwerp: ${subject}
 
 Beste directie,
 
-Het nieuwe maandoverzicht van de One Voice klanttevredenheid voor ${mLabel} staat live op het Customer Champion Dashboard!
+Het nieuwe maandoverzicht van de One Voice klanttevredenheid voor ${mLabel} (Service & Sales) staat live op het Customer Champion Dashboard!
 
-1. BELANGRIJKSTE INZICHTEN (${mLabel.toUpperCase()})
-• Algemene tevredenheid (OSAT): ${formatPct(mStats.osat)} (${deltaStr}) — Cumulatief ${currentYear}: ${formatPct(yStats.osat)}
-• Positie in het land (van 82): Maand ${avgMonthRank ? "#" + avgMonthRank : "n.v.t."} | Cumulatief ${avgCumRank ? "#" + avgCumRank : "n.v.t."}
-• CSA KPI's (Totaal Rutten): Begrip klantbehoefte ${formatPct(mStats.begrip)} (doel 69%) | Ontvangen toelichting ${formatPct(mStats.toelichting)} (doel 66%) | Right First Time ${formatPct(mStats.rftit)} (doel 93%)
-• Customer Hero van de Maand: ${hero ? `${hero.name} (Vestiging ${hero.branch}) met ${hero.tens}x een 10 (${heroOsat} OSAT uit ${hero.total} reacties)` : "Nog niet bekend"}
+${svc.sectionPlain}
 
-2. RESULTATEN PER VESTIGING
-${plainBranchLines}
+${sls.sectionPlain}
 
-3. FOCUSPUNTEN DEZE MAAND (“${tipQuote}”)
-${plainFocusLines}
-
-4. BEKIJK HET VOLLEDIGE DASHBOARD
+BEKIJK HET VOLLEDIGE DASHBOARD (SERVICE & SALES)
 👉 ${DASHBOARD_LIVE_URL}
 
 Met vriendelijke groet,
@@ -4083,7 +5378,7 @@ Customer Champion • Volvo Rutten`;
       const subjEl = document.getElementById("dir-email-subject");
       const previewContainer = document.getElementById("dir-email-preview-container");
       if (!subjEl || !previewContainer) return;
-      const { subject, html } = buildDirectorEmailData();
+      const { subject, html, plainText } = buildDirectorEmailData();
       subjEl.textContent = subject;
       previewContainer.innerHTML = html;
     }
@@ -4093,7 +5388,11 @@ Customer Champion • Volvo Rutten`;
       "rank-Echt-month", "rank-Echt-cum",
       "rank-Venlo-month", "rank-Venlo-cum",
       "rank-Boxmeer-month", "rank-Boxmeer-cum",
-      "admin-tip-quote", "admin-tip-author", "admin-tip-body"
+      "sales-rank-Echt-month", "sales-rank-Echt-cum",
+      "sales-rank-Venlo-month", "sales-rank-Venlo-cum",
+      "sales-rank-Boxmeer-month", "sales-rank-Boxmeer-cum",
+      "admin-tip-quote", "admin-tip-author", "admin-tip-body",
+      "admin-sales-tip-quote", "admin-sales-tip-author", "admin-sales-tip-body"
     ].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", updateDirectorEmailPreview);
@@ -4162,16 +5461,17 @@ Customer Champion • Volvo Rutten`;
     // Download-knop voor ANONIEME slechte reviews + klaargezette AI-prompt in 1 tekstbestand
     document.getElementById("download-bad-reviews-btn").addEventListener("click", () => {
       const targetM = document.getElementById("admin-target-month").value || currentMonth;
-      const badReviews = getAnonymousBadReviewsForMonth(targetM);
+      const badReviews = getAnonymousBadReviewsForMonth(targetM, activeAiDept);
       if (!badReviews.length) return;
 
-      const fullPromptAndReviews = buildAiPromptText(targetM, badReviews);
+      const fullPromptAndReviews = buildAiPromptText(targetM, badReviews, activeAiDept);
       const blob = new Blob([fullPromptAndReviews], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const safeMonth = formatMonthLabel(targetM).replace(/\s+/g, "_");
+      const deptTag = activeAiDept === "sales" ? "Sales" : "Service";
       a.href = url;
-      a.download = `Anonieme_Slechte_Reviews_${safeMonth}_Volvo_Rutten.txt`;
+      a.download = `Anonieme_Slechte_Reviews_${deptTag}_${safeMonth}_Volvo_Rutten.txt`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4181,8 +5481,8 @@ Customer Champion • Volvo Rutten`;
     // Kopieer-knop voor de klaargezette AI-prompt (inclusief de anonieme reviews van die maand)
     document.getElementById("copy-ai-prompt-btn").addEventListener("click", async () => {
       const targetM = document.getElementById("admin-target-month").value || currentMonth;
-      const badReviews = getAnonymousBadReviewsForMonth(targetM);
-      const promptStr = buildAiPromptText(targetM, badReviews);
+      const badReviews = getAnonymousBadReviewsForMonth(targetM, activeAiDept);
+      const promptStr = buildAiPromptText(targetM, badReviews, activeAiDept);
       const btn = document.getElementById("copy-ai-prompt-btn");
       try {
         await navigator.clipboard.writeText(promptStr);
@@ -4271,9 +5571,13 @@ Customer Champion • Volvo Rutten`;
           const colBegrip = findCols(["Begrip dealer medewerker van klantbehoeftes", "Begrip"]);
           const colToel = findCols(["Ontvangen toelichting"]);
           const colRftit = findCols(["Right First Time In Time (RFTIT)"]);
+          const colUitleg = findCols(["Uitleg bediening en functies"]);
+          const colUpdates = findCols(["Updates bestelstatus tussen aanschaf en levering"]);
           const colExcluded = findCols(["Response Excluded?"]);
 
-          const parsed = [];
+          const parsedService = [];
+          const parsedSales = [];
+
           for (let r = headerIdx + 1; r < rows.length; r++) {
             const row = rows[r];
             if (!row || row.length === 0) continue;
@@ -4282,7 +5586,9 @@ Customer Champion • Volvo Rutten`;
             if (excluded === "ja" || excluded === "yes" || excluded === "true") continue;
 
             const eventType = String(getFirstVal(row, colEvent)).trim().toLowerCase();
-            if (eventType && eventType !== "service") continue;
+            const isService = !eventType || eventType === "service";
+            const isSales = eventType.startsWith("aflevering") || eventType === "proefrit" || eventType === "sign-up en shop";
+            if (!isService && !isSales) continue;
 
             const dateStr = parseExcelDate(getFirstVal(row, colDate));
             if (!dateStr) continue;
@@ -4298,69 +5604,100 @@ Customer Champion • Volvo Rutten`;
             }
 
             let pstRaw = String(getFirstVal(row, colPst)).trim();
-            // Strip eventuele " - 6NL178800" suffix uit WerknemerID
             pstRaw = pstRaw.replace(/\s*-\s*6NL\d+/i, "").trim();
 
             const osatVal = parseFloat(String(getFirstVal(row, colOsat)).replace(",", "."));
             const begripVal = parseFloat(String(getFirstVal(row, colBegrip)).replace(",", "."));
-            const toelVal = parseFloat(String(getFirstVal(row, colToel)).replace(",", "."));
-            const rftitRaw = String(getFirstVal(row, colRftit)).trim().toLowerCase();
-            const rftitBool = rftitRaw === "ja" || rftitRaw === "yes" ? true : (rftitRaw === "nee" || rftitRaw === "no" ? false : null);
 
-            parsed.push({
-              id: String(getFirstVal(row, colId) || r),
-              date: dateStr,
-              month: dateStr.slice(0, 7),
-              year: dateStr.slice(0, 4),
-              branch,
-              dealerCode,
-              pst: pstRaw,
-              osat: isNaN(osatVal) ? null : osatVal,
-              begrip: isNaN(begripVal) ? null : begripVal,
-              toelichting: isNaN(toelVal) ? null : toelVal,
-              rftit: rftitBool,
-              comment: String(getFirstVal(row, colComment)).trim()
-            });
+            if (isSales) {
+              const uitlegVal = parseFloat(String(getFirstVal(row, colUitleg)).replace(",", "."));
+              const updatesVal = parseFloat(String(getFirstVal(row, colUpdates)).replace(",", "."));
+              const firstComment = colComment.length > 0 ? String(row[colComment[0]] || "").trim() : "";
+              const secondCommentIdx = colComment.length > 1 ? colComment[1] : (headers[26] && String(headers[26]).toLowerCase() === "opmerking" ? 26 : -1);
+              const secondComment = secondCommentIdx >= 0 ? String(row[secondCommentIdx] || "").trim() : "";
+
+              parsedSales.push({
+                id: String(getFirstVal(row, colId) || r),
+                date: dateStr,
+                month: dateStr.slice(0, 7),
+                year: dateStr.slice(0, 4),
+                branch,
+                dealerCode,
+                eventType: String(getFirstVal(row, colEvent)).trim(),
+                pst: pstRaw,
+                osat: isNaN(osatVal) ? null : osatVal,
+                begrip: isNaN(begripVal) ? null : begripVal,
+                uitleg: isNaN(uitlegVal) ? null : uitlegVal,
+                updates: isNaN(updatesVal) ? null : updatesVal,
+                comment: firstComment,
+                tipComment: secondComment
+              });
+            } else {
+              const toelVal = parseFloat(String(getFirstVal(row, colToel)).replace(",", "."));
+              const rftitRaw = String(getFirstVal(row, colRftit)).trim().toLowerCase();
+              const rftitBool = rftitRaw === "ja" || rftitRaw === "yes" ? true : (rftitRaw === "nee" || rftitRaw === "no" ? false : null);
+
+              parsedService.push({
+                id: String(getFirstVal(row, colId) || r),
+                date: dateStr,
+                month: dateStr.slice(0, 7),
+                year: dateStr.slice(0, 4),
+                branch,
+                dealerCode,
+                pst: pstRaw,
+                osat: isNaN(osatVal) ? null : osatVal,
+                begrip: isNaN(begripVal) ? null : begripVal,
+                toelichting: isNaN(toelVal) ? null : toelVal,
+                rftit: rftitBool,
+                comment: String(getFirstVal(row, colComment)).trim()
+              });
+            }
           }
 
-          if (parsed.length === 0) {
+          if (parsedService.length === 0 && parsedSales.length === 0) {
             document.getElementById("upload-parse-status").style.color = "var(--red)";
-            document.getElementById("upload-parse-status").textContent = "Geen geldige Service-rijen gevonden in dit bestand. Controleer of je de One Voice Antwoorden-export gebruikt.";
+            document.getElementById("upload-parse-status").textContent = "Geen geldige Service- of Sales-rijen gevonden in dit bestand. Controleer of je de One Voice Antwoorden-export gebruikt.";
             return;
           }
 
-          // Slim samenvoegen op Enquête ID (voorkomt dubbeltellingen én behoudt eerdere maanden)
-          const mergedMap = new Map();
-          (appData.responses || []).forEach(existing => {
-            const key = existing.id
-              ? `id:${existing.id}`
-              : `fb:${existing.date}|${existing.branch}|${existing.pst}|${existing.osat}|${existing.comment}`;
-            mergedMap.set(key, existing);
-          });
+          const mergeById = (existingArr, newArr) => {
+            const m = new Map();
+            (existingArr || []).forEach(item => {
+              const k = item.id ? `id:${item.id}` : `fb:${item.date}|${item.branch}|${item.pst}|${item.osat}|${item.comment}`;
+              m.set(k, item);
+            });
+            let added = 0;
+            let updated = 0;
+            newArr.forEach(item => {
+              const k = item.id ? `id:${item.id}` : `fb:${item.date}|${item.branch}|${item.pst}|${item.osat}|${item.comment}`;
+              if (m.has(k)) updated++;
+              else added++;
+              m.set(k, item);
+            });
+            return {
+              list: Array.from(m.values()).sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+              added,
+              updated
+            };
+          };
 
-          let addedCount = 0;
-          let updatedCount = 0;
-          parsed.forEach(item => {
-            const key = item.id
-              ? `id:${item.id}`
-              : `fb:${item.date}|${item.branch}|${item.pst}|${item.osat}|${item.comment}`;
-            if (mergedMap.has(key)) updatedCount++;
-            else addedCount++;
-            mergedMap.set(key, item);
-          });
+          const svcMerged = mergeById(appData.responses, parsedService);
+          const slsMerged = mergeById(appData.salesResponses, parsedSales);
 
-          appData.responses = Array.from(mergedMap.values()).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-          const allUniqueMonths = getAvailableMonths();
-          const uploadedMonths = Array.from(new Set(parsed.map(p => p.month))).sort().reverse();
-          appData.latestMonth = uploadedMonths[0] || allUniqueMonths[0];
-          currentMonth = appData.latestMonth;
+          appData.responses = svcMerged.list;
+          appData.salesResponses = slsMerged.list;
+
+          const svcMonths = Array.from(new Set(parsedService.map(p => p.month))).sort().reverse();
+          const slsMonths = Array.from(new Set(parsedSales.map(p => p.month))).sort().reverse();
+          if (svcMonths.length > 0) appData.latestMonth = svcMonths[0];
+          if (slsMonths.length > 0) appData.salesLatestMonth = slsMonths[0];
+          currentMonth = (currentDept === "sales" ? (appData.salesLatestMonth || appData.latestMonth) : appData.latestMonth) || currentMonth;
 
           populateMonthSelectors();
           syncAdminModalFields();
 
-          const badCount = getAnonymousBadReviewsForMonth(appData.latestMonth).length;
           document.getElementById("upload-parse-status").style.color = "var(--green)";
-          document.getElementById("upload-parse-status").textContent = `✅ ${parsed.length} reacties ingelezen (${addedCount} nieuw, ${updatedCount} bijgewerkt • totaal ${appData.responses.length} reacties over ${allUniqueMonths.length} maanden • nieuwste: ${formatMonthLabel(appData.latestMonth)} • ${badCount} leermomenten klaar bij Stap 3).`;
+          document.getElementById("upload-parse-status").textContent = `✅ ${parsedService.length} Service-reacties (${svcMerged.added} nieuw, ${svcMerged.updated} bijgewerkt) en ${parsedSales.length} Sales-reacties (${slsMerged.added} nieuw, ${slsMerged.updated} bijgewerkt) verwerkt!`;
         } catch (err) {
           console.error(err);
           document.getElementById("upload-parse-status").style.color = "var(--red)";
@@ -4374,25 +5711,32 @@ Customer Champion • Volvo Rutten`;
       const targetM = document.getElementById("admin-target-month").value || currentMonth;
       if (!appData.nationalRanks) appData.nationalRanks = {};
       if (!appData.nationalRanks[targetM]) appData.nationalRanks[targetM] = {};
+      if (!appData.salesNationalRanks) appData.salesNationalRanks = {};
+      if (!appData.salesNationalRanks[targetM]) appData.salesNationalRanks[targetM] = {};
 
-      const mRanks = [];
-      const cRanks = [];
-      ["Echt", "Venlo", "Boxmeer"].forEach(b => {
-        const mVal = parseInt(document.getElementById(`rank-${b}-month`).value, 10);
-        const cVal = parseInt(document.getElementById(`rank-${b}-cum`).value, 10);
-        appData.nationalRanks[targetM][b] = {
-          monthRank: isNaN(mVal) ? null : mVal,
-          cumRank: isNaN(cVal) ? null : cVal
+      const saveDeptRanks = (prefix, targetObj) => {
+        const mRanks = [];
+        const cRanks = [];
+        ["Echt", "Venlo", "Boxmeer"].forEach(b => {
+          const mEl = document.getElementById(`${prefix}${b}-month`);
+          const cEl = document.getElementById(`${prefix}${b}-cum`);
+          const mVal = mEl ? parseInt(mEl.value, 10) : NaN;
+          const cVal = cEl ? parseInt(cEl.value, 10) : NaN;
+          targetObj[b] = {
+            monthRank: isNaN(mVal) ? null : mVal,
+            cumRank: isNaN(cVal) ? null : cVal
+          };
+          if (!isNaN(mVal)) mRanks.push(mVal);
+          if (!isNaN(cVal)) cRanks.push(cVal);
+        });
+        targetObj["Totaal"] = {
+          monthRank: mRanks.length ? Math.round(mRanks.reduce((a, b) => a + b, 0) / mRanks.length) : null,
+          cumRank: cRanks.length ? Math.round(cRanks.reduce((a, b) => a + b, 0) / cRanks.length) : null
         };
-        if (!isNaN(mVal)) mRanks.push(mVal);
-        if (!isNaN(cVal)) cRanks.push(cVal);
-      });
-
-      // Bereken gemiddelde landelijke positie voor Totaal Rutten
-      appData.nationalRanks[targetM]["Totaal"] = {
-        monthRank: mRanks.length ? Math.round(mRanks.reduce((a, b) => a + b, 0) / mRanks.length) : null,
-        cumRank: cRanks.length ? Math.round(cRanks.reduce((a, b) => a + b, 0) / cRanks.length) : null
       };
+
+      saveDeptRanks("rank-", appData.nationalRanks[targetM]);
+      saveDeptRanks("sales-rank-", appData.salesNationalRanks[targetM]);
 
       const tipObj = {
         quote: document.getElementById("admin-tip-quote").value.trim() || "Doe alsof het je eigen auto is",
@@ -4403,7 +5747,17 @@ Customer Champion • Volvo Rutten`;
       if (!appData.tipsByMonth) appData.tipsByMonth = {};
       appData.tipsByMonth[targetM] = tipObj;
 
+      const salesTipObj = {
+        quote: (document.getElementById("admin-sales-tip-quote")?.value || "").trim() || "Elke aflevering een echte Volvo-beleving",
+        author: (document.getElementById("admin-sales-tip-author")?.value || "").trim() || "Customer Champion Sales",
+        body: (document.getElementById("admin-sales-tip-body")?.value || "").trim() || ""
+      };
+      appData.salesTipOfTheMonth = salesTipObj;
+      if (!appData.salesTipsByMonth) appData.salesTipsByMonth = {};
+      appData.salesTipsByMonth[targetM] = salesTipObj;
+
       appData.latestMonth = targetM;
+      appData.salesLatestMonth = targetM;
       appData.version = new Date().toISOString();
       return appData;
     }
@@ -4549,6 +5903,7 @@ Customer Champion • Volvo Rutten`;
     });
 
     openVoucherBtn.addEventListener("click", () => {
+      if (getCurrentUserRole() === "directie") return;
       const h = window.currentHeroData || {
         name: document.getElementById("hero-name").textContent || "Customer Hero",
         initials: "CH",
@@ -4557,7 +5912,8 @@ Customer Champion • Volvo Rutten`;
         tens: 0,
         total: 0,
         osat: "--%",
-        quote: "Bedankt voor jouw geweldige inzet, gastvrijheid en vakmanschap voor onze Volvo-klanten!"
+        quote: "Bedankt voor jouw geweldige inzet, gastvrijheid en vakmanschap voor onze Volvo-klanten!",
+        dept: currentDept
       };
       winnerNameInput.value = h.name;
       winnerBranchInput.value = `Vestiging ${h.branch} • ${h.monthLabel}`;
@@ -4616,23 +5972,27 @@ Customer Champion • Volvo Rutten`;
       return lines.length;
     }
 
-    function drawA4VoucherCanvas() {
+    function drawA4VoucherCanvas(overrideHero = null, overrideGiftType = null, overrideCustomGift = null) {
       const canvas = voucherPreviewCanvas;
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const W = canvas.width;  // 1654 px (A4 breedte op 200 DPI)
       const H = canvas.height; // 2339 px (A4 hoogte op 200 DPI)
 
-      const h = window.currentHeroData || { tens: 4, total: 11, osat: "100%", initials: "VR", branch: "Echt", monthLabel: formatMonthLabel(currentMonth) };
-      const heroName = winnerNameInput.value.trim() || h.name || "Customer Hero";
-      const heroBranchMeta = winnerBranchInput.value.trim() || `Vestiging ${h.branch} • ${h.monthLabel}`;
-      const personalNote = personalNoteInput.value.trim() || "Bedankt voor jouw geweldige inzet en klantgerichtheid!";
-      const giftTitle = selectedGiftType === "bol"
+      const h = overrideHero || window.currentHeroData || { tens: 4, total: 11, osat: "100%", initials: "VR", branch: "Echt", monthLabel: formatMonthLabel(currentMonth), dept: currentDept };
+      const heroName = overrideHero ? (h.name || "Customer Hero") : (winnerNameInput.value.trim() || h.name || "Customer Hero");
+      const heroBranchMeta = overrideHero ? `Vestiging ${h.branch} • ${h.monthLabel}` : (winnerBranchInput.value.trim() || `Vestiging ${h.branch} • ${h.monthLabel}`);
+      const personalNote = overrideHero ? (h.quote || "Bedankt voor jouw geweldige inzet en klantgerichtheid!") : (personalNoteInput.value.trim() || "Bedankt voor jouw geweldige inzet en klantgerichtheid!");
+      const giftMode = overrideGiftType || selectedGiftType;
+      const customText = overrideCustomGift !== null ? overrideCustomGift : customGiftInput.value.trim();
+      const giftTitle = giftMode === "bol"
         ? "Bol.com Cadeaukaart t.w.v. € 25,-"
-        : (customGiftInput.value.trim() || "Speciaal Customer Hero Cadeau");
-      const giftSub = selectedGiftType === "bol"
+        : (customText || "Speciaal Customer Hero Cadeau");
+      const giftSub = giftMode === "bol"
         ? "Officiële waardebon voor de meeste 10'en van de maand"
         : "Persoonlijke beloning namens het team van Volvo Rutten";
+      const deptKey = h.dept || currentDept || "service";
+      const deptSubLine = (DEPT_CONFIG[deptKey] || DEPT_CONFIG.service).voucherSubtitle;
 
       // 1. Achtergrond (Scandinavisch Parelwit met subtiel radiaal verloop)
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
@@ -4749,7 +6109,7 @@ Customer Champion • Volvo Rutten`;
       // Subtekst in Hero Card
       ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
       ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
-      ctx.fillText("Uitgeroepen tot nr. 1 PST'er met de meeste 10'en in de One Voice klanttevredenheid", W / 2, cardY + 385);
+      ctx.fillText(deptSubLine, W / 2, cardY + 385);
 
       // 7. Drie Prestatie-kaarten naast elkaar
       const statY = 1045;
@@ -4833,12 +6193,12 @@ Customer Champion • Volvo Rutten`;
 
       // Cadeau badge bovenaan de voucher
       drawRoundedRect(ctx, W / 2 - 220, vY + 46, 440, 52, 26);
-      ctx.fillStyle = selectedGiftType === "bol" ? "#0000a4" : "#003057";
+      ctx.fillStyle = giftMode === "bol" ? "#0000a4" : "#003057";
       ctx.fill();
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "800 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
-      ctx.fillText(selectedGiftType === "bol" ? "🎁  BOL.COM CADEAUKAART" : "🎁  PERSOONLIJKE CADEAUCHEQUE", W / 2, vY + 80);
+      ctx.fillText(giftMode === "bol" ? "🎁  BOL.COM CADEAUKAART" : "🎁  PERSOONLIJKE CADEAUCHEQUE", W / 2, vY + 80);
 
       // Het gekozen cadeau groot in beeld
       ctx.fillStyle = "#003057";
@@ -4943,14 +6303,8 @@ Customer Champion • Volvo Rutten`;
       return new Blob(chunks, { type: "application/pdf" });
     }
 
-    downloadVoucherPdfBtn.addEventListener("click", () => {
-      drawA4VoucherCanvas();
-      const pdfBlob = canvasToA4PdfBlob(voucherPreviewCanvas);
-      const safeName = (winnerNameInput.value.trim() || "Customer_Hero").replace(/[^a-zA-Z0-9_-]+/g, "_");
-      const safeMonth = formatMonthLabel(currentMonth).replace(/\s+/g, "_");
-      const fileName = `Customer_Hero_Cadeaubon_${safeName}_${safeMonth}.pdf`;
-
-      const url = URL.createObjectURL(pdfBlob);
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = fileName;
@@ -4958,9 +6312,92 @@ Customer Champion • Volvo Rutten`;
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    }
 
+    downloadVoucherPdfBtn.addEventListener("click", () => {
+      drawA4VoucherCanvas();
+      const pdfBlob = canvasToA4PdfBlob(voucherPreviewCanvas);
+      const safeName = (winnerNameInput.value.trim() || "Customer_Hero").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      const safeMonth = formatMonthLabel(currentMonth).replace(/\s+/g, "_");
+      const deptTag = (window.currentHeroData && window.currentHeroData.dept === "sales") ? "Sales" : "Service";
+      const fileName = `Customer_Hero_${deptTag}_${safeName}_${safeMonth}.pdf`;
+
+      triggerBlobDownload(pdfBlob, fileName);
       voucherDownloadStatus.textContent = `✅ ${fileName} is gedownload!`;
     });
+
+    // Stap 4 Batch: Beide Cadeaubon PDF's (Service + Sales) in 1 klik downloaden
+    const batchGiftSel = document.getElementById("batch-voucher-gift-type");
+    const batchCustomInp = document.getElementById("batch-voucher-custom-text");
+    const downloadBothBtn = document.getElementById("download-both-vouchers-btn");
+    const batchVoucherStatus = document.getElementById("batch-voucher-status");
+
+    if (batchGiftSel && batchCustomInp) {
+      batchGiftSel.addEventListener("change", () => {
+        batchCustomInp.style.display = batchGiftSel.value === "custom" ? "inline-block" : "none";
+      });
+    }
+
+    if (downloadBothBtn) {
+      downloadBothBtn.addEventListener("click", () => {
+        if (getCurrentUserRole() === "directie") return;
+        const targetM = document.getElementById("admin-target-month").value || currentMonth;
+        const mLabel = formatMonthLabel(targetM);
+        const safeMonth = mLabel.replace(/\s+/g, "_");
+        const giftMode = batchGiftSel ? batchGiftSel.value : "bol";
+        const customGift = batchCustomInp ? batchCustomInp.value.trim() : "";
+
+        const makeHeroObj = (dept) => {
+          const { ranking, rows } = computeHeroForDept(targetM, "Totaal", dept);
+          const winner = ranking[0];
+          if (!winner) return null;
+          const winOsat = ((winner.top2 / winner.total) * 100).toFixed(0);
+          const qRow = rows.find(r => (r.pst || "").trim().toLowerCase() === winner.name.toLowerCase() && r.osat >= 9 && isValidReviewText(r.comment));
+          return {
+            name: winner.name,
+            initials: winner.name.split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase(),
+            branch: winner.branch,
+            monthLabel: mLabel,
+            tens: winner.tens,
+            total: winner.total,
+            osat: `${winOsat}%`,
+            quote: qRow ? `“${qRow.comment.trim()}”` : "Bedankt voor jouw geweldige inzet, gastvrijheid en vakmanschap voor onze Volvo-klanten!",
+            dept
+          };
+        };
+
+        const svcHero = makeHeroObj("service");
+        const slsHero = makeHeroObj("sales");
+        const generated = [];
+
+        if (svcHero) {
+          drawA4VoucherCanvas(svcHero, giftMode, customGift);
+          const pdfSvc = canvasToA4PdfBlob(voucherPreviewCanvas);
+          const safeName = svcHero.name.replace(/[^a-zA-Z0-9_-]+/g, "_");
+          triggerBlobDownload(pdfSvc, `Customer_Hero_Service_${safeName}_${safeMonth}.pdf`);
+          generated.push(`Service (${svcHero.name})`);
+        }
+
+        setTimeout(() => {
+          if (slsHero) {
+            drawA4VoucherCanvas(slsHero, giftMode, customGift);
+            const pdfSls = canvasToA4PdfBlob(voucherPreviewCanvas);
+            const safeName = slsHero.name.replace(/[^a-zA-Z0-9_-]+/g, "_");
+            triggerBlobDownload(pdfSls, `Customer_Hero_Sales_${safeName}_${safeMonth}.pdf`);
+            generated.push(`Sales (${slsHero.name})`);
+          }
+          if (batchVoucherStatus) {
+            if (generated.length > 0) {
+              batchVoucherStatus.style.color = "var(--green)";
+              batchVoucherStatus.textContent = `✅ Gedownload: ${generated.join(" & ")}`;
+            } else {
+              batchVoucherStatus.style.color = "var(--red)";
+              batchVoucherStatus.textContent = `Geen Service- of Sales-winnaar gevonden voor ${mLabel}.`;
+            }
+          }
+        }, 320);
+      });
+    }
 
     // ==================== INITIALISATIE ====================
     function initDashboard() {
