@@ -3315,7 +3315,7 @@
         <div>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span class="card-kicker">🏆 Customer Hero van de Maand</span>
-            <span class="tens-pill">Bol.com bon € 25,-</span>
+            <span class="tens-pill" id="hero-voucher-badge">Bol.com bon € 25,-</span>
           </div>
 
           <div class="hero-spotlight" id="hero-spotlight-box">
@@ -3702,12 +3702,12 @@
       <div style="margin-top: 18px;">
         <strong style="font-size: 0.92rem; display: block; margin-bottom: 8px;">Stap 4: Cadeaubonnen uitdraaien &amp; maandoverzicht opslaan</strong>
 
-        <!-- Beide Cadeaubon PDF's in 1 klik -->
+        <!-- Service Cadeaubon PDF in 1 klik (alleen voor Service) -->
         <div style="padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(245, 196, 0, 0.14), rgba(0, 48, 87, 0.04)); border: 1px solid rgba(245, 196, 0, 0.45); margin-bottom: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <div style="flex: 1 1 260px;">
-              <div style="font-size: 0.84rem; font-weight: 800; color: var(--volvo-navy);">🏆 Maandelijkse Customer Hero Cadeaubonnen (Service + Sales)</div>
-              <div id="batch-voucher-summary" style="font-size: 0.77rem; color: var(--text-secondary); margin-top: 2px;">Genereert direct beide A4 PDF-certificaten achter elkaar.</div>
+              <div style="font-size: 0.84rem; font-weight: 800; color: var(--volvo-navy);">🏆 Maandelijkse Customer Hero Cadeaubon (Alleen Service)</div>
+              <div id="batch-voucher-summary" style="font-size: 0.77rem; color: var(--text-secondary); margin-top: 2px;">Genereert direct het A4 PDF-certificaat voor de Service Customer Hero.</div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <select id="batch-voucher-gift-type" class="month-pill-select" style="font-size: 0.8rem; padding: 7px 12px;">
@@ -3716,7 +3716,7 @@
               </select>
               <input id="batch-voucher-custom-text" class="glass-input" type="text" placeholder="Custom cadeau..." style="display:none; width: 190px; padding: 7px 11px; font-size: 0.82rem;" />
               <button type="button" id="download-both-vouchers-btn" class="btn-voucher" style="padding: 9px 15px; font-size: 0.82rem;">
-                🎁 Download Beide Cadeaubon PDF's (Service + Sales)
+                🎁 Download Service Cadeaubon PDF
               </button>
             </div>
           </div>
@@ -4169,7 +4169,10 @@
       const uploadBtn = document.getElementById("open-upload-btn");
       const uploadModalEl = document.getElementById("upload-modal");
       const voucherBtn = document.getElementById("open-voucher-btn");
-      if (voucherBtn) voucherBtn.style.display = "";
+      const voucherBadge = document.getElementById("hero-voucher-badge");
+      const isSales = currentDept === "sales";
+      if (voucherBtn) voucherBtn.style.display = isSales ? "none" : "";
+      if (voucherBadge) voucherBadge.style.display = isSales ? "none" : "";
       if (role === "directie") {
         if (uploadBtn) uploadBtn.style.display = "none";
         if (uploadModalEl) uploadModalEl.style.display = "none";
@@ -4348,8 +4351,13 @@
       return val.toFixed(1).replace(".", ",") + "%";
     }
 
+    function normalizeEmployeeName(name) {
+      return String(name || "").replace(/rog\?/gi, "Rogé").trim();
+    }
+
     function getDeptResponses(dept = currentDept) {
-      return dept === "sales" ? (appData.salesResponses || []) : (appData.responses || []);
+      const list = dept === "sales" ? (appData.salesResponses || []) : (appData.responses || []);
+      return list.map(r => (r.pst && /rog\?/i.test(r.pst)) ? { ...r, pst: normalizeEmployeeName(r.pst) } : r);
     }
 
     function getDeptRanks(dept = currentDept) {
@@ -4646,7 +4654,9 @@
         document.getElementById("hero-initials").innerHTML = `${initials}<span class="hero-crown">👑</span>`;
         document.getElementById("hero-name").textContent = winner.name;
         document.getElementById("hero-branch-meta").textContent = `Vestiging ${winner.branch} • ${winner.tens}× een 10 (${winner.total} reacties)`;
-        document.getElementById("hero-osat-meta").textContent = `${winOsat}% OSAT • Maandwinnaar Bol.com bon!`;
+        document.getElementById("hero-osat-meta").textContent = currentDept === "sales"
+          ? `${winOsat}% OSAT • Nr. 1 Sales van de maand!`
+          : `${winOsat}% OSAT • Maandwinnaar Bol.com bon!`;
 
         const winnerQuotes = monthRows.filter(r =>
           (r.pst || "").trim().toLowerCase() === winner.name.toLowerCase() &&
@@ -5646,12 +5656,11 @@ ${reviewLines || "(Nog geen slechte reviews geladen voor deze maand)"}`;
     function updateBatchVoucherSummary() {
       const targetM = document.getElementById("admin-target-month").value || currentMonth;
       const svcHero = computeHeroForDept(targetM, "Totaal", "service").ranking[0];
-      const slsHero = computeHeroForDept(targetM, "Totaal", "sales").ranking[0];
       const el = document.getElementById("batch-voucher-summary");
       if (!el) return;
-      const svcStr = svcHero ? `Service: ${svcHero.name} (${svcHero.tens}× 10)` : "Service: geen winnaar";
-      const slsStr = slsHero ? `Sales: ${slsHero.name} (${slsHero.tens}× 10)` : "Sales: geen winnaar";
-      el.textContent = `${svcStr}  •  ${slsStr}`;
+      el.textContent = svcHero
+        ? `Service winnaar: ${svcHero.name} (${svcHero.tens}× een 10 • Vestiging ${svcHero.branch})`
+        : "Nog geen Service Customer Hero gevonden voor deze maand.";
     }
 
     function syncAdminModalFields() {
@@ -6346,7 +6355,7 @@ Customer Champion • Volvo Rutten`;
             }
 
             let pstRaw = String(getFirstVal(row, colPst)).trim();
-            pstRaw = pstRaw.replace(/\s*-\s*6NL\d+/i, "").trim();
+            pstRaw = normalizeEmployeeName(pstRaw.replace(/\s*-\s*6NL\d+/i, "").trim());
 
             const osatVal = parseFloat(String(getFirstVal(row, colOsat)).replace(",", "."));
             const begripVal = parseFloat(String(getFirstVal(row, colBegrip)).replace(",", "."));
@@ -7108,35 +7117,19 @@ Customer Champion • Volvo Rutten`;
         };
 
         const svcHero = makeHeroObj("service");
-        const slsHero = makeHeroObj("sales");
-        const generated = [];
-
         if (svcHero) {
           drawA4VoucherCanvas(svcHero, giftMode, customGift);
           const pdfSvc = canvasToA4PdfBlob(voucherPreviewCanvas);
           const safeName = svcHero.name.replace(/[^a-zA-Z0-9_-]+/g, "_");
           triggerBlobDownload(pdfSvc, `Customer_Hero_Service_${safeName}_${safeMonth}.pdf`);
-          generated.push(`Service (${svcHero.name})`);
-        }
-
-        setTimeout(() => {
-          if (slsHero) {
-            drawA4VoucherCanvas(slsHero, giftMode, customGift);
-            const pdfSls = canvasToA4PdfBlob(voucherPreviewCanvas);
-            const safeName = slsHero.name.replace(/[^a-zA-Z0-9_-]+/g, "_");
-            triggerBlobDownload(pdfSls, `Customer_Hero_Sales_${safeName}_${safeMonth}.pdf`);
-            generated.push(`Sales (${slsHero.name})`);
-          }
           if (batchVoucherStatus) {
-            if (generated.length > 0) {
-              batchVoucherStatus.style.color = "var(--green)";
-              batchVoucherStatus.textContent = `✅ Gedownload: ${generated.join(" & ")}`;
-            } else {
-              batchVoucherStatus.style.color = "var(--red)";
-              batchVoucherStatus.textContent = `Geen Service- of Sales-winnaar gevonden voor ${mLabel}.`;
-            }
+            batchVoucherStatus.style.color = "var(--green)";
+            batchVoucherStatus.textContent = `✅ Gedownload: Service (${svcHero.name})`;
           }
-        }, 320);
+        } else if (batchVoucherStatus) {
+          batchVoucherStatus.style.color = "var(--red)";
+          batchVoucherStatus.textContent = `Geen Service-winnaar gevonden voor ${mLabel}.`;
+        }
       });
     }
 
