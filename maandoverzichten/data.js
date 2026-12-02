@@ -3,6 +3,202 @@
 window.VOLVO_RUTTEN_DATA = {
   "responses": [
     {
+      "id": "59984976",
+      "date": "2026-11-30",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Niels Muijres",
+      "osat": 8,
+      "begrip": 5,
+      "toelichting": 5,
+      "rftit": false,
+      "comment": "Tevreden over vriendelijkheid, communicatie"
+    },
+    {
+      "id": "60393783",
+      "date": "2026-11-30",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Stef Willems",
+      "osat": 9,
+      "begrip": null,
+      "toelichting": 5,
+      "rftit": null,
+      "comment": "Goede service"
+    },
+    {
+      "id": "60394081",
+      "date": "2026-11-30",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Muhamed Kurt",
+      "osat": 9,
+      "begrip": 5,
+      "toelichting": 5,
+      "rftit": false,
+      "comment": ""
+    },
+    {
+      "id": "60344162",
+      "date": "2026-11-30",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Boy Coppus",
+      "osat": 8,
+      "begrip": null,
+      "toelichting": null,
+      "rftit": null,
+      "comment": "een keer tevergeefs een afspraak omdat de banden er niet waren"
+    },
+    {
+      "id": "60344063",
+      "date": "2026-11-30",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Justin vd Kolk",
+      "osat": 9,
+      "begrip": null,
+      "toelichting": null,
+      "rftit": null,
+      "comment": "Goede service en goed geanticipeerd op mijn vragen!"
+    },
+    {
+      "id": "60138118",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Echt",
+      "dealerCode": "6NL134000",
+      "pst": "Milan Smeets",
+      "osat": 9,
+      "begrip": null,
+      "toelichting": null,
+      "rftit": null,
+      "comment": "snel, vriendelijk en goed"
+    },
+    {
+      "id": "60138569",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Echt",
+      "dealerCode": "6NL134000",
+      "pst": "Vincent van Houten",
+      "osat": 10,
+      "begrip": 5,
+      "toelichting": 5,
+      "rftit": true,
+      "comment": ""
+    },
+    {
+      "id": "60344213",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Echt",
+      "dealerCode": "6NL134000",
+      "pst": "Damian Heijenrath",
+      "osat": 10,
+      "begrip": null,
+      "toelichting": null,
+      "rftit": null,
+      "comment": ""
+    },
+    {
+      "id": "60343756",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Marc Zeegers",
+      "osat": 10,
+      "begrip": 5,
+      "toelichting": null,
+      "rftit": true,
+      "comment": "Alles volgens afspraak"
+    },
+    {
+      "id": "60344006",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Boxmeer",
+      "dealerCode": "6NL199600",
+      "pst": "Zsombor Sasvari",
+      "osat": 8,
+      "begrip": 4,
+      "toelichting": 4,
+      "rftit": true,
+      "comment": "Prima geholpen"
+    },
+    {
+      "id": "60343733",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Peter Vijfschaft",
+      "osat": 8,
+      "begrip": 4,
+      "toelichting": 4,
+      "rftit": false,
+      "comment": ""
+    },
+    {
+      "id": "60343741",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Stef Willems",
+      "osat": 10,
+      "begrip": 5,
+      "toelichting": 5,
+      "rftit": true,
+      "comment": "Alles goed naar wens velopen volgens afspraak"
+    },
+    {
+      "id": "60343967",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Mahmoud Shabaani",
+      "osat": 10,
+      "begrip": 5,
+      "toelichting": 5,
+      "rftit": null,
+      "comment": ""
+    },
+    {
+      "id": "60146710",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Echt",
+      "dealerCode": "6NL134000",
+      "pst": "Niels van den Berg",
+      "osat": 10,
+      "begrip": 5,
+      "toelichting": 5,
+      "rftit": null,
+      "comment": "Belde met een vraag. Werd vriendelijk te woord gestaan en kon gelijk even langskomen. Op de werkplaats wederom vriendelijk te woord gestaan door mevrouw bij de receptie en man van de werkplaats. Hij heeft naar het probleem gekeken en gelijk opgelost."
+    },
+    {
       "id": "60138580",
       "date": "2026-11-27",
       "month": "2026-11",
@@ -15,6 +211,20 @@ window.VOLVO_RUTTEN_DATA = {
       "toelichting": null,
       "rftit": null,
       "comment": "een bandenwissel op afspraak, die dan 1 1/2 uur duurt is belachelijk. Ik doe het in het vervolg wel zelf.\nOok de Het maken van een afspraak voor een beurt van onze andere Volvo werd veel te ver vooruit geschoven. 1 1/2  maand later. Nu geeft de wagen iedere keer aan dat er onderhoud gepleegd moet worden, zeker bij wagens waar je de olie zelf bijvoorbeeld niet kunt peilen is dit geen prettig gevoel. zeker wanneer je vaker stukken van 400 km of meer moet rijden."
+    },
+    {
+      "id": "60264756",
+      "date": "2026-11-27",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "pst": "Marc Zeegers",
+      "osat": 9,
+      "begrip": null,
+      "toelichting": null,
+      "rftit": null,
+      "comment": "Goed en snel geholpen."
     },
     {
       "id": "60227785",
@@ -25738,7 +25948,7 @@ window.VOLVO_RUTTEN_DATA = {
   "nationalRanks": {
     "2026-11": {
       "Echt": {
-        "monthRank": 70,
+        "monthRank": 68,
         "cumRank": 59
       },
       "Venlo": {
@@ -25746,8 +25956,8 @@ window.VOLVO_RUTTEN_DATA = {
         "cumRank": 64
       },
       "Boxmeer": {
-        "monthRank": 77,
-        "cumRank": 78
+        "monthRank": 78,
+        "cumRank": 79
       },
       "Totaal": {
         "monthRank": 74,
@@ -25759,17 +25969,113 @@ window.VOLVO_RUTTEN_DATA = {
   "tipOfTheMonth": {
     "quote": "Heldere afspraken en een foutloze oplevering maken het verschil.",
     "author": "Joey",
-    "body": "Houd de klant actief op de hoogte van de planning. Stem bij het maken van de afspraak en bij inname direct de realistische doorlooptijd en onderdelenvoorraad af, en bel direct zodra werkzaamheden uitlopen. Zo weet de klant altijd waar hij aan toe is en voorkomen we frustratie door onverwachte wachttijd.\n\nVoer bij elke auto een grondige eindcontrole uit. Check vóór teruggave alle klantvragen en uitgevoerde punten (zoals bandenspanning, ruitenwissers en een goed gesloten motorkap) en lever de auto schoon en met de oorspronkelijke stoel- en stuurinstellingen af. Dit verhoogt onze 'In 1x goed'-score en geeft de klant direct vertrouwen bij het instappen.\n\nWees transparant over kosten, garantie en opvolging. Bespreek diagnose- en reparatietarieven, mogelijke garantie- of coulanceregelingen en eventueel meerwerk altijd vooraf, en kom terugbel- of offerteafspraken stipt na. Dit zorgt voor een heldere factuur zonder verrassingen en laat zien dat we echt met de klant meedenken."
+    "body": "**Heldere afspraken en zorgvuldige afwerking maken het verschil.**\n\n* **Stem tijd, kosten en extra werk altijd vooraf af.** Geef bij inname een realistische tijdsinschatting, leg diagnose- of reparatiekosten vooraf helder uit en bel direct bij uitloop of meerwerk. Dit voorkomt verrassingen bij het ophalen en geeft de klant rust en vertrouwen.\n* **Check vooraf de onderdelen en doe een grondige eindcontrole.** Controleer voor de afspraak of banden en onderdelen klaarliggen, en loop de auto na afloop kritisch na op bandenspanning, schone velgen, een goed gesloten motorkap en stoelinstellingen. Zo leveren we de auto in één keer volledig en zorgvuldig af.\n* **Neem elke klantvraag en garantievraag serieus in behandeling.** Noteer aanvullende klachten of wensen (zoals wel of niet bijvullen) direct op de werkorder, onderzoek mogelijke garantie of coulance proactief en koppel de uitkomst altijd terug. Hiermee voelt de klant zich echt gehoord en gewaardeerd."
   },
-  "version": "2026-11-27T13:54:13.449Z",
+  "version": "2026-12-02T15:04:09.413Z",
   "tipsByMonth": {
     "2026-11": {
       "quote": "Heldere afspraken en een foutloze oplevering maken het verschil.",
       "author": "Joey",
-      "body": "Houd de klant actief op de hoogte van de planning. Stem bij het maken van de afspraak en bij inname direct de realistische doorlooptijd en onderdelenvoorraad af, en bel direct zodra werkzaamheden uitlopen. Zo weet de klant altijd waar hij aan toe is en voorkomen we frustratie door onverwachte wachttijd.\n\nVoer bij elke auto een grondige eindcontrole uit. Check vóór teruggave alle klantvragen en uitgevoerde punten (zoals bandenspanning, ruitenwissers en een goed gesloten motorkap) en lever de auto schoon en met de oorspronkelijke stoel- en stuurinstellingen af. Dit verhoogt onze 'In 1x goed'-score en geeft de klant direct vertrouwen bij het instappen.\n\nWees transparant over kosten, garantie en opvolging. Bespreek diagnose- en reparatietarieven, mogelijke garantie- of coulanceregelingen en eventueel meerwerk altijd vooraf, en kom terugbel- of offerteafspraken stipt na. Dit zorgt voor een heldere factuur zonder verrassingen en laat zien dat we echt met de klant meedenken."
+      "body": "**Heldere afspraken en zorgvuldige afwerking maken het verschil.**\n\n* **Stem tijd, kosten en extra werk altijd vooraf af.** Geef bij inname een realistische tijdsinschatting, leg diagnose- of reparatiekosten vooraf helder uit en bel direct bij uitloop of meerwerk. Dit voorkomt verrassingen bij het ophalen en geeft de klant rust en vertrouwen.\n* **Check vooraf de onderdelen en doe een grondige eindcontrole.** Controleer voor de afspraak of banden en onderdelen klaarliggen, en loop de auto na afloop kritisch na op bandenspanning, schone velgen, een goed gesloten motorkap en stoelinstellingen. Zo leveren we de auto in één keer volledig en zorgvuldig af.\n* **Neem elke klantvraag en garantievraag serieus in behandeling.** Noteer aanvullende klachten of wensen (zoals wel of niet bijvullen) direct op de werkorder, onderzoek mogelijke garantie of coulance proactief en koppel de uitkomst altijd terug. Hiermee voelt de klant zich echt gehoord en gewaardeerd."
     }
   },
   "salesResponses": [
+    {
+      "id": "60056474",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Boxmeer",
+      "dealerCode": "6NL199600",
+      "eventType": "Aflevering - Gebruikt",
+      "pst": "Mark van velzen",
+      "osat": 9,
+      "begrip": 5,
+      "uitleg": 5,
+      "updates": 5,
+      "comment": "Vriendelijk ontvangen en een nette behandeling en uitleg gekregen",
+      "tipComment": "Helaas lukt het niet om de Volvo car app te installeren tot op heden, waarbij je kunt zien waar de auto staat en of hij vergrendeld is ed."
+    },
+    {
+      "id": "60344357",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "eventType": "Aflevering - Nieuw",
+      "pst": "Sjors van Heijster",
+      "osat": 8,
+      "begrip": 4,
+      "uitleg": 4,
+      "updates": 4,
+      "comment": "",
+      "tipComment": ""
+    },
+    {
+      "id": "60056586",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "eventType": "Aflevering - Nieuw",
+      "pst": "Mike Wellmans",
+      "osat": 8,
+      "begrip": 5,
+      "uitleg": 5,
+      "updates": 5,
+      "comment": "Prima geregeld.",
+      "tipComment": ""
+    },
+    {
+      "id": "60344353",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Venlo",
+      "dealerCode": "6NL178800",
+      "eventType": "Aflevering - Nieuw",
+      "pst": "Roy Moonen",
+      "osat": 10,
+      "begrip": 5,
+      "uitleg": 5,
+      "updates": 5,
+      "comment": "",
+      "tipComment": ""
+    },
+    {
+      "id": "60344333",
+      "date": "2026-11-29",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Boxmeer",
+      "dealerCode": "6NL199600",
+      "eventType": "Aflevering - Gebruikt",
+      "pst": "Harm Rutten",
+      "osat": 9,
+      "begrip": 4,
+      "uitleg": 5,
+      "updates": 4,
+      "comment": "",
+      "tipComment": ""
+    },
+    {
+      "id": "60344354",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "year": "2026",
+      "branch": "Boxmeer",
+      "dealerCode": "6NL199600",
+      "eventType": "Aflevering - Nieuw",
+      "pst": "Harm Rutten",
+      "osat": 10,
+      "begrip": 5,
+      "uitleg": 5,
+      "updates": 5,
+      "comment": "open top service, duidelijk en zelfs na het weekend een telefoontje hoe de auto bevalt \nTop !!",
+      "tipComment": ""
+    },
     {
       "id": "60264790",
       "date": "2026-11-27",
@@ -25970,7 +26276,7 @@ window.VOLVO_RUTTEN_DATA = {
       "branch": "Echt",
       "dealerCode": "6NL134000",
       "eventType": "Aflevering - Nieuw",
-      "pst": "Rog? Kuipers",
+      "pst": "Rogé Kuipers",
       "osat": 10,
       "begrip": 5,
       "uitleg": 5,
@@ -25986,7 +26292,7 @@ window.VOLVO_RUTTEN_DATA = {
       "branch": "Echt",
       "dealerCode": "6NL134000",
       "eventType": "Aflevering - Nieuw",
-      "pst": "Rog? Kuipers",
+      "pst": "Rogé Kuipers",
       "osat": 10,
       "begrip": 5,
       "uitleg": 5,
@@ -26322,7 +26628,7 @@ window.VOLVO_RUTTEN_DATA = {
       "branch": "Echt",
       "dealerCode": "6NL134000",
       "eventType": "Aflevering - Nieuw",
-      "pst": "Rog? Kuipers",
+      "pst": "Rogé Kuipers",
       "osat": 9,
       "begrip": 5,
       "uitleg": 5,
@@ -32095,33 +32401,33 @@ window.VOLVO_RUTTEN_DATA = {
   "salesNationalRanks": {
     "2026-11": {
       "Echt": {
-        "monthRank": 71,
-        "cumRank": 69
+        "monthRank": 72,
+        "cumRank": 68
       },
       "Venlo": {
         "monthRank": 58,
-        "cumRank": 62
+        "cumRank": 65
       },
       "Boxmeer": {
-        "monthRank": 64,
-        "cumRank": 54
+        "monthRank": 46,
+        "cumRank": 51
       },
       "Totaal": {
-        "monthRank": 64,
-        "cumRank": 62
+        "monthRank": 59,
+        "cumRank": 61
       }
     }
   },
   "salesTipOfTheMonth": {
     "quote": "Proactieve communicatie en een smetteloze aflevering maken het verschil.",
     "author": "Joey",
-    "body": "Houd de klant actief op de hoogte tot de aflevering. Geef na aankoop zelf proactieve updates over de afleverplanning, de werkplaatsvoorbereiding en eventuele vertragingen, zodat de klant nooit zelf hoeft te bellen. Dit geeft rust, schept vertrouwen en voorkomt verrassingen richting de afleverdatum.\n\nControleer de auto tot in de kleinste details vóór aflevering. Loop vóór de overdracht altijd onze checklist na op reinheid (inclusief deursponningen en de binnenkant van de voorruit), werkende functies en aanwezige accessoires zoals veiligheidshesjes. Zo leveren we elke auto in absolute topstaat af en voorkomen we onnodige retourritjes.\n\nNeem de tijd voor een complete en zorgeloze uitleg. Test de koppeling met de Volvo Cars App vooraf, benoem bekende software-updates of aandachtspunten transparant en neem rustig de tijd om de bediening door te lopen. Hierdoor stapt elke klant met een speciaal gevoel en vol vertrouwen in zijn nieuwe Volvo."
+    "body": "**Maak elke aflevering puntgaaf en houd de klant aangehaakt.**\n\n* **Houd de klant actief op de hoogte na aankoop.** Geef proactief updates over de werkplaatsplanning, de exacte afleverdatum en eventuele bekende software-updates, zodat de klant nooit zelf hoeft te bellen en direct weet waar hij aan toe is.\n* **Controleer elk detail vóór de sleuteloverdracht.** Loop vlak voor aflevering de binnenzijde van de voorruit, deursponningen, kofferbak, veiligheidshesjes en functies zoals stoelverwarming na, zodat de klant een smetteloze auto zonder onnodige retourritten ontvangt.\n* **Rond de Volvo Cars App-koppeling samen af bij aflevering.** Koppel en test tijdens het aflevermoment direct de Volvo Cars App en de belangrijkste digitale instellingen, zodat de klant met volledig vertrouwen en gemak aan zijn eerste kilometers begint."
   },
   "salesTipsByMonth": {
     "2026-11": {
       "quote": "Proactieve communicatie en een smetteloze aflevering maken het verschil.",
       "author": "Joey",
-      "body": "Houd de klant actief op de hoogte tot de aflevering. Geef na aankoop zelf proactieve updates over de afleverplanning, de werkplaatsvoorbereiding en eventuele vertragingen, zodat de klant nooit zelf hoeft te bellen. Dit geeft rust, schept vertrouwen en voorkomt verrassingen richting de afleverdatum.\n\nControleer de auto tot in de kleinste details vóór aflevering. Loop vóór de overdracht altijd onze checklist na op reinheid (inclusief deursponningen en de binnenkant van de voorruit), werkende functies en aanwezige accessoires zoals veiligheidshesjes. Zo leveren we elke auto in absolute topstaat af en voorkomen we onnodige retourritjes.\n\nNeem de tijd voor een complete en zorgeloze uitleg. Test de koppeling met de Volvo Cars App vooraf, benoem bekende software-updates of aandachtspunten transparant en neem rustig de tijd om de bediening door te lopen. Hierdoor stapt elke klant met een speciaal gevoel en vol vertrouwen in zijn nieuwe Volvo."
+      "body": "**Maak elke aflevering puntgaaf en houd de klant aangehaakt.**\n\n* **Houd de klant actief op de hoogte na aankoop.** Geef proactief updates over de werkplaatsplanning, de exacte afleverdatum en eventuele bekende software-updates, zodat de klant nooit zelf hoeft te bellen en direct weet waar hij aan toe is.\n* **Controleer elk detail vóór de sleuteloverdracht.** Loop vlak voor aflevering de binnenzijde van de voorruit, deursponningen, kofferbak, veiligheidshesjes en functies zoals stoelverwarming na, zodat de klant een smetteloze auto zonder onnodige retourritten ontvangt.\n* **Rond de Volvo Cars App-koppeling samen af bij aflevering.** Koppel en test tijdens het aflevermoment direct de Volvo Cars App en de belangrijkste digitale instellingen, zodat de klant met volledig vertrouwen en gemak aan zijn eerste kilometers begint."
     }
   }
 };
